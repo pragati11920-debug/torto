@@ -124,10 +124,37 @@
     @media(max-width:720px){.app-shell{display:flex;flex-direction:column}.sidebar{flex-direction:row;border-right:0;border-bottom:var(--line);padding:7px 10px;gap:8px}.side-link{flex:1;justify-content:center;min-height:41px;padding:7px 8px}.workspace{padding:18px 12px 24px;align-content:start}.focus-content{padding:17px 13px}.focus-heading{margin-bottom:18px}.focus-heading h1{font-size:37px}.clock{font-size:clamp(53px,15vw,88px)}.clock.long{font-size:clamp(38px,11vw,70px)}.focus-heading p{font-size:11px}.timer-face{padding:23px 12px}.timer-toolbar{gap:8px}.utility{padding:9px;font-size:12px}.end-time{font-size:12px}.timer-control{min-width:90px;padding:10px 17px}.timer-control.start{min-width:120px}.task-panel{margin-top:22px}.settings-fields{gap:10px}.intro{padding:32px 23px 35px}.shell-mark{width:60px}.shell-mark img{transform:translate(-23px,-23px)}}
     @media(prefers-reduced-motion:reduce){.progress-fill{transition:none}}
 
+  
+    /* Immersive session */
+    .session-screen{position:fixed;inset:0;z-index:10;background:#fafaf8;display:grid;place-items:center;padding:24px;text-align:center;overflow:auto}
+    .session-inner{width:min(100%,1000px);padding:20px 0}
+    .session-clock{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:clamp(76px,17vw,228px);font-weight:900;letter-spacing:-.095em;font-variant-numeric:tabular-nums;line-height:1;margin:0;white-space:nowrap}
+    .session-clock.long{font-size:clamp(51px,12vw,164px)}
+    .session-end{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(13px,2vw,19px);margin:22px 0 0;color:#454545}
+    .session-pause{margin-top:42px;font-size:14px;font-weight:800;padding:10px 24px;background:#fafaf8;border:2px solid #151515;box-shadow:3px 3px 0 #151515}
+    .session-pause:hover{background:#dededc}
+    .pause-information{margin-top:28px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+    .pause-information p{font-size:14px;margin:0 0 8px;color:#555;overflow-wrap:anywhere}
+    .pause-information strong{font-size:28px;font-variant-numeric:tabular-nums}
+    .pause-information .small-button{margin-top:22px}
+    .pause-dialog{width:min(460px,calc(100% - 36px));max-height:calc(100dvh - 40px);padding:0;border:var(--line);background:var(--paper);color:var(--ink);box-shadow:6px 6px 0 var(--ink);overflow:auto}
+    .pause-dialog::backdrop{background:#15151599}
+    .pause-dialog .titlebar{height:38px}
+    .pause-body{padding:24px}
+    .pause-body h2{font-size:29px;letter-spacing:-.055em;line-height:1.1;margin:0 0 8px;font-weight:900}
+    .pause-body>p{margin:0 0 20px;color:#555;font-size:14px;line-height:1.45}
+    .pause-body label{display:block;font-weight:800;font-size:13px;margin-bottom:16px}
+    .pause-body select,.pause-body input{display:block;width:100%;box-sizing:border-box;border:var(--line);border-radius:0;background:white;color:var(--ink);font:inherit;font-size:15px;min-height:43px;margin-top:7px;padding:9px 10px}
+    .pause-body select:focus-visible{outline:3px dashed var(--ink);outline-offset:3px}
+    .pause-dialog-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:22px}
+    .pause-dialog-actions .timer-control{min-height:43px;min-width:0;padding:10px 15px;font-size:13px}
+    .pause-end-link{border:0;background:transparent;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:12px 0 0}
+    @media(max-width:520px){.session-clock{font-size:clamp(63px,17vw,100px)}.session-clock.long{font-size:clamp(42px,12vw,70px)}.session-pause{margin-top:32px}.pause-body{padding:20px}}
+
   </style>
 </head>
 <body>
-  <div class="desktop">
+  <div class="desktop" id="desktop-shell">
     <header class="menu-bar">
       <a class="brand" href="/" aria-label="Torto home"><span class="brand-icon" aria-hidden="true"><img src="/torto-logo.png" alt=""></span>torto.</a>
       <nav class="menu" aria-label="Main navigation">
@@ -193,12 +220,50 @@
     </div>
   </div>
 
+
+  <section id="session-screen" class="session-screen" aria-label="Distraction-free timer" hidden>
+    <div class="session-inner">
+      <div id="session-clock" class="session-clock" role="timer">25:00</div>
+      <p id="session-end" class="session-end"></p>
+      <button id="session-pause" class="session-pause" type="button">Pause</button>
+      <div id="pause-information" class="pause-information" hidden>
+        <p id="pause-reason-display"></p>
+        <p>Resuming in</p><strong id="pause-countdown" role="timer">01:00</strong>
+        <p id="pause-until" style="margin-top:8px"></p>
+        <button id="end-paused-session" class="small-button" type="button">End session</button>
+      </div>
+    </div>
+  </section>
+  <dialog class="pause-dialog" id="pause-dialog" aria-labelledby="pause-heading">
+    <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">shell-mode / pause</div><div class="window-lines"></div></div>
+    <form class="pause-body" id="pause-form">
+      <h2 id="pause-heading">Taking a shell break?</h2>
+      <p>The timer will keep running until you confirm your pause.</p>
+      <label for="pause-reason">Why are you pausing?
+        <select id="pause-reason" required>
+          <option value="" disabled selected>Select a reason</option>
+          <option value="Water refill">Water refill</option>
+          <option value="Bathroom">Bathroom</option>
+          <option value="Stretch">Stretch</option>
+          <option value="Unexpected interruption">Unexpected interruption</option>
+          <option value="custom">+ Add custom reason</option>
+        </select>
+      </label>
+      <label id="custom-reason-label" for="custom-reason" hidden>Custom reason<input id="custom-reason" maxlength="100" placeholder="Your reason…" autocomplete="off"></label>
+      <label for="pause-duration">Pause for
+        <select id="pause-duration" required><option value="1">1 minute</option><option value="2">2 minutes</option><option value="3">3 minutes</option><option value="4">4 minutes</option><option value="5">5 minutes</option></select>
+      </label>
+      <div class="pause-dialog-actions"><button class="timer-control start" type="submit">Confirm pause</button><button class="timer-control" id="cancel-pause" type="button">Keep going</button></div>
+      <button class="pause-end-link" id="end-running-session" type="button">End session instead</button>
+    </form>
+  </dialog>
+
 <script>
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
   const KEY = "torto.shell-mode.v1";
-  const fresh = () => ({version:1,focusMinutes:25,breakMinutes:5,mode:"pomodoro",task:"",pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
+  const fresh = () => ({version:1,focusMinutes:25,breakMinutes:5,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
   const isNum = n => Number.isFinite(n) && n >= 0;
   const bounded = (n,min,max,fallback) => Number.isInteger(n) && n>=min && n<=max ? n : fallback;
   function load(){
@@ -218,11 +283,18 @@
         d.stopwatch={elapsed:w.elapsed,startedAt:w.status==="running"&&isNum(w.startedAt)?w.startedAt:null,status:w.status};
         if(d.stopwatch.status==="running"&&d.stopwatch.startedAt===null)d.stopwatch.status="paused";
       }
+      d.customReasons=Array.isArray(s.customReasons)?s.customReasons.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.slice(0,100)).slice(0,20):[];
+      d.pauseHistory=Array.isArray(s.pauseHistory)?s.pauseHistory.filter(x=>x&&typeof x.reason==="string"&&isNum(x.startedAt)&&isNum(x.resumeAt)).slice(-100):[];
+      const q=s.pause;
+      if(q&&q.mode===d.mode&&typeof q.reason==="string"&&isNum(q.startedAt)&&isNum(q.resumeAt)&&q.resumeAt-q.startedAt>=60000&&q.resumeAt-q.startedAt<=300000&&((q.mode==="pomodoro"&&d.pomodoro.status==="paused")||(q.mode==="stopwatch"&&d.stopwatch.status==="paused")))d.pause={mode:q.mode,reason:q.reason.slice(0,100),startedAt:q.startedAt,resumeAt:q.resumeAt};
       return d;
     }catch{return d}
   }
   let state=load();
   const ui={home:$("home-view"),focus:$("focus-view"),homeNav:$("home-nav"),focusNav:$("focus-nav"),settings:$("settings-panel"),settingsToggle:$("settings-toggle"),focusMinutes:$("focus-minutes"),breakMinutes:$("break-minutes"),modeToggle:$("mode-toggle"),phaseTabs:$("phase-tabs"),phaseFocus:$("phase-focus"),phaseBreak:$("phase-break"),modeLabel:$("mode-label"),clock:$("clock"),endLabel:$("end-label"),endValue:$("end-value"),progress:$("progress-track"),fill:$("progress-fill"),start:$("start-pause"),reset:$("reset-timer"),next:$("next-phase"),task:$("session-task"),clear:$("clear-task"),status:$("shell-status"),dot:$("shell-status-dot")};
+  const overlay={desktop:$("desktop-shell"),screen:$("session-screen"),clock:$("session-clock"),end:$("session-end"),pauseButton:$("session-pause"),information:$("pause-information"),reasonDisplay:$("pause-reason-display"),countdown:$("pause-countdown"),until:$("pause-until"),dialog:$("pause-dialog"),form:$("pause-form"),reason:$("pause-reason"),customLabel:$("custom-reason-label"),custom:$("custom-reason"),duration:$("pause-duration")};
+  const presets=["Water refill","Bathroom","Stretch","Unexpected interruption"];
+  const active=()=>{const t=state.mode==="pomodoro"?state.pomodoro:state.stopwatch;return t.status==="running"||!!state.pause};
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}};
   const duration=phase=>(phase==="focus"?state.focusMinutes:state.breakMinutes)*60000;
   const newPomodoro=phase=>({phase,duration:duration(phase),remaining:duration(phase),deadline:null,status:"idle"});
@@ -242,6 +314,12 @@
     return same?clock:new Intl.DateTimeFormat(undefined,{month:"short",day:"numeric"}).format(date)+", "+clock;
   }
   function checkCompletion(now=Date.now()){
+    if(state.pause&&now>=state.pause.resumeAt){
+      const q=state.pause;state.pause=null;
+      if(q.mode==="pomodoro"){const p=state.pomodoro;p.deadline=q.resumeAt+p.remaining;p.status="running"}
+      else{state.stopwatch.startedAt=q.resumeAt;state.stopwatch.status="running"}
+      save();
+    }
     const p=state.pomodoro;
     if(p.status==="running"&&p.deadline<=now){
       p.remaining=0;p.deadline=null;p.status="finished";save();
@@ -276,6 +354,22 @@
     const msg=status==="running"?(pom?(p.phase==="focus"?"Focus in progress.":"Break in progress."):"Stopwatch running."):status==="paused"?"Paused.":status==="finished"?(p.phase==="focus"?"Focus complete! Take a break.":"Break complete! Ready to focus?"):"Ready when you are.";
     set(ui.status,msg);ui.dot.classList.toggle("running",status==="running");ui.dot.classList.toggle("finished",status==="finished");
     ui.clear.disabled=!state.task;
+    const visible=active(),wasVisible=!overlay.screen.hidden;
+    overlay.screen.hidden=!visible;overlay.desktop.hidden=visible;
+    if(visible){
+      set(overlay.clock,value);overlay.clock.classList.toggle("long",value.length>5);
+      overlay.clock.setAttribute("aria-label",value+(pom?" remaining":" elapsed"));
+      const q=state.pause,wasPaused=overlay.pauseButton.hidden;
+      overlay.pauseButton.hidden=!!q;overlay.information.hidden=!q;
+      if(!wasVisible||wasPaused!==!!q){if(q)$("end-paused-session").focus();else overlay.pauseButton.focus();}
+      overlay.end.hidden=!pom||!!q;
+      if(pom&&!q)set(overlay.end,"Ends at "+endTime(p.deadline));
+      if(q){set(overlay.reasonDisplay,q.reason);set(overlay.countdown,fmt(q.resumeAt-now,true));set(overlay.until,"Automatically resumes at "+endTime(q.resumeAt))}
+    }else if(wasVisible){
+      if(overlay.dialog.open)overlay.dialog.close();
+      if(location.hash!=="#focus")location.hash="#focus";
+      ui.start.focus();
+    }
   }
   function pauseActive(){
     checkCompletion();const now=Date.now();
@@ -286,20 +380,21 @@
     }
   }
   function startPause(){
-    checkCompletion();const now=Date.now();
+    checkCompletion();if(state.pause)return;const now=Date.now();
     if(state.mode==="pomodoro"){
-      if(state.pomodoro.status==="running")pauseActive();
+      if(state.pomodoro.status==="running"){openPauseDialog();return}
       else{
         if(state.pomodoro.status==="finished")state.pomodoro=newPomodoro(state.pomodoro.phase);
         const p=state.pomodoro;p.deadline=now+p.remaining;p.status="running";
       }
     }else{
-      const w=state.stopwatch;if(w.status==="running")pauseActive();
+      const w=state.stopwatch;if(w.status==="running"){openPauseDialog();return}
       else{w.startedAt=now;w.status="running"}
     }
     save();render();
   }
   function reset(){
+    state.pause=null;
     if(state.mode==="pomodoro")state.pomodoro=newPomodoro(state.pomodoro.phase);
     else state.stopwatch={elapsed:0,startedAt:null,status:"idle"};
     save();render();
@@ -313,8 +408,42 @@
     state.pomodoro=newPomodoro(state.pomodoro.phase==="focus"?"break":"focus");startPause();
   }
   function toggleMode(){
-    pauseActive();state.mode=state.mode==="pomodoro"?"stopwatch":"pomodoro";save();render();
+    if(active())return;state.mode=state.mode==="pomodoro"?"stopwatch":"pomodoro";save();render();
   }
+  function openPauseDialog(){
+    checkCompletion();
+    if(!active()||state.pause||overlay.dialog.open){render();return}
+    for(const option of Array.from(overlay.reason.querySelectorAll("option[data-custom]")))option.remove();
+    for(const reason of state.customReasons){
+      if(presets.includes(reason))continue;
+      const option=document.createElement("option");option.value=reason;option.textContent=reason;option.setAttribute("data-custom","");
+      overlay.reason.insertBefore(option,overlay.reason.querySelector('option[value="custom"]'));
+    }
+    overlay.form.reset();overlay.reason.value="";overlay.duration.value="1";overlay.customLabel.hidden=true;overlay.custom.required=false;
+    overlay.dialog.showModal();overlay.reason.focus();
+  }
+  function closePauseDialog(){if(overlay.dialog.open)overlay.dialog.close()}
+  overlay.reason.addEventListener("change",()=>{const custom=overlay.reason.value==="custom";overlay.customLabel.hidden=!custom;overlay.custom.required=custom;if(custom)overlay.custom.focus()});
+  overlay.form.addEventListener("submit",e=>{
+    e.preventDefault();checkCompletion();
+    if(!active()||state.pause){closePauseDialog();render();return}
+    const custom=overlay.reason.value==="custom",reason=(custom?overlay.custom.value:overlay.reason.value).trim();
+    const mins=Number(overlay.duration.value);
+    if(!reason||!Number.isInteger(mins)||mins<1||mins>5)return;
+    pauseActive();const now=Date.now(),t=state.mode==="pomodoro"?state.pomodoro:state.stopwatch;
+    if(t.status!=="paused"){closePauseDialog();render();return}
+    state.pause={mode:state.mode,reason,startedAt:now,resumeAt:now+mins*60000};
+    state.pauseHistory.push({...state.pause});state.pauseHistory=state.pauseHistory.slice(-100);
+    if(custom&&!presets.includes(reason)&&!state.customReasons.includes(reason)){state.customReasons.unshift(reason);state.customReasons=state.customReasons.slice(0,20)}
+    closePauseDialog();save();render();
+  });
+  function endSession(){
+    closePauseDialog();reset();
+  }
+  overlay.pauseButton.addEventListener("click",openPauseDialog);
+  $("cancel-pause").addEventListener("click",closePauseDialog);
+  $("end-running-session").addEventListener("click",endSession);
+  $("end-paused-session").addEventListener("click",endSession);
   function toggleSettings(open){
     ui.settings.hidden=!open;ui.settingsToggle.setAttribute("aria-expanded",String(open));
     if(open){ui.focusMinutes.value=state.focusMinutes;ui.breakMinutes.value=state.breakMinutes;ui.focusMinutes.focus()}
