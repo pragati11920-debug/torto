@@ -151,6 +151,26 @@
     .pause-end-link{border:0;background:transparent;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:12px 0 0}
     @media(max-width:520px){.session-clock{font-size:clamp(63px,17vw,100px)}.session-clock.long{font-size:clamp(42px,12vw,70px)}.session-pause{margin-top:32px}.pause-body{padding:20px}}
 
+  
+    .sidebar-links{display:flex;flex-direction:column;gap:8px;min-width:0}
+    .sidebar-toggle{align-self:flex-end;display:grid;place-items:center;flex:none;width:32px;height:30px;padding:0;background:var(--paper);border:var(--line);box-shadow:2px 2px 0 var(--ink);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:22px;font-weight:900;line-height:1}
+    .sidebar-toggle:hover{background:#eee}
+    .sidebar-toggle:active{box-shadow:none;transform:translate(2px,2px)}
+    .app-shell.sidebar-collapsed{grid-template-columns:66px minmax(0,1fr)}
+    .sidebar-collapsed .sidebar{padding-left:8px;padding-right:8px;align-items:center}
+    .sidebar-collapsed .sidebar-toggle{align-self:center}
+    .sidebar-collapsed .sidebar-links{width:100%}
+    .sidebar-collapsed .side-link{justify-content:center;padding:10px 5px;gap:0}
+    .sidebar-collapsed .side-text{display:none}
+    @media(max-width:720px){
+      .sidebar{align-items:center}
+      .sidebar-links{flex:1;flex-direction:row}
+      .sidebar-toggle{align-self:center}
+      .sidebar-collapsed .sidebar{justify-content:flex-start}
+      .sidebar-collapsed .sidebar-links{width:auto;flex:0}
+      .sidebar-collapsed .side-link{width:43px;padding:7px;flex:none}
+    }
+
   </style>
 </head>
 <body>
@@ -162,10 +182,13 @@
         <a href="https://github.com/pragati11920-debug/torto" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
-<div class="app-shell">
+<div class="app-shell" id="app-shell">
     <aside class="sidebar" aria-label="Workspace navigation">
-      <a class="side-link" id="home-nav" href="#home" aria-current="page"><span class="side-glyph" aria-hidden="true">⌂</span>Home</a>
-      <a class="side-link" id="focus-nav" href="#focus"><span class="side-mascot" aria-hidden="true"><img src="/torto-logo.png" alt=""></span>Shell Mode <span class="sr-only">(Focus timer)</span></a>
+      <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-expanded="true" aria-controls="sidebar-links" aria-label="Minimize sidebar" title="Minimize sidebar"><span aria-hidden="true">«</span></button>
+      <div class="sidebar-links" id="sidebar-links">
+      <a class="side-link" id="home-nav" href="#home" aria-label="Home" title="Home" aria-current="page"><span class="side-glyph" aria-hidden="true">⌂</span><span class="side-text">Home</span></a>
+      <a class="side-link" id="focus-nav" href="#focus" aria-label="Shell Mode (Focus timer)" title="Shell Mode"><span class="side-mascot" aria-hidden="true"><img src="/torto-logo.png" alt=""></span><span class="side-text">Shell Mode</span></a>
+      </div>
     </aside>
     <main class="workspace">
       <section class="window" id="home-view" aria-labelledby="page-title">
@@ -470,6 +493,21 @@
     render();
   }
   addEventListener("hashchange",route);document.addEventListener("visibilitychange",render);addEventListener("pageshow",render);
+
+  const shell=$("app-shell"),sidebarToggle=$("sidebar-toggle");
+  let sidebarCollapsed=false;
+  try{sidebarCollapsed=localStorage.getItem("torto.sidebarCollapsed")==="true"}catch{}
+  function renderSidebar(){
+    shell.classList.toggle("sidebar-collapsed",sidebarCollapsed);
+    const action=sidebarCollapsed?"Expand sidebar":"Minimize sidebar";
+    sidebarToggle.setAttribute("aria-expanded",String(!sidebarCollapsed));
+    sidebarToggle.setAttribute("aria-label",action);
+    sidebarToggle.title=action;
+    sidebarToggle.querySelector("span").textContent=sidebarCollapsed?"»":"«";
+  }
+  sidebarToggle.addEventListener("click",()=>{sidebarCollapsed=!sidebarCollapsed;try{localStorage.setItem("torto.sidebarCollapsed",String(sidebarCollapsed))}catch{}renderSidebar()});
+  renderSidebar();
+
   route();setInterval(render,200);
 })();
 </script>
