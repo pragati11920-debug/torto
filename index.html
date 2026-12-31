@@ -220,6 +220,59 @@
     }
     @media(max-width:360px){.sidebar .side-link{font-size:11px}.sidebar .side-glyph{font-size:16px;width:16px}.sidebar-toggle{width:27px}.stat-value{font-size:21px}}
 
+  
+    /* Daily to-do notebook */
+    .todo-window{max-width:900px}
+    .todo-content{padding:clamp(20px,3.5vw,40px);min-width:0}
+    .todo-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;flex-wrap:wrap;margin-bottom:24px}
+    .todo-heading h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.065em;line-height:1;font-weight:900;margin:0}
+    .date-control{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+    .date-control button,.date-control input{min-height:39px;background:#fff;border:var(--line);padding:8px;font-size:13px;font-weight:800;border-radius:0}
+    .date-control button{min-width:36px;box-shadow:2px 2px 0 var(--ink)}
+    .date-control .today-button{padding:8px 12px;background:var(--chrome)}
+    .date-control input{min-width:0;max-width:155px}
+    .daily-summary{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:var(--line);background:#e6e6e4;padding:15px;margin-bottom:20px;box-shadow:3px 3px 0 var(--ink)}
+    .daily-summary strong{font-size:16px;font-weight:900}
+    .daily-summary span{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;font-weight:800}
+    .daily-meter{width:100%;height:12px;border:var(--line);background:white;overflow:hidden}
+    .daily-meter-fill{height:100%;width:0;background:repeating-linear-gradient(135deg,#1f1f1f 0,#1f1f1f 5px,#858585 5px,#858585 6px);transition:width .18s}
+    .todo-add{display:flex;gap:8px;margin-bottom:18px}
+    .todo-add input{min-width:0;flex:1;height:45px;border:var(--line);background:white;padding:10px 12px;border-radius:0;font-size:16px}
+    .todo-add button{min-width:77px}
+    .todo-list-window{border:var(--line);box-shadow:3px 3px 0 var(--ink);background:white}
+    .todo-list-title{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:var(--chrome);border-bottom:var(--line);font-size:13px;font-weight:800}
+    .todo-list{list-style:none;margin:0;padding:0}
+    .todo-item{display:flex;align-items:center;gap:12px;padding:14px 12px;border-top:1px solid #d0d0ce}
+    .todo-item:first-child{border-top:0}
+    .todo-check{appearance:none;width:21px;height:21px;border:var(--line);border-radius:0;flex:none;background:white;cursor:pointer;margin:0;display:grid;place-items:center}
+    .todo-check:checked{background:var(--ink);color:white}
+    .todo-check:checked:after{content:"✓";font-size:16px;font-weight:900;line-height:1}
+    .todo-text{flex:1;min-width:0;font-size:15px;line-height:1.4;font-weight:700;overflow-wrap:anywhere}
+    .todo-item.done .todo-text{text-decoration:line-through;color:#777}
+    .todo-action{border:1.5px solid var(--ink);padding:6px 10px;font-size:11px;font-weight:800;background:#eee;min-height:31px;flex:none}
+    .todo-action:hover{background:#c8c8c8}
+    .todo-edit{flex:1;min-width:0;border:var(--line);background:white;padding:8px;font-size:15px}
+    .todo-empty{padding:24px 14px;color:#555;font-size:14px;line-height:1.5}
+    .todo-error{margin:0 0 12px;font-size:13px;color:#333;font-weight:800}
+    .todo-progress-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px 14px}
+    .todo-progress-metric{border:1px solid #aaa;padding:10px;background:#f5f5f3}
+    .todo-progress-metric .stat-label{margin-bottom:5px}
+    .todo-progress-metric .stat-value{font-size:clamp(21px,3vw,29px)}
+    .todo-day-list{max-height:310px;overflow:auto;border-top:1px solid #c8c8c8;list-style:none;padding:0;margin:0}
+    .todo-day-row{display:grid;grid-template-columns:72px minmax(0,1fr) 62px;gap:10px;align-items:center;padding:11px 14px;border-top:1px solid #ddd;font-size:12px;font-weight:800}
+    .todo-day-row:first-child{border-top:0}
+    .todo-day-row a{text-decoration:none;text-underline-offset:3px}
+    .todo-day-row a:hover{text-decoration:underline}
+    .todo-day-row .daily-meter{height:10px;border:1px solid #151515}
+    .todo-day-count{text-align:right;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+    .todo-progress-empty{padding:4px 14px 16px}
+    @media(max-width:720px){
+      .todo-content{padding:19px 13px}.todo-heading{gap:14px;margin-bottom:19px}.date-control{width:100%}.date-control input{flex:1;max-width:none}.todo-item{gap:8px;padding:12px 9px}.todo-action{padding:6px 7px;font-size:10px}.todo-check{width:19px;height:19px}.todo-text{font-size:14px}
+      .todo-progress-metrics{gap:6px;padding:12px 9px}.todo-progress-metric{padding:8px 6px}.todo-day-row{padding:9px;gap:7px;grid-template-columns:60px minmax(0,1fr) 48px}
+      .sidebar-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;justify-items:stretch}.sidebar-links .side-link{min-height:37px}.sidebar-collapsed .sidebar-links{display:flex;flex-direction:row;gap:6px}
+    }
+    @media(prefers-reduced-motion:reduce){.daily-meter-fill{transition:none}}
+
   </style>
 </head>
 <body>
@@ -237,6 +290,7 @@
       <div class="sidebar-links" id="sidebar-links">
       <a class="side-link" id="home-nav" href="#home" aria-label="Home" title="Home" aria-current="page"><span class="side-glyph" aria-hidden="true">⌂</span><span class="side-text">Home</span></a>
       <a class="side-link" id="focus-nav" href="#focus" aria-label="Shell Mode (Focus timer)" title="Shell Mode"><span class="side-glyph" aria-hidden="true">◷</span><span class="side-text">Shell Mode</span></a>
+      <a class="side-link" id="todo-nav" href="#todos" aria-label="To-dos" title="To-dos"><span class="side-glyph" aria-hidden="true">☑</span><span class="side-text">To-dos</span></a>
       <a class="side-link" id="progress-nav" href="#progress" aria-label="Progress" title="Progress"><span class="side-glyph" aria-hidden="true">▥</span><span class="side-text">Progress</span></a>
       </div>
     </aside>
@@ -290,6 +344,26 @@
         <div class="window-footer focus-foot"><span class="status"><span class="status-dot" id="shell-status-dot" aria-hidden="true"></span><span id="shell-status" role="status" aria-live="polite">Ready when you are.</span></span><span class="cloud-status" id="cloud-status" role="status">Connecting to cloud…</span></div>
       </section>
 
+
+      <section class="window todo-window" id="todo-view" aria-labelledby="todo-title" hidden>
+        <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / daily-todos.txt</div><div class="window-lines"></div></div>
+        <div class="todo-content">
+          <div class="todo-heading"><h1 id="todo-title">To-dos</h1><div class="date-control" aria-label="Task date">
+            <button id="todo-prev" type="button" title="Previous day" aria-label="Previous day">‹</button>
+            <input id="todo-date" type="date" aria-label="Choose task date" min="1900-01-01" max="9999-12-31">
+            <button id="todo-next" type="button" title="Next day" aria-label="Next day">›</button>
+            <button class="today-button" id="todo-today" type="button">Today</button>
+          </div></div>
+          <div class="daily-summary"><strong id="daily-date-label">Today's tasks</strong><span id="daily-count">0 of 0 complete</span><div id="daily-meter" class="daily-meter" role="progressbar" aria-label="Daily task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="daily-meter-fill" id="daily-fill"></div></div></div>
+          <form id="todo-form" class="todo-add"><label class="sr-only" for="todo-input">New task</label><input id="todo-input" maxlength="160" required placeholder="Add a task…" autocomplete="off"><button class="timer-control start" type="submit">+ Add</button></form>
+          <p class="todo-error" id="todo-error" role="status" hidden></p>
+          <div class="todo-list-window"><div class="todo-list-title"><span>Checklist</span><span id="todo-pending">0 remaining</span></div>
+            <ul class="todo-list" id="todo-list"></ul>
+            <div class="todo-empty" id="todo-empty">No tasks for this date yet.</div>
+          </div>
+        </div>
+        <div class="window-footer"><span>Tasks are saved by date.</span><span class="cloud-status" id="todo-cloud-status" role="status">Connecting to cloud…</span></div>
+      </section>
       <section class="window progress-window" id="progress-view" aria-labelledby="progress-title" hidden>
         <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / progress.log</div><div class="window-lines"></div></div>
         <div class="progress-content">
@@ -303,6 +377,15 @@
           <section class="progress-panel" aria-labelledby="activity-title">
             <div class="progress-panel-title"><h2 id="activity-title">Daily focus time</h2><span id="activity-range"></span></div>
             <div class="chart-body"><div class="chart-scroll"><div class="activity-chart" id="activity-chart" role="list" aria-label="Focus duration by day"></div></div><p class="chart-note" id="activity-note">Break time is excluded.</p></div>
+          </section>
+
+          <section class="progress-panel" aria-labelledby="todo-progress-title"><div class="progress-panel-title"><h2 id="todo-progress-title">To-do progress</h2><a href="#todos" style="font-size:12px;font-weight:800;text-underline-offset:3px">Open daily list ↗</a></div>
+            <div class="todo-progress-metrics">
+              <div class="todo-progress-metric"><p class="stat-label">Completed</p><p class="stat-value" id="stat-todo-completed">0</p></div>
+              <div class="todo-progress-metric"><p class="stat-label">Planned</p><p class="stat-value" id="stat-todo-total">0</p></div>
+              <div class="todo-progress-metric"><p class="stat-label">Completion rate</p><p class="stat-value" id="stat-todo-percent">0%</p></div>
+            </div>
+            <ul class="todo-day-list" id="todo-day-list"></ul><div class="progress-empty todo-progress-empty" id="todo-progress-empty">No tasks planned in this period yet.</div>
           </section>
           <div class="progress-split">
             <section class="progress-panel" aria-labelledby="recent-title"><div class="progress-panel-title"><h2 id="recent-title">Recent sessions</h2></div><ul class="session-list" id="recent-sessions"></ul><div class="progress-empty" id="sessions-empty">No focus sessions logged yet. <a href="#focus">Start a Shell Mode session ↗</a></div></section>
@@ -358,7 +441,7 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const KEY = "torto.shell-mode.v1";
-  const fresh = () => ({version:1,focusMinutes:25,breakMinutes:5,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
+  const fresh = () => ({version:1,focusMinutes:25,breakMinutes:5,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],todos:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
   const isNum = n => Number.isFinite(n) && n >= 0;
   const bounded = (n,min,max,fallback) => Number.isInteger(n) && n>=min && n<=max ? n : fallback;
   function load(){
@@ -381,6 +464,7 @@
       d.customReasons=Array.isArray(s.customReasons)?s.customReasons.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.slice(0,100)).slice(0,20):[];
       d.pauseHistory=Array.isArray(s.pauseHistory)?s.pauseHistory.filter(x=>x&&typeof x.reason==="string"&&isNum(x.startedAt)&&isNum(x.resumeAt)).slice(-100):[];
       d.sessionHistory=Array.isArray(s.sessionHistory)?s.sessionHistory.filter(x=>x&&typeof x.id==="string"&&isNum(x.activeMs)&&isNum(x.endedAt)).slice(-100):[];
+      d.todos=Array.isArray(s.todos)?s.todos.filter(t=>t&&typeof t.id==="string"&&typeof t.text==="string"&&t.text.trim()&&typeof t.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t=>({id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,done:t.done===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null})):[];
       if(s.tracking&&typeof s.tracking.id==="string"&&isNum(s.tracking.startedAt)&&["pomodoro","stopwatch"].includes(s.tracking.mode)){d.tracking={id:s.tracking.id.slice(0,80),mode:s.tracking.mode,phase:s.tracking.phase==="break"?"break":"focus",task:typeof s.tracking.task==="string"?s.tracking.task.slice(0,200):"",startedAt:s.tracking.startedAt}}
       const q=s.pause;
       if(q&&q.mode===d.mode&&typeof q.reason==="string"&&isNum(q.startedAt)&&isNum(q.resumeAt)&&q.resumeAt-q.startedAt>=60000&&q.resumeAt-q.startedAt<=300000&&((q.mode==="pomodoro"&&d.pomodoro.status==="paused")||(q.mode==="stopwatch"&&d.stopwatch.status==="paused")))d.pause={mode:q.mode,reason:q.reason.slice(0,100),startedAt:q.startedAt,resumeAt:q.resumeAt};
@@ -405,7 +489,7 @@
   try{if(!/^[0-9a-f]{64}$/.test(device||"")){device=randomHex();localPut(DEVICE_KEY,device)}}catch{device=null}
   let revision=Number(localGet(REV_KEY)||0),dirty=localGet(DIRTY_KEY)==="1";
   let cloudReady=false,cloudBusy=false,cloudTimer=null,cloudRetry=0;
-  const cloudLabel=(text,error=false)=>{if(cloudStatus){cloudStatus.textContent=text;cloudStatus.dataset.state=error?"error":"ok"}};
+  const cloudLabel=(text,error=false)=>{for(const el of [cloudStatus,$("todo-cloud-status")]){if(el){el.textContent=text;el.dataset.state=error?"error":"ok"}}};
   const setDirty=value=>{dirty=value;localPut(DIRTY_KEY,value?"1":"0")};
   const scheduleSync=(delay=800)=>{if(!device)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(syncCloud,delay)};
   async function cloudRequest(body){
@@ -526,7 +610,7 @@
     const msg=status==="running"?(pom?(p.phase==="focus"?"Focus in progress.":"Break in progress."):"Stopwatch running."):status==="paused"?"Paused.":status==="finished"?(p.phase==="focus"?"Focus complete! Take a break.":"Break complete! Ready to focus?"):"Ready when you are.";
     set(ui.status,msg);ui.dot.classList.toggle("running",status==="running");ui.dot.classList.toggle("finished",status==="finished");
     ui.clear.disabled=!state.task;
-    renderProgress();
+    renderProgress();renderTodos();
     const visible=active(),wasVisible=!overlay.screen.hidden;
     overlay.screen.hidden=!visible;overlay.desktop.hidden=visible;
     if(visible){
@@ -639,7 +723,7 @@
   ui.clear.addEventListener("click",()=>{state.task="";ui.task.value="";save();render();ui.task.focus()});
 
   const progressUi={view:$("progress-view"),nav:$("progress-nav"),week:$("period-week"),month:$("period-month"),time:$("stat-time"),sessions:$("stat-sessions"),streak:$("stat-streak"),pauses:$("stat-pauses"),chart:$("activity-chart"),range:$("activity-range"),note:$("activity-note"),recent:$("recent-sessions"),recentEmpty:$("sessions-empty"),reasons:$("pause-reasons"),reasonsEmpty:$("pauses-empty")};
-  let period=7,progressStamp="",progressStateRef=null;
+  let period=7,progressStamp="",progressStateRef=null,progressTodosRef=null;
   const dayKey=date=>[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
   function daysAgo(n,now=new Date()){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate());d.setDate(d.getDate()-n);return d}
   const shortDate=d=>new Intl.DateTimeFormat(undefined,{month:"short",day:"numeric"}).format(d);
@@ -650,16 +734,89 @@
     return seconds?seconds+"s":ms>0?"<1s":"0m";
   }
   const node=(tag,className,text)=>{const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n};
+
+  const todoUi={view:$("todo-view"),nav:$("todo-nav"),date:$("todo-date"),prev:$("todo-prev"),next:$("todo-next"),today:$("todo-today"),label:$("daily-date-label"),count:$("daily-count"),meter:$("daily-meter"),fill:$("daily-fill"),form:$("todo-form"),input:$("todo-input"),list:$("todo-list"),pending:$("todo-pending"),empty:$("todo-empty"),error:$("todo-error")};
+  let selectedDate=dayKey(new Date()),editingId=null,todoRef=null,todoStamp="";
+  const dateFromKey=key=>{const [y,m,d]=key.split("-").map(Number);return new Date(y,m-1,d)};
+  function validDay(key){return /^\d{4}-\d{2}-\d{2}$/.test(key)&&key>="1900-01-01"&&key<="9999-12-31"&&dayKey(dateFromKey(key))===key}
+  function todoError(message){set(todoUi.error,message);todoUi.error.hidden=!message}
+  function chooseTodoDate(key){
+    if(!validDay(key))return;
+    selectedDate=key;editingId=null;todoUi.date.value=key;todoError("");renderTodos();
+  }
+  function shiftTodoDate(amount){const d=dateFromKey(selectedDate);d.setDate(d.getDate()+amount);chooseTodoDate(dayKey(d))}
+  function fitsTodoStorage(todos){
+    try{return new TextEncoder().encode(JSON.stringify({...state,todos})).length<380000}catch{return false}
+  }
+  function setTodos(todos){
+    if(!fitsTodoStorage(todos)){todoError("Your saved history is full. Delete an old task before adding more.");return false}
+    state.todos=todos;todoError("");save();render();return true;
+  }
+  function removeTask(id){
+    const t=state.todos.find(t=>t.id===id);if(!t)return;
+    if(!confirm("Delete this task?"))return;
+    editingId=null;setTodos(state.todos.filter(t=>t.id!==id));
+  }
+  function toggleTask(id,done){setTodos(state.todos.map(t=>t.id===id?{...t,done,completedAt:done?Date.now():null}:t))}
+  function renderTodos(){
+    if(todoUi.view.hidden)return;
+    const stamp=selectedDate+"|"+(editingId||"")+"|"+dayKey(new Date());
+    if(todoRef===state.todos&&todoStamp===stamp)return;
+    todoRef=state.todos;todoStamp=stamp;todoUi.date.value=selectedDate;
+    const list=state.todos.filter(t=>t.date===selectedDate);
+    const done=list.filter(t=>t.done).length,percent=list.length?Math.round(done/list.length*100):0;
+    set(todoUi.label,selectedDate===dayKey(new Date())?"Today's tasks":new Intl.DateTimeFormat(undefined,{weekday:"long",month:"short",day:"numeric",year:"numeric"}).format(dateFromKey(selectedDate)));
+    set(todoUi.count,done+" of "+list.length+" complete");set(todoUi.pending,(list.length-done)+" remaining");todoUi.fill.style.width=percent+"%";todoUi.meter.setAttribute("aria-valuenow",String(percent));
+    todoUi.list.replaceChildren();todoUi.empty.hidden=list.length>0;
+    for(const task of list){
+      const row=node("li","todo-item"+(task.done?" done":""));
+      const check=node("input","todo-check");check.type="checkbox";check.checked=task.done;check.setAttribute("aria-label","Mark "+task.text+(task.done?" incomplete":" complete"));check.addEventListener("change",()=>toggleTask(task.id,check.checked));
+      row.append(check);
+      if(editingId===task.id){
+        const input=node("input","todo-edit");input.value=task.text;input.maxLength=160;input.setAttribute("aria-label","Edit task");
+        const saveButton=node("button","todo-action","Save");saveButton.type="button";const cancel=node("button","todo-action","Cancel");cancel.type="button";
+        const finish=()=>{const value=input.value.trim();if(!value){todoError("Enter a task description.");return}const updated=state.todos.map(t=>t.id===task.id?{...t,text:value}:t);if(!fitsTodoStorage(updated)){todoError("Your saved history is full.");return}editingId=null;setTodos(updated)};
+        saveButton.addEventListener("click",finish);cancel.addEventListener("click",()=>{editingId=null;todoError("");renderTodos()});
+        input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();finish()}else if(e.key==="Escape"){editingId=null;todoError("");renderTodos()}});
+        row.append(input,saveButton,cancel);
+      }else{
+        const text=node("span","todo-text",task.text);const edit=node("button","todo-action","Edit");edit.type="button";edit.setAttribute("aria-label","Edit "+task.text);
+        const del=node("button","todo-action","Delete");del.type="button";del.setAttribute("aria-label","Delete "+task.text);
+        edit.addEventListener("click",()=>{editingId=task.id;todoError("");renderTodos();todoUi.list.querySelector(".todo-edit")?.focus()});del.addEventListener("click",()=>removeTask(task.id));
+        row.append(text,edit,del);
+      }
+      todoUi.list.append(row);
+    }
+  }
+  todoUi.form.addEventListener("submit",e=>{e.preventDefault();const text=todoUi.input.value.trim();if(!text){todoError("Enter a task first.");return}const id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);if(setTodos([...state.todos,{id,text:text.slice(0,160),date:selectedDate,done:false,createdAt:Date.now(),completedAt:null}])){todoUi.input.value="";todoUi.input.focus()}});
+  todoUi.date.addEventListener("change",()=>chooseTodoDate(todoUi.date.value));
+  todoUi.prev.addEventListener("click",()=>shiftTodoDate(-1));todoUi.next.addEventListener("click",()=>shiftTodoDate(1));todoUi.today.addEventListener("click",()=>chooseTodoDate(dayKey(new Date())));
+  const todoProgress={completed:$("stat-todo-completed"),total:$("stat-todo-total"),percent:$("stat-todo-percent"),days:$("todo-day-list"),empty:$("todo-progress-empty")};
+  function renderTodoProgress(keys){
+    const planned=state.todos.filter(t=>keys.includes(t.date)),completed=planned.filter(t=>t.done).length;
+    set(todoProgress.completed,String(completed));set(todoProgress.total,String(planned.length));set(todoProgress.percent,(planned.length?Math.round(completed/planned.length*100):0)+"%");
+    todoProgress.days.replaceChildren();todoProgress.empty.hidden=planned.length>0;
+    const grouped=new Map();
+    for(const t of planned){const v=grouped.get(t.date)||{total:0,done:0};v.total++;if(t.done)v.done++;grouped.set(t.date,v)}
+    for(const [date,v] of [...grouped.entries()].sort((a,b)=>b[0].localeCompare(a[0]))){
+      const percent=Math.round(v.done/v.total*100),row=node("li","todo-day-row"),link=node("a","",shortDate(dateFromKey(date)));
+      link.href="#todos";link.setAttribute("aria-label","Open to-dos for "+date);link.addEventListener("click",()=>chooseTodoDate(date));
+      const meter=node("div","daily-meter");meter.setAttribute("role","progressbar");meter.setAttribute("aria-label",date+" task completion");meter.setAttribute("aria-valuemin","0");meter.setAttribute("aria-valuemax","100");meter.setAttribute("aria-valuenow",String(percent));
+      const fill=node("div","daily-meter-fill");fill.style.width=percent+"%";meter.append(fill);row.append(link,meter,node("span","todo-day-count",v.done+"/"+v.total));todoProgress.days.append(row);
+    }
+  }
+
   function renderProgress(){
     if(progressUi.view.hidden)return;
     const all=state.sessionHistory.filter(x=>x&&Number.isFinite(x.activeMs)&&x.activeMs>0&&Number.isFinite(x.endedAt)&&(x.mode==="stopwatch"||(x.mode==="pomodoro"&&x.phase==="focus")));
     const pauses=state.pauseHistory.filter(x=>x&&Number.isFinite(x.startedAt)&&typeof x.reason==="string");
     const now=new Date(),today=dayKey(now);
     const stamp=[period,today,state.sessionHistory.length,state.sessionHistory.at(-1)?.id,state.pauseHistory.length,state.pauseHistory.at(-1)?.startedAt].join("|");
-    if(progressStateRef===state&&stamp===progressStamp)return;
-    progressStateRef=state;progressStamp=stamp;
+    if(progressStateRef===state&&progressTodosRef===state.todos&&stamp===progressStamp)return;
+    progressStateRef=state;progressTodosRef=state.todos;progressStamp=stamp;
     const days=Array.from({length:period},(_,i)=>daysAgo(period-1-i,now));
     const keys=days.map(dayKey),first=keys[0];
+    renderTodoProgress(keys);
     const sessions=all.filter(s=>{const key=dayKey(new Date(s.endedAt));return key>=first&&key<=today});
     const selectedPauses=pauses.filter(p=>{const key=dayKey(new Date(p.startedAt));return key>=first&&key<=today});
     const totals=new Map(keys.map(k=>[k,0]));
@@ -698,10 +855,10 @@
   progressUi.week.addEventListener("click",()=>choosePeriod(7));progressUi.month.addEventListener("click",()=>choosePeriod(30));
 
   function route(){
-    const focus=location.hash==="#focus",progress=location.hash==="#progress",home=!focus&&!progress;
-    ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;
-    for(const [nav,selected] of [[ui.homeNav,home],[ui.focusNav,focus],[progressUi.nav,progress]]){nav.toggleAttribute("aria-current",selected);if(selected)nav.setAttribute("aria-current","page")}
-    document.title=focus?"Shell Mode — Torto":progress?"Progress — Torto":"Torto — Work in progress";
+    const focus=location.hash==="#focus",progress=location.hash==="#progress",todos=location.hash==="#todos",home=!focus&&!progress&&!todos;
+    ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;todoUi.view.hidden=!todos;
+    for(const [nav,selected] of [[ui.homeNav,home],[ui.focusNav,focus],[todoUi.nav,todos],[progressUi.nav,progress]]){nav.toggleAttribute("aria-current",selected);if(selected)nav.setAttribute("aria-current","page")}
+    document.title=focus?"Shell Mode — Torto":progress?"Progress — Torto":todos?"To-dos — Torto":"Torto — Work in progress";
     render();
   }
   addEventListener("hashchange",route);document.addEventListener("visibilitychange",render);addEventListener("pageshow",render);

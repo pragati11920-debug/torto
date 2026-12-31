@@ -1,6 +1,6 @@
 const origins = new Set(["https://torto-alpha.vercel.app","https://torto-pragati11920-debug.vercel.app"]);
 const encoder = new TextEncoder();
-const maxPayload=90000;
+const maxPayload=450000;
 const table="torto_guest_state";
 Deno.serve(async req => {
   const origin=req.headers.get("origin")||"";
