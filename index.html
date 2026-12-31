@@ -278,6 +278,15 @@
     .sidebar-collapsed .side-glyph{font-size:27px;width:29px}
     @media(max-width:720px){.sidebar .side-glyph{font-size:22px;width:24px}.sidebar-collapsed .side-glyph{font-size:24px;width:25px}}
     @media(max-width:360px){.sidebar .side-glyph{font-size:20px;width:22px}}
+  
+    .pause-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;padding:13px 14px}
+    .pause-reason-text{font-size:13px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+    .pause-share{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:900;white-space:nowrap;letter-spacing:-.04em}
+    .pause-meter{grid-column:1 / -1;height:9px;border:1px solid var(--ink);background:#f0f0ee;overflow:hidden}
+    .pause-meter-fill{height:100%;background:repeating-linear-gradient(135deg,#1f1f1f 0,#1f1f1f 4px,#777 4px,#777 5px)}
+    .pause-count{grid-column:1 / -1;font-size:11px;color:#555;font-weight:600}
+    .pause-list{max-height:380px;overflow:auto}
+
   </style>
 </head>
 <body>
@@ -394,10 +403,10 @@
           </section>
           <div class="progress-split">
             <section class="progress-panel" aria-labelledby="recent-title"><div class="progress-panel-title"><h2 id="recent-title">Recent sessions</h2></div><ul class="session-list" id="recent-sessions"></ul><div class="progress-empty" id="sessions-empty">No focus sessions logged yet. <a href="#focus">Start a Shell Mode session ↗</a></div></section>
-            <section class="progress-panel" aria-labelledby="pauses-title"><div class="progress-panel-title"><h2 id="pauses-title">Pause reasons</h2></div><ul class="pause-list" id="pause-reasons"></ul><div class="progress-empty" id="pauses-empty">No pauses logged in this period.</div></section>
+            <section class="progress-panel" aria-labelledby="pauses-title"><div class="progress-panel-title"><h2 id="pauses-title">Pause breakdown</h2><span id="pause-breakdown-total">By frequency</span></div><ul class="pause-list" id="pause-reasons"></ul><div class="progress-empty" id="pauses-empty">No pauses logged in this period.</div></section>
           </div>
         </div>
-        <div class="window-footer progress-foot"><span>Based on your saved Shell Mode history.</span><span>Latest 100 sessions</span></div>
+        <div class="window-footer progress-foot"><span>Based on your saved Shell Mode history.</span><span>Latest 100 sessions and pauses</span></div>
       </section>
     </main>
     </div>
@@ -426,7 +435,7 @@
         <select id="pause-reason" required>
           <option value="" disabled selected>Select a reason</option>
           <option value="Water refill">Water refill</option>
-          <option value="Bathroom">Bathroom</option>
+          <option value="Bathroom">Bathroom / pee break</option>
           <option value="Stretch">Stretch</option>
           <option value="Unexpected interruption">Unexpected interruption</option>
           <option value="custom">+ Add custom reason</option>
@@ -852,9 +861,26 @@
       left.append(task,node("p","session-meta",shortDate(new Date(s.endedAt))+" · "+mode+" · "+status));row.append(left,node("span","session-length",timeText(s.activeMs,true)));progressUi.recent.append(row);
     });
     const reasonCount=new Map();
-    selectedPauses.forEach(p=>{const reason=p.reason.trim();if(reason)reasonCount.set(reason,(reasonCount.get(reason)||0)+1)});
+    const bathroomAliases=new Set(["bathroom","bathroom break","bathroom / pee break","pee","pee break","toilet","toilet break","restroom","restroom break"]);
+    selectedPauses.forEach(p=>{
+      const original=p.reason.trim().replace(/\s+/g," ");if(!original)return;
+      const normalized=original.toLowerCase();
+      const category=bathroomAliases.has(normalized)?"bathroom":normalized;
+      const label=bathroomAliases.has(normalized)?"Bathroom / pee break":original;
+      const entry=reasonCount.get(category)||{label,count:0};entry.count++;reasonCount.set(category,entry);
+    });
+    const pauseTotal=[...reasonCount.values()].reduce((sum,entry)=>sum+entry.count,0);
+    set($("pause-breakdown-total"),pauseTotal+" "+(pauseTotal===1?"pause":"pauses")+" · by frequency");
     progressUi.reasons.replaceChildren();progressUi.reasonsEmpty.hidden=reasonCount.size>0;
-    [...reasonCount.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,8).forEach(([reason,count])=>{const row=node("li","pause-row");row.append(node("span","pause-reason-text",reason),node("span","pause-count",String(count)));progressUi.reasons.append(row)});
+    [...reasonCount.values()].sort((a,b)=>b.count-a.count||a.label.localeCompare(b.label)).forEach(({label,count})=>{
+      const percent=pauseTotal?100*count/pauseTotal:0;
+      const formatted=new Intl.NumberFormat(undefined,{maximumFractionDigits:1}).format(percent)+"%";
+      const row=node("li","pause-row"),meter=node("div","pause-meter"),fill=node("div","pause-meter-fill");
+      meter.setAttribute("role","progressbar");meter.setAttribute("aria-label",label+" share of pauses");meter.setAttribute("aria-valuemin","0");meter.setAttribute("aria-valuemax","100");meter.setAttribute("aria-valuenow",String(Math.round(percent*10)/10));
+      fill.style.width=percent+"%";meter.append(fill);
+      row.append(node("span","pause-reason-text",label),node("span","pause-share",formatted),meter,node("span","pause-count",count+" of "+pauseTotal+" "+(pauseTotal===1?"pause":"pauses")));
+      progressUi.reasons.append(row);
+    });
   }
   function choosePeriod(value){period=value;progressUi.week.setAttribute("aria-pressed",String(period===7));progressUi.month.setAttribute("aria-pressed",String(period===30));renderProgress()}
   progressUi.week.addEventListener("click",()=>choosePeriod(7));progressUi.month.addEventListener("click",()=>choosePeriod(30));
