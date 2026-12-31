@@ -59,6 +59,71 @@
     }
     @media(max-width:350px){.menu{gap:11px}.menu-bar{padding:0 8px}.brand{font-size:18px}.intro h2{font-size:32px}.window-footer{font-size:10px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+  
+    /* Shell Mode workspace */
+    [hidden]{display:none!important}
+    button,input{font:inherit;color:inherit}
+    button{cursor:pointer}
+    button:disabled{cursor:not-allowed;opacity:.5}
+    button:focus-visible,input:focus-visible{outline:3px dashed var(--ink);outline-offset:3px}
+    .app-shell{flex:1;display:grid;grid-template-columns:206px minmax(0,1fr);align-items:stretch}
+    .sidebar{background:#d6d6d4;border-right:var(--line);padding:22px 12px;display:flex;flex-direction:column;gap:8px}
+    .side-link{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;text-decoration:none;font-size:14px;font-weight:800;border:2px solid transparent}
+    .side-link:hover{background:#f0f0ee;border-color:var(--ink)}
+    .side-link[aria-current="page"]{background:var(--ink);color:white;border-color:var(--ink);box-shadow:3px 3px 0 #888}
+    .side-glyph{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:19px;line-height:1;text-align:center;width:24px;flex:none}
+    .side-mascot{height:24px;width:27px;display:grid;place-items:center;overflow:hidden;flex:none}
+    .side-mascot img{width:39px;height:39px;transform:translate(-5px,-7px);image-rendering:pixelated}
+    .workspace{min-width:0;align-content:center;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px)}
+    .focus-window{max-width:850px}
+    .focus-content{padding:clamp(21px,4vw,45px)}
+    .focus-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:24px}
+    .focus-heading h1{font-size:clamp(32px,4vw,52px);font-weight:900;letter-spacing:-.065em;line-height:1;margin:0}
+    .focus-heading p{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;margin:7px 0 0;color:#555}
+    .shell-mark{height:56px;width:78px;overflow:hidden;display:grid;place-items:center;flex:none}
+    .shell-mark img{width:106px;height:106px;transform:translate(-14px,-23px);image-rendering:pixelated}
+    .timer-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:17px}
+    .utility{border:var(--line);background:var(--chrome);padding:11px 14px;font-weight:800;min-height:44px;text-align:center;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
+    .utility:hover{background:#e5e5e3}
+    .utility[aria-expanded="true"]{background:var(--ink);color:white}
+    .settings-panel{background:#efefed;border:var(--line);padding:16px;margin-bottom:17px}
+    .settings-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .settings-fields label,.task-label{display:block;font-size:13px;font-weight:800}
+    .settings-fields input,.task-field{width:100%;border:var(--line);border-radius:0;background:white;min-height:44px;padding:10px 12px;margin-top:7px;font-size:16px}
+    .settings-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+    .small-button{background:white;border:var(--line);padding:8px 12px;font-size:13px;font-weight:800;min-height:37px}
+    .small-button.primary{background:var(--ink);color:white}
+    .settings-message{font-size:12px;color:#444;flex:1;min-width:160px;margin:0}
+    .timer-face{border:var(--line);background:white;padding:clamp(20px,4vw,35px) clamp(16px,4vw,35px);text-align:center;position:relative;box-shadow:4px 4px 0 var(--ink)}
+    .phase-tabs{display:inline-flex;border:var(--line);margin:0 auto 20px;background:#e4e4e2}
+    .phase-button{border:0;background:transparent;font-size:13px;font-weight:800;padding:9px 16px;min-width:88px}
+    .phase-button+.phase-button{border-left:var(--line)}
+    .phase-button[aria-pressed="true"]{background:var(--ink);color:#fff}
+    .mode-label{font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700;margin:0 0 12px}
+    .clock{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums;font-size:clamp(58px,8vw,112px);letter-spacing:-.08em;font-weight:800;line-height:1;margin:0;white-space:nowrap}
+    .clock.long{font-size:clamp(42px,6vw,84px)}
+    .end-time{display:flex;justify-content:center;align-items:center;gap:7px;min-height:28px;margin:17px 0;color:#3a3a3a;font-size:14px}
+    .end-time strong{font-weight:800}
+    .progress-track{height:12px;border:var(--line);background:repeating-linear-gradient(90deg,#eee 0,#eee 7px,#fff 7px,#fff 10px);overflow:hidden;margin:13px auto 23px;max-width:440px}
+    .progress-fill{height:100%;width:0;background:repeating-linear-gradient(90deg,#5e923c 0,#5e923c 9px,#d3e9b1 9px,#d3e9b1 11px);transition:width .15s linear}
+    .timer-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+    .timer-control{min-height:46px;min-width:104px;padding:12px 20px;border:var(--line);font-weight:800;background:var(--chrome);box-shadow:3px 3px 0 var(--ink)}
+    .timer-control.start{background:#151515;color:white;min-width:145px}
+    .timer-control:hover{filter:brightness(1.13);transform:translate(-1px,-1px)}
+    .timer-control:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+    .task-panel{margin-top:25px}
+    .task-label{font-size:15px}
+    .task-row{display:flex;gap:8px;align-items:stretch;margin-top:8px}
+    .task-field{margin-top:0;flex:1;min-width:0}
+    .task-row button{flex:none}
+    .focus-foot{justify-content:flex-start}
+    .focus-foot .status-dot.running{background:#80af52}
+    .focus-foot .status-dot.finished{background:#eac35b}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:1020px){.app-shell{grid-template-columns:166px minmax(0,1fr)}.sidebar{padding:17px 8px}.side-link{padding:9px 8px}.hero{grid-template-columns:1fr}.mascot-pane{border-left:0;border-top:var(--line)}.intro{padding:40px}.mascot-pane{padding:28px}.intro h1{font-size:clamp(78px,12vw,116px)}}
+    @media(max-width:720px){.app-shell{display:flex;flex-direction:column}.sidebar{flex-direction:row;border-right:0;border-bottom:var(--line);padding:7px 10px;gap:8px}.side-link{flex:1;justify-content:center;min-height:41px;padding:7px 8px}.workspace{padding:18px 12px 24px;align-content:start}.focus-content{padding:17px 13px}.focus-heading{margin-bottom:18px}.focus-heading h1{font-size:37px}.clock{font-size:clamp(53px,15vw,88px)}.clock.long{font-size:clamp(38px,11vw,70px)}.focus-heading p{font-size:11px}.timer-face{padding:23px 12px}.timer-toolbar{gap:8px}.utility{padding:9px;font-size:12px}.end-time{font-size:12px}.timer-control{min-width:90px;padding:10px 17px}.timer-control.start{min-width:120px}.task-panel{margin-top:22px}.settings-fields{gap:10px}.intro{padding:32px 23px 35px}.shell-mark{width:60px}.shell-mark img{transform:translate(-23px,-23px)}}
+    @media(prefers-reduced-motion:reduce){.progress-fill{transition:none}}
+
   </style>
 </head>
 <body>
@@ -66,12 +131,17 @@
     <header class="menu-bar">
       <a class="brand" href="/" aria-label="Torto home"><span class="brand-icon" aria-hidden="true"><img src="/torto-logo.png" alt=""></span>torto.</a>
       <nav class="menu" aria-label="Main navigation">
-        <a href="/" aria-current="page">Home</a>
+        <a href="#home">Home</a>
         <a href="https://github.com/pragati11920-debug/torto" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
+<div class="app-shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <a class="side-link" id="home-nav" href="#home" aria-current="page"><span class="side-glyph" aria-hidden="true">⌂</span>Home</a>
+      <a class="side-link" id="focus-nav" href="#focus"><span class="side-mascot" aria-hidden="true"><img src="/torto-logo.png" alt=""></span>Shell Mode <span class="sr-only">(Focus timer)</span></a>
+    </aside>
     <main class="workspace">
-      <section class="window" aria-labelledby="page-title">
+      <section class="window" id="home-view" aria-labelledby="page-title">
         <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / home</div><div class="window-lines"></div></div>
         <div class="hero">
           <div class="intro">
@@ -88,7 +158,191 @@
         </div>
         <div class="window-footer"><span class="status"><span class="status-dot" aria-hidden="true"></span>Under development</span><span>torto-alpha.vercel.app</span></div>
       </section>
+
+      <section class="window focus-window" id="focus-view" aria-labelledby="focus-title" hidden>
+        <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / shell-mode.exe</div><div class="window-lines"></div></div>
+        <div class="focus-content">
+          <header class="focus-heading"><div><h1 id="focus-title" tabindex="-1">Shell Mode</h1><p>Focus timer</p></div><div class="shell-mark" aria-hidden="true"><img src="/torto-logo.png" alt=""></div></header>
+          <div class="timer-toolbar">
+            <button class="utility" id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-panel">⚙ Customize time</button>
+            <button class="utility" id="mode-toggle" type="button">Use stopwatch ↗</button>
+          </div>
+          <form id="settings-panel" class="settings-panel" hidden>
+            <div class="settings-fields"><label for="focus-minutes">Focus time (min)<input id="focus-minutes" type="number" min="1" max="180" step="1" required value="25"></label><label for="break-minutes">Break time (min)<input id="break-minutes" type="number" min="1" max="60" step="1" required value="5"></label></div>
+            <div class="settings-actions"><button class="small-button primary" type="submit">Save times</button><button class="small-button" id="settings-cancel" type="button">Cancel</button><p class="settings-message" id="settings-note">Changes apply to the next session if one is in progress.</p></div>
+          </form>
+          <div class="timer-face">
+            <div class="phase-tabs" id="phase-tabs" aria-label="Pomodoro phase">
+              <button class="phase-button" id="phase-focus" type="button" aria-pressed="true">Focus</button>
+              <button class="phase-button" id="phase-break" type="button" aria-pressed="false">Break</button>
+            </div>
+            <p class="mode-label" id="mode-label">Focus session</p>
+            <div class="clock" id="clock" role="timer" aria-label="25 minutes remaining">25:00</div>
+            <div class="end-time"><span id="end-label">Ends at</span><strong id="end-value">—</strong></div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+            <div class="timer-actions"><button type="button" class="timer-control start" id="start-pause">Start</button><button type="button" class="timer-control" id="reset-timer">Reset</button><button type="button" class="timer-control" id="next-phase" hidden>Start break</button></div>
+          </div>
+          <div class="task-panel">
+            <label class="task-label" for="session-task">What are you working on?</label>
+            <div class="task-row"><input class="task-field" id="session-task" type="text" maxlength="200" placeholder="e.g. Revise DBMS unit 1" autocomplete="off"><button class="small-button" id="clear-task" type="button">Clear</button></div>
+          </div>
+        </div>
+        <div class="window-footer focus-foot"><span class="status"><span class="status-dot" id="shell-status-dot" aria-hidden="true"></span><span id="shell-status" role="status" aria-live="polite">Ready when you are.</span></span></div>
+      </section>
     </main>
+    </div>
   </div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const KEY = "torto.shell-mode.v1";
+  const fresh = () => ({version:1,focusMinutes:25,breakMinutes:5,mode:"pomodoro",task:"",pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
+  const isNum = n => Number.isFinite(n) && n >= 0;
+  const bounded = (n,min,max,fallback) => Number.isInteger(n) && n>=min && n<=max ? n : fallback;
+  function load(){
+    const d=fresh();
+    try{
+      const s=JSON.parse(localStorage.getItem(KEY));
+      if(!s||s.version!==1)return d;
+      d.focusMinutes=bounded(s.focusMinutes,1,180,25);d.breakMinutes=bounded(s.breakMinutes,1,60,5);
+      d.mode=s.mode==="stopwatch"?"stopwatch":"pomodoro";d.task=typeof s.task==="string"?s.task.slice(0,200):"";
+      const p=s.pomodoro;
+      if(p&&["focus","break"].includes(p.phase)&&isNum(p.duration)&&p.duration>0&&isNum(p.remaining)&&["idle","running","paused","finished"].includes(p.status)){
+        d.pomodoro={phase:p.phase,duration:p.duration,remaining:Math.min(p.remaining,p.duration),deadline:p.status==="running"&&isNum(p.deadline)?p.deadline:null,status:p.status};
+        if(d.pomodoro.status==="running"&&d.pomodoro.deadline===null)d.pomodoro.status="paused";
+      } else {d.pomodoro.duration=d.focusMinutes*60000;d.pomodoro.remaining=d.pomodoro.duration}
+      const w=s.stopwatch;
+      if(w&&isNum(w.elapsed)&&["idle","running","paused"].includes(w.status)){
+        d.stopwatch={elapsed:w.elapsed,startedAt:w.status==="running"&&isNum(w.startedAt)?w.startedAt:null,status:w.status};
+        if(d.stopwatch.status==="running"&&d.stopwatch.startedAt===null)d.stopwatch.status="paused";
+      }
+      return d;
+    }catch{return d}
+  }
+  let state=load();
+  const ui={home:$("home-view"),focus:$("focus-view"),homeNav:$("home-nav"),focusNav:$("focus-nav"),settings:$("settings-panel"),settingsToggle:$("settings-toggle"),focusMinutes:$("focus-minutes"),breakMinutes:$("break-minutes"),modeToggle:$("mode-toggle"),phaseTabs:$("phase-tabs"),phaseFocus:$("phase-focus"),phaseBreak:$("phase-break"),modeLabel:$("mode-label"),clock:$("clock"),endLabel:$("end-label"),endValue:$("end-value"),progress:$("progress-track"),fill:$("progress-fill"),start:$("start-pause"),reset:$("reset-timer"),next:$("next-phase"),task:$("session-task"),clear:$("clear-task"),status:$("shell-status"),dot:$("shell-status-dot")};
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}};
+  const duration=phase=>(phase==="focus"?state.focusMinutes:state.breakMinutes)*60000;
+  const newPomodoro=phase=>({phase,duration:duration(phase),remaining:duration(phase),deadline:null,status:"idle"});
+  const remaining=(now=Date.now())=>state.pomodoro.status==="running"?Math.max(0,state.pomodoro.deadline-now):state.pomodoro.remaining;
+  const elapsed=(now=Date.now())=>state.stopwatch.elapsed+(state.stopwatch.status==="running"?Math.max(0,now-state.stopwatch.startedAt):0);
+  const set=(el,value)=>{if(el.textContent!==value)el.textContent=value};
+  function fmt(ms,countdown=false){
+    const sec=Math.max(0,countdown?Math.ceil(ms/1000):Math.floor(ms/1000));
+    const h=Math.floor(sec/3600),m=Math.floor(sec/60)%60,s=sec%60;
+    const pad=x=>String(x).padStart(2,"0");
+    return h>0?pad(h)+":"+pad(m)+":"+pad(s):pad(m)+":"+pad(s);
+  }
+  function endTime(timestamp){
+    const date=new Date(timestamp),now=new Date();
+    const clock=new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit",second:"2-digit"}).format(date);
+    const same=date.toDateString()===now.toDateString();
+    return same?clock:new Intl.DateTimeFormat(undefined,{month:"short",day:"numeric"}).format(date)+", "+clock;
+  }
+  function checkCompletion(now=Date.now()){
+    const p=state.pomodoro;
+    if(p.status==="running"&&p.deadline<=now){
+      p.remaining=0;p.deadline=null;p.status="finished";save();
+    }
+  }
+  function render(){
+    const now=Date.now();checkCompletion(now);
+    const pom=state.mode==="pomodoro",p=state.pomodoro,w=state.stopwatch;
+    const status=pom?p.status:w.status;
+    const phaseName=p.phase==="focus"?"Focus":"Break";
+    const value=fmt(pom?remaining(now):elapsed(now),pom);
+    set(ui.clock,value);ui.clock.classList.toggle("long",value.length>5);
+    ui.clock.setAttribute("aria-label",value+(pom?" remaining":" elapsed"));
+    ui.phaseTabs.hidden=!pom;ui.phaseFocus.setAttribute("aria-pressed",String(p.phase==="focus"));ui.phaseBreak.setAttribute("aria-pressed",String(p.phase==="break"));
+    ui.phaseFocus.disabled=p.status==="running";ui.phaseBreak.disabled=p.status==="running";
+    set(ui.modeLabel,pom?phaseName+" session":"Stopwatch");
+    set(ui.modeToggle,pom?"Use stopwatch ↗":"Use Pomodoro ↗");
+    set(ui.start,status==="running"?"Pause":status==="paused"?"Resume":status==="finished"?"Restart":"Start");
+    ui.reset.disabled=status==="idle";
+    ui.next.hidden=!pom||status!=="finished";
+    set(ui.next,p.phase==="focus"?"Start break":"Start focus");
+    ui.progress.hidden=!pom;
+    if(pom){
+      const percent=Math.max(0,Math.min(100,(1-remaining(now)/p.duration)*100));
+      ui.fill.style.width=percent+"%";ui.progress.setAttribute("aria-valuenow",String(Math.round(percent)));
+      set(ui.endLabel,"Ends at");
+      set(ui.endValue,status==="running"?endTime(p.deadline):status==="finished"?"Session complete":status==="paused"?"Paused":"—");
+    }else{
+      set(ui.endLabel,"End time");
+      set(ui.endValue,"No fixed end");
+    }
+    const msg=status==="running"?(pom?(p.phase==="focus"?"Focus in progress.":"Break in progress."):"Stopwatch running."):status==="paused"?"Paused.":status==="finished"?(p.phase==="focus"?"Focus complete! Take a break.":"Break complete! Ready to focus?"):"Ready when you are.";
+    set(ui.status,msg);ui.dot.classList.toggle("running",status==="running");ui.dot.classList.toggle("finished",status==="finished");
+    ui.clear.disabled=!state.task;
+  }
+  function pauseActive(){
+    checkCompletion();const now=Date.now();
+    if(state.mode==="pomodoro"&&state.pomodoro.status==="running"){
+      const p=state.pomodoro;p.remaining=remaining(now);p.deadline=null;p.status="paused";
+    }else if(state.mode==="stopwatch"&&state.stopwatch.status==="running"){
+      const w=state.stopwatch;w.elapsed=elapsed(now);w.startedAt=null;w.status="paused";
+    }
+  }
+  function startPause(){
+    checkCompletion();const now=Date.now();
+    if(state.mode==="pomodoro"){
+      if(state.pomodoro.status==="running")pauseActive();
+      else{
+        if(state.pomodoro.status==="finished")state.pomodoro=newPomodoro(state.pomodoro.phase);
+        const p=state.pomodoro;p.deadline=now+p.remaining;p.status="running";
+      }
+    }else{
+      const w=state.stopwatch;if(w.status==="running")pauseActive();
+      else{w.startedAt=now;w.status="running"}
+    }
+    save();render();
+  }
+  function reset(){
+    if(state.mode==="pomodoro")state.pomodoro=newPomodoro(state.pomodoro.phase);
+    else state.stopwatch={elapsed:0,startedAt:null,status:"idle"};
+    save();render();
+  }
+  function selectPhase(phase){
+    if(state.pomodoro.status==="running"||state.pomodoro.phase===phase)return;
+    state.pomodoro=newPomodoro(phase);save();render();
+  }
+  function nextPhase(){
+    if(state.pomodoro.status!=="finished")return;
+    state.pomodoro=newPomodoro(state.pomodoro.phase==="focus"?"break":"focus");startPause();
+  }
+  function toggleMode(){
+    pauseActive();state.mode=state.mode==="pomodoro"?"stopwatch":"pomodoro";save();render();
+  }
+  function toggleSettings(open){
+    ui.settings.hidden=!open;ui.settingsToggle.setAttribute("aria-expanded",String(open));
+    if(open){ui.focusMinutes.value=state.focusMinutes;ui.breakMinutes.value=state.breakMinutes;ui.focusMinutes.focus()}
+  }
+  ui.settingsToggle.addEventListener("click",()=>toggleSettings(ui.settings.hidden));
+  $("settings-cancel").addEventListener("click",()=>{toggleSettings(false);ui.settingsToggle.focus()});
+  ui.settings.addEventListener("submit",e=>{
+    e.preventDefault();const f=Number(ui.focusMinutes.value),b=Number(ui.breakMinutes.value);
+    if(!Number.isInteger(f)||f<1||f>180||!Number.isInteger(b)||b<1||b>60)return;
+    state.focusMinutes=f;state.breakMinutes=b;
+    if(state.pomodoro.status==="idle")state.pomodoro=newPomodoro(state.pomodoro.phase);
+    save();toggleSettings(false);render();ui.settingsToggle.focus();
+  });
+  ui.start.addEventListener("click",startPause);ui.reset.addEventListener("click",reset);ui.next.addEventListener("click",nextPhase);
+  ui.phaseFocus.addEventListener("click",()=>selectPhase("focus"));ui.phaseBreak.addEventListener("click",()=>selectPhase("break"));ui.modeToggle.addEventListener("click",toggleMode);
+  ui.task.value=state.task;
+  ui.task.addEventListener("input",()=>{state.task=ui.task.value;save();render()});
+  ui.clear.addEventListener("click",()=>{state.task="";ui.task.value="";save();render();ui.task.focus()});
+  function route(){
+    const focus=location.hash==="#focus";ui.focus.hidden=!focus;ui.home.hidden=focus;
+    ui.homeNav.toggleAttribute("aria-current",!focus);ui.focusNav.toggleAttribute("aria-current",focus);
+    if(focus)ui.focusNav.setAttribute("aria-current","page");else ui.homeNav.setAttribute("aria-current","page");
+    document.title=focus?"Shell Mode — Torto":"Torto — Coming soon";
+    render();
+  }
+  addEventListener("hashchange",route);document.addEventListener("visibilitychange",render);addEventListener("pageshow",render);
+  route();setInterval(render,200);
+})();
+</script>
 </body>
 </html>
