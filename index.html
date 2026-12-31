@@ -171,6 +171,55 @@
       .sidebar-collapsed .side-link{width:43px;padding:7px;flex:none}
     }
 
+  
+    .progress-window{max-width:1000px}
+    .progress-content{padding:clamp(20px,3.5vw,40px);min-width:0}
+    .progress-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+    .progress-heading h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.065em;line-height:1;font-weight:900;margin:0}
+    .period-switch{display:flex;border:var(--line);background:var(--chrome)}
+    .period-switch button{background:transparent;border:none;min-height:39px;padding:9px 15px;font-size:13px;font-weight:800}
+    .period-switch button+button{border-left:var(--line)}
+    .period-switch button[aria-pressed="true"]{background:var(--ink);color:white}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+    .stat-card{border:var(--line);background:white;box-shadow:3px 3px 0 var(--ink);padding:16px 13px;min-width:0}
+    .stat-label{font-size:12px;font-weight:800;margin:0 0 10px;color:#4a4a4a}
+    .stat-value{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(21px,2.8vw,36px);font-weight:900;line-height:1.15;letter-spacing:-.06em;overflow-wrap:anywhere;margin:0}
+    .progress-panel{border:var(--line);box-shadow:3px 3px 0 var(--ink);background:white;margin:0 0 21px;min-width:0}
+    .progress-panel-title{background:var(--chrome);border-bottom:var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:11px 14px}
+    .progress-panel-title h2{font-size:15px;font-weight:900;margin:0}
+    .progress-panel-title span{font-size:11px;color:#444;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+    .chart-body{padding:18px 15px 12px}
+    .chart-scroll{overflow-x:auto;padding:3px 0 4px}
+    .activity-chart{height:185px;display:grid;align-items:stretch;gap:5px;border-bottom:var(--line);padding:0 0 8px}
+    .activity-chart.dense{min-width:660px}
+    .day-bar{display:grid;grid-template-rows:20px minmax(0,1fr) 24px;gap:6px;min-width:0;justify-items:center}
+    .bar-duration{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;height:20px;align-self:end;white-space:nowrap;color:#333}
+    .bar-track{width:min(100%,48px);height:100%;align-self:end;display:flex;align-items:flex-end;position:relative;background:repeating-linear-gradient(to top,#e3e3e1 0,#e3e3e1 1px,transparent 1px,transparent 25%);overflow:hidden}
+    .bar-fill{width:100%;min-height:0;background:repeating-linear-gradient(135deg,#202020 0,#202020 4px,#7c7c7c 4px,#7c7c7c 5px);border:1px solid #151515}
+    .bar-fill.zero{border:0;background:#c8c8c8;height:2px!important}
+    .day-label{font-size:11px;font-weight:700;text-align:center;line-height:1.1;white-space:nowrap}
+    .dense .bar-duration{font-size:9px}.dense .day-label{font-size:10px}
+    .chart-note{font-size:12px;margin:12px 0 0;color:#555;line-height:1.4}
+    .progress-split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+    .session-list,.pause-list{list-style:none;margin:0;padding:0}
+    .session-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid #c4c4c4}
+    .session-row:first-child{border-top:0}
+    .session-task-name{font-size:14px;font-weight:800;margin:0 0 4px;overflow-wrap:anywhere}
+    .session-meta{font-size:11px;color:#505050;margin:0;line-height:1.5}
+    .session-length{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:800;font-size:14px;white-space:nowrap}
+    .pause-row{padding:11px 14px;border-top:1px solid #c4c4c4;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .pause-row:first-child{border-top:0}
+    .pause-reason-text{font-size:13px;font-weight:700;overflow-wrap:anywhere;min-width:0}
+    .pause-count{font-size:13px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:800;flex:none}
+    .progress-empty{padding:19px 14px;color:#555;font-size:13px;line-height:1.5}
+    .progress-empty a{color:#151515;font-weight:800;text-underline-offset:3px}
+    .progress-foot{font-size:11px;line-height:1.4}
+    @media(max-width:1020px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.progress-split{grid-template-columns:1fr}}
+    @media(max-width:720px){
+      .progress-content{padding:19px 13px}.progress-heading{gap:10px;margin-bottom:18px}.stats-grid{gap:9px;margin-bottom:18px}.stat-card{padding:13px 10px}.stat-value{font-size:25px}.chart-body{padding:13px 9px 9px}.activity-chart{gap:3px;height:155px}.bar-duration{font-size:9px}.day-label{font-size:10px}.progress-panel{margin-bottom:17px}.sidebar-links{gap:4px}.side-link{font-size:12px;gap:5px;padding-left:4px;padding-right:4px}.side-glyph{width:19px}.sidebar-collapsed .side-link{width:39px}
+    }
+    @media(max-width:360px){.sidebar .side-link{font-size:11px}.sidebar .side-glyph{font-size:16px;width:16px}.sidebar-toggle{width:27px}.stat-value{font-size:21px}}
+
   </style>
 </head>
 <body>
@@ -187,7 +236,8 @@
       <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-expanded="true" aria-controls="sidebar-links" aria-label="Minimize sidebar" title="Minimize sidebar"><span aria-hidden="true">«</span></button>
       <div class="sidebar-links" id="sidebar-links">
       <a class="side-link" id="home-nav" href="#home" aria-label="Home" title="Home" aria-current="page"><span class="side-glyph" aria-hidden="true">⌂</span><span class="side-text">Home</span></a>
-      <a class="side-link" id="focus-nav" href="#focus" aria-label="Shell Mode (Focus timer)" title="Shell Mode"><span class="side-mascot" aria-hidden="true"><img src="/torto-logo.png" alt=""></span><span class="side-text">Shell Mode</span></a>
+      <a class="side-link" id="focus-nav" href="#focus" aria-label="Shell Mode (Focus timer)" title="Shell Mode"><span class="side-glyph" aria-hidden="true">◷</span><span class="side-text">Shell Mode</span></a>
+      <a class="side-link" id="progress-nav" href="#progress" aria-label="Progress" title="Progress"><span class="side-glyph" aria-hidden="true">▥</span><span class="side-text">Progress</span></a>
       </div>
     </aside>
     <main class="workspace">
@@ -238,6 +288,28 @@
           </div>
         </div>
         <div class="window-footer focus-foot"><span class="status"><span class="status-dot" id="shell-status-dot" aria-hidden="true"></span><span id="shell-status" role="status" aria-live="polite">Ready when you are.</span></span><span class="cloud-status" id="cloud-status" role="status">Connecting to cloud…</span></div>
+      </section>
+
+      <section class="window progress-window" id="progress-view" aria-labelledby="progress-title" hidden>
+        <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / progress.log</div><div class="window-lines"></div></div>
+        <div class="progress-content">
+          <div class="progress-heading"><h1 id="progress-title">Progress</h1><div class="period-switch" aria-label="Progress period"><button id="period-week" type="button" aria-pressed="true">7 days</button><button id="period-month" type="button" aria-pressed="false">30 days</button></div></div>
+          <div class="stats-grid" aria-label="Focus statistics">
+            <div class="stat-card"><p class="stat-label">Focus time</p><p class="stat-value" id="stat-time">0m</p></div>
+            <div class="stat-card"><p class="stat-label">Sessions logged</p><p class="stat-value" id="stat-sessions">0</p></div>
+            <div class="stat-card"><p class="stat-label">Current streak</p><p class="stat-value" id="stat-streak">0 days</p></div>
+            <div class="stat-card"><p class="stat-label">Pauses logged</p><p class="stat-value" id="stat-pauses">0</p></div>
+          </div>
+          <section class="progress-panel" aria-labelledby="activity-title">
+            <div class="progress-panel-title"><h2 id="activity-title">Daily focus time</h2><span id="activity-range"></span></div>
+            <div class="chart-body"><div class="chart-scroll"><div class="activity-chart" id="activity-chart" role="list" aria-label="Focus duration by day"></div></div><p class="chart-note" id="activity-note">Break time is excluded.</p></div>
+          </section>
+          <div class="progress-split">
+            <section class="progress-panel" aria-labelledby="recent-title"><div class="progress-panel-title"><h2 id="recent-title">Recent sessions</h2></div><ul class="session-list" id="recent-sessions"></ul><div class="progress-empty" id="sessions-empty">No focus sessions logged yet. <a href="#focus">Start a Shell Mode session ↗</a></div></section>
+            <section class="progress-panel" aria-labelledby="pauses-title"><div class="progress-panel-title"><h2 id="pauses-title">Pause reasons</h2></div><ul class="pause-list" id="pause-reasons"></ul><div class="progress-empty" id="pauses-empty">No pauses logged in this period.</div></section>
+          </div>
+        </div>
+        <div class="window-footer progress-foot"><span>Based on your saved Shell Mode history.</span><span>Latest 100 sessions</span></div>
       </section>
     </main>
     </div>
@@ -454,6 +526,7 @@
     const msg=status==="running"?(pom?(p.phase==="focus"?"Focus in progress.":"Break in progress."):"Stopwatch running."):status==="paused"?"Paused.":status==="finished"?(p.phase==="focus"?"Focus complete! Take a break.":"Break complete! Ready to focus?"):"Ready when you are.";
     set(ui.status,msg);ui.dot.classList.toggle("running",status==="running");ui.dot.classList.toggle("finished",status==="finished");
     ui.clear.disabled=!state.task;
+    renderProgress();
     const visible=active(),wasVisible=!overlay.screen.hidden;
     overlay.screen.hidden=!visible;overlay.desktop.hidden=visible;
     if(visible){
@@ -564,11 +637,71 @@
   ui.task.value=state.task;
   ui.task.addEventListener("input",()=>{state.task=ui.task.value;save();render()});
   ui.clear.addEventListener("click",()=>{state.task="";ui.task.value="";save();render();ui.task.focus()});
+
+  const progressUi={view:$("progress-view"),nav:$("progress-nav"),week:$("period-week"),month:$("period-month"),time:$("stat-time"),sessions:$("stat-sessions"),streak:$("stat-streak"),pauses:$("stat-pauses"),chart:$("activity-chart"),range:$("activity-range"),note:$("activity-note"),recent:$("recent-sessions"),recentEmpty:$("sessions-empty"),reasons:$("pause-reasons"),reasonsEmpty:$("pauses-empty")};
+  let period=7,progressStamp="",progressStateRef=null;
+  const dayKey=date=>[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
+  function daysAgo(n,now=new Date()){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate());d.setDate(d.getDate()-n);return d}
+  const shortDate=d=>new Intl.DateTimeFormat(undefined,{month:"short",day:"numeric"}).format(d);
+  function timeText(ms,precise=false){
+    const seconds=Math.max(0,Math.floor(ms/1000)),hours=Math.floor(seconds/3600),mins=Math.floor(seconds/60)%60,secs=seconds%60;
+    if(hours)return hours+"h "+String(mins).padStart(2,"0")+"m";
+    if(mins)return mins+"m"+(precise&&secs?" "+secs+"s":"");
+    return seconds?seconds+"s":ms>0?"<1s":"0m";
+  }
+  const node=(tag,className,text)=>{const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n};
+  function renderProgress(){
+    if(progressUi.view.hidden)return;
+    const all=state.sessionHistory.filter(x=>x&&Number.isFinite(x.activeMs)&&x.activeMs>0&&Number.isFinite(x.endedAt)&&(x.mode==="stopwatch"||(x.mode==="pomodoro"&&x.phase==="focus")));
+    const pauses=state.pauseHistory.filter(x=>x&&Number.isFinite(x.startedAt)&&typeof x.reason==="string");
+    const now=new Date(),today=dayKey(now);
+    const stamp=[period,today,state.sessionHistory.length,state.sessionHistory.at(-1)?.id,state.pauseHistory.length,state.pauseHistory.at(-1)?.startedAt].join("|");
+    if(progressStateRef===state&&stamp===progressStamp)return;
+    progressStateRef=state;progressStamp=stamp;
+    const days=Array.from({length:period},(_,i)=>daysAgo(period-1-i,now));
+    const keys=days.map(dayKey),first=keys[0];
+    const sessions=all.filter(s=>{const key=dayKey(new Date(s.endedAt));return key>=first&&key<=today});
+    const selectedPauses=pauses.filter(p=>{const key=dayKey(new Date(p.startedAt));return key>=first&&key<=today});
+    const totals=new Map(keys.map(k=>[k,0]));
+    sessions.forEach(s=>{const key=dayKey(new Date(s.endedAt));totals.set(key,(totals.get(key)||0)+s.activeMs)});
+    const studied=new Set(all.map(s=>dayKey(new Date(s.endedAt))));
+    let streak=0,start=studied.has(today)?0:1;
+    while(studied.has(dayKey(daysAgo(start+streak,now))))streak++;
+    set(progressUi.time,timeText(sessions.reduce((sum,x)=>sum+x.activeMs,0)));
+    set(progressUi.sessions,String(sessions.length));set(progressUi.streak,streak+" "+(streak===1?"day":"days"));set(progressUi.pauses,String(selectedPauses.length));
+    set(progressUi.range,shortDate(days[0])+" – "+shortDate(days[days.length-1]));
+    const max=Math.max(...totals.values(),60000);
+    progressUi.chart.style.gridTemplateColumns="repeat("+period+",minmax(0,1fr))";progressUi.chart.classList.toggle("dense",period===30);
+    progressUi.chart.replaceChildren();
+    days.forEach((date,i)=>{
+      const ms=totals.get(keys[i])||0,duration=timeText(ms),label=shortDate(date);
+      const col=node("div","day-bar");col.setAttribute("role","listitem");col.setAttribute("aria-label",label+": "+duration);col.title=label+": "+duration;
+      const amount=node("div","bar-duration",period===7&&ms>0?duration:"");
+      const track=node("div","bar-track");const fill=node("div","bar-fill"+(ms===0?" zero":""));fill.style.height=ms===0?"2px":Math.max(.8,ms/max*100)+"%";track.append(fill);
+      const showLabel=period===7||i===0||i===period-1||i%5===4;
+      const dayLabel=node("div","day-label",showLabel?(period===7?new Intl.DateTimeFormat(undefined,{weekday:"short"}).format(date):String(date.getDate())):"");
+      col.append(amount,track,dayLabel);progressUi.chart.append(col);
+    });
+    set(progressUi.note,sessions.length?"Breaks are excluded. Sessions count toward the day they finish.":"No focus time recorded in this period yet.");
+    progressUi.recent.replaceChildren();progressUi.recentEmpty.hidden=sessions.length>0;
+    [...sessions].sort((a,b)=>b.endedAt-a.endedAt).slice(0,12).forEach(s=>{
+      const row=node("li","session-row"),left=node("div"),task=node("p","session-task-name",s.task?.trim()||"Untitled session");
+      const mode=s.mode==="stopwatch"?"Stopwatch":"Pomodoro",status=s.status==="completed"?"Completed":"Ended";
+      left.append(task,node("p","session-meta",shortDate(new Date(s.endedAt))+" · "+mode+" · "+status));row.append(left,node("span","session-length",timeText(s.activeMs,true)));progressUi.recent.append(row);
+    });
+    const reasonCount=new Map();
+    selectedPauses.forEach(p=>{const reason=p.reason.trim();if(reason)reasonCount.set(reason,(reasonCount.get(reason)||0)+1)});
+    progressUi.reasons.replaceChildren();progressUi.reasonsEmpty.hidden=reasonCount.size>0;
+    [...reasonCount.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,8).forEach(([reason,count])=>{const row=node("li","pause-row");row.append(node("span","pause-reason-text",reason),node("span","pause-count",String(count)));progressUi.reasons.append(row)});
+  }
+  function choosePeriod(value){period=value;progressUi.week.setAttribute("aria-pressed",String(period===7));progressUi.month.setAttribute("aria-pressed",String(period===30));renderProgress()}
+  progressUi.week.addEventListener("click",()=>choosePeriod(7));progressUi.month.addEventListener("click",()=>choosePeriod(30));
+
   function route(){
-    const focus=location.hash==="#focus";ui.focus.hidden=!focus;ui.home.hidden=focus;
-    ui.homeNav.toggleAttribute("aria-current",!focus);ui.focusNav.toggleAttribute("aria-current",focus);
-    if(focus)ui.focusNav.setAttribute("aria-current","page");else ui.homeNav.setAttribute("aria-current","page");
-    document.title=focus?"Shell Mode — Torto":"Torto — Work in progress";
+    const focus=location.hash==="#focus",progress=location.hash==="#progress",home=!focus&&!progress;
+    ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;
+    for(const [nav,selected] of [[ui.homeNav,home],[ui.focusNav,focus],[progressUi.nav,progress]]){nav.toggleAttribute("aria-current",selected);if(selected)nav.setAttribute("aria-current","page")}
+    document.title=focus?"Shell Mode — Torto":progress?"Progress — Torto":"Torto — Work in progress";
     render();
   }
   addEventListener("hashchange",route);document.addEventListener("visibilitychange",render);addEventListener("pageshow",render);
