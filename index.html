@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#c8c8c8">
-  <meta name="description" content="Torto is coming soon. Follow the project on GitHub.">
-  <title>Torto — Coming soon</title>
+  <meta name="description" content="Torto is work in progress. Follow the project on GitHub.">
+  <title>Torto — Work in progress</title>
   <link rel="icon" type="image/png" href="/torto-logo.png">
   <style>
     :root{--ink:#151515;--paper:#fafaf8;--chrome:#c8c8c8;--line:2px solid var(--ink);--shadow:6px 6px 0 var(--ink)}
@@ -173,7 +173,7 @@
         <div class="hero">
           <div class="intro">
             <h1 id="page-title">Torto.</h1>
-            <h2>Coming soon.</h2>
+            <h2>Work in progress.</h2>
             <a class="button" href="https://github.com/pragati11920-debug/torto" target="_blank" rel="noopener noreferrer">View project on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
           <div class="mascot-pane">
@@ -466,7 +466,7 @@
     const focus=location.hash==="#focus";ui.focus.hidden=!focus;ui.home.hidden=focus;
     ui.homeNav.toggleAttribute("aria-current",!focus);ui.focusNav.toggleAttribute("aria-current",focus);
     if(focus)ui.focusNav.setAttribute("aria-current","page");else ui.homeNav.setAttribute("aria-current","page");
-    document.title=focus?"Shell Mode — Torto":"Torto — Coming soon";
+    document.title=focus?"Shell Mode — Torto":"Torto — Work in progress";
     render();
   }
   addEventListener("hashchange",route);document.addEventListener("visibilitychange",render);addEventListener("pageshow",render);
