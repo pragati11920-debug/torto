@@ -287,6 +287,10 @@
     .pause-count{grid-column:1 / -1;font-size:11px;color:#555;font-weight:600}
     .pause-list{max-height:380px;overflow:auto}
 
+      .phase-tabs{max-width:100%;margin-bottom:13px}
+    .phase-button{min-width:0;padding:9px 14px;white-space:nowrap}
+    .cycle-label{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:#555;margin:0 0 15px;font-weight:700}
+    @media(max-width:400px){.phase-button{font-size:12px;padding:9px 9px}.cycle-label{font-size:11px}}
   </style>
 </head>
 <body>
@@ -336,14 +340,16 @@
             <button class="utility" id="mode-toggle" type="button">Use stopwatch ↗</button>
           </div>
           <form id="settings-panel" class="settings-panel" hidden>
-            <div class="settings-fields"><label for="focus-minutes">Focus time (min)<input id="focus-minutes" type="number" min="1" max="180" step="1" required value="25"></label><label for="break-minutes">Break time (min)<input id="break-minutes" type="number" min="1" max="60" step="1" required value="5"></label></div>
+            <div class="settings-fields"><label for="focus-minutes">Focus time (min)<input id="focus-minutes" type="number" min="1" max="180" step="1" required value="25"></label><label for="break-minutes">Short break (min)<input id="break-minutes" type="number" min="1" max="60" step="1" required value="5"></label><label for="long-break-minutes">Long break (min)<input id="long-break-minutes" type="number" min="1" max="180" step="1" required value="15"></label><label for="long-break-after">Long break after (sessions)<input id="long-break-after" type="number" min="1" max="20" step="1" required value="4"></label></div>
             <div class="settings-actions"><button class="small-button primary" type="submit">Save times</button><button class="small-button" id="settings-cancel" type="button">Cancel</button><p class="settings-message" id="settings-note">Changes apply to the next session if one is in progress.</p></div>
           </form>
           <div class="timer-face">
             <div class="phase-tabs" id="phase-tabs" aria-label="Pomodoro phase">
               <button class="phase-button" id="phase-focus" type="button" aria-pressed="true">Focus</button>
-              <button class="phase-button" id="phase-break" type="button" aria-pressed="false">Break</button>
+              <button class="phase-button" id="phase-break" type="button" aria-pressed="false">Short break</button>
+              <button class="phase-button" id="phase-long-break" type="button" aria-pressed="false">Long break</button>
             </div>
+            <p class="cycle-label" id="cycle-label">0 / 4 focus sessions</p>
             <p class="mode-label" id="mode-label">Focus session</p>
             <div class="clock" id="clock" role="timer" aria-label="25 minutes remaining">25:00</div>
             <div class="end-time"><span id="end-label">Ends at</span><strong id="end-value">—</strong></div>
@@ -455,7 +461,7 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const KEY = "torto.shell-mode.v1";
-  const fresh = () => ({version:1,focusMinutes:25,breakMinutes:5,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],todos:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
+  const fresh = () => ({version:1,focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],todos:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
   const isNum = n => Number.isFinite(n) && n >= 0;
   const bounded = (n,min,max,fallback) => Number.isInteger(n) && n>=min && n<=max ? n : fallback;
   function load(){
@@ -463,10 +469,10 @@
     try{
       const s=JSON.parse(localStorage.getItem(KEY));
       if(!s||s.version!==1)return d;
-      d.focusMinutes=bounded(s.focusMinutes,1,180,25);d.breakMinutes=bounded(s.breakMinutes,1,60,5);
+      d.focusMinutes=bounded(s.focusMinutes,1,180,25);d.breakMinutes=bounded(s.breakMinutes,1,60,5);d.longBreakMinutes=bounded(s.longBreakMinutes,1,180,15);d.longBreakAfter=bounded(s.longBreakAfter,1,20,4);d.cycleCount=bounded(s.cycleCount,0,100000,0);
       d.mode=s.mode==="stopwatch"?"stopwatch":"pomodoro";d.task=typeof s.task==="string"?s.task.slice(0,200):"";
       const p=s.pomodoro;
-      if(p&&["focus","break"].includes(p.phase)&&isNum(p.duration)&&p.duration>0&&isNum(p.remaining)&&["idle","running","paused","finished"].includes(p.status)){
+      if(p&&["focus","break","long-break"].includes(p.phase)&&isNum(p.duration)&&p.duration>0&&isNum(p.remaining)&&["idle","running","paused","finished"].includes(p.status)){
         d.pomodoro={phase:p.phase,duration:p.duration,remaining:Math.min(p.remaining,p.duration),deadline:p.status==="running"&&isNum(p.deadline)?p.deadline:null,status:p.status};
         if(d.pomodoro.status==="running"&&d.pomodoro.deadline===null)d.pomodoro.status="paused";
       } else {d.pomodoro.duration=d.focusMinutes*60000;d.pomodoro.remaining=d.pomodoro.duration}
@@ -479,14 +485,14 @@
       d.pauseHistory=Array.isArray(s.pauseHistory)?s.pauseHistory.filter(x=>x&&typeof x.reason==="string"&&isNum(x.startedAt)&&isNum(x.resumeAt)).slice(-100):[];
       d.sessionHistory=Array.isArray(s.sessionHistory)?s.sessionHistory.filter(x=>x&&typeof x.id==="string"&&isNum(x.activeMs)&&isNum(x.endedAt)).slice(-100):[];
       d.todos=Array.isArray(s.todos)?s.todos.filter(t=>t&&typeof t.id==="string"&&typeof t.text==="string"&&t.text.trim()&&typeof t.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t=>({id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,done:t.done===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null})):[];
-      if(s.tracking&&typeof s.tracking.id==="string"&&isNum(s.tracking.startedAt)&&["pomodoro","stopwatch"].includes(s.tracking.mode)){d.tracking={id:s.tracking.id.slice(0,80),mode:s.tracking.mode,phase:s.tracking.phase==="break"?"break":"focus",task:typeof s.tracking.task==="string"?s.tracking.task.slice(0,200):"",startedAt:s.tracking.startedAt}}
+      if(s.tracking&&typeof s.tracking.id==="string"&&isNum(s.tracking.startedAt)&&["pomodoro","stopwatch"].includes(s.tracking.mode)){d.tracking={id:s.tracking.id.slice(0,80),mode:s.tracking.mode,phase:["focus","break","long-break"].includes(s.tracking.phase)?s.tracking.phase:"focus",task:typeof s.tracking.task==="string"?s.tracking.task.slice(0,200):"",startedAt:s.tracking.startedAt}}
       const q=s.pause;
       if(q&&q.mode===d.mode&&typeof q.reason==="string"&&isNum(q.startedAt)&&isNum(q.resumeAt)&&q.resumeAt-q.startedAt>=60000&&q.resumeAt-q.startedAt<=300000&&((q.mode==="pomodoro"&&d.pomodoro.status==="paused")||(q.mode==="stopwatch"&&d.stopwatch.status==="paused")))d.pause={mode:q.mode,reason:q.reason.slice(0,100),startedAt:q.startedAt,resumeAt:q.resumeAt};
       return d;
     }catch{return d}
   }
   let state=load();
-  const ui={home:$("home-view"),focus:$("focus-view"),homeNav:$("home-nav"),focusNav:$("focus-nav"),settings:$("settings-panel"),settingsToggle:$("settings-toggle"),focusMinutes:$("focus-minutes"),breakMinutes:$("break-minutes"),modeToggle:$("mode-toggle"),phaseTabs:$("phase-tabs"),phaseFocus:$("phase-focus"),phaseBreak:$("phase-break"),modeLabel:$("mode-label"),clock:$("clock"),endLabel:$("end-label"),endValue:$("end-value"),progress:$("progress-track"),fill:$("progress-fill"),start:$("start-pause"),reset:$("reset-timer"),next:$("next-phase"),task:$("session-task"),clear:$("clear-task"),status:$("shell-status"),dot:$("shell-status-dot")};
+  const ui={home:$("home-view"),focus:$("focus-view"),homeNav:$("home-nav"),focusNav:$("focus-nav"),settings:$("settings-panel"),settingsToggle:$("settings-toggle"),focusMinutes:$("focus-minutes"),breakMinutes:$("break-minutes"),longBreakMinutes:$("long-break-minutes"),longBreakAfter:$("long-break-after"),cycleLabel:$("cycle-label"),modeToggle:$("mode-toggle"),phaseTabs:$("phase-tabs"),phaseFocus:$("phase-focus"),phaseBreak:$("phase-break"),phaseLongBreak:$("phase-long-break"),modeLabel:$("mode-label"),clock:$("clock"),endLabel:$("end-label"),endValue:$("end-value"),progress:$("progress-track"),fill:$("progress-fill"),start:$("start-pause"),reset:$("reset-timer"),next:$("next-phase"),task:$("session-task"),clear:$("clear-task"),status:$("shell-status"),dot:$("shell-status-dot")};
   const overlay={desktop:$("desktop-shell"),screen:$("session-screen"),clock:$("session-clock"),end:$("session-end"),pauseButton:$("session-pause"),information:$("pause-information"),reasonDisplay:$("pause-reason-display"),countdown:$("pause-countdown"),until:$("pause-until"),dialog:$("pause-dialog"),form:$("pause-form"),reason:$("pause-reason"),customLabel:$("custom-reason-label"),custom:$("custom-reason"),duration:$("pause-duration")};
   const presets=["Water refill","Bathroom","Stretch","Unexpected interruption"];
   const active=()=>{const t=state.mode==="pomodoro"?state.pomodoro:state.stopwatch;return t.status==="running"||!!state.pause};
@@ -553,7 +559,8 @@
   addEventListener("online",()=>{cloudReady?syncCloud():initCloud()});
   addEventListener("storage",e=>{if(e.key===KEY&&e.newValue){const incoming=Number(localGet(REV_KEY)||0);if(incoming>=revision){revision=incoming;dirty=localGet(DIRTY_KEY)==="1";state=load();ui.task.value=state.task;render();if(dirty)scheduleSync()}}});
 
-  const duration=phase=>(phase==="focus"?state.focusMinutes:state.breakMinutes)*60000;
+  const duration=phase=>(phase==="focus"?state.focusMinutes:phase==="long-break"?state.longBreakMinutes:state.breakMinutes)*60000;
+  const nextBreak=()=>state.cycleCount>=state.longBreakAfter?"long-break":"break";
   const newPomodoro=phase=>({phase,duration:duration(phase),remaining:duration(phase),deadline:null,status:"idle"});
   const remaining=(now=Date.now())=>state.pomodoro.status==="running"?Math.max(0,state.pomodoro.deadline-now):state.pomodoro.remaining;
   const elapsed=(now=Date.now())=>state.stopwatch.elapsed+(state.stopwatch.status==="running"?Math.max(0,now-state.stopwatch.startedAt):0);
@@ -592,25 +599,25 @@
     }
     const p=state.pomodoro;
     if(p.status==="running"&&p.deadline<=now){
-      recordSession("completed",p.deadline,"pomodoro");p.remaining=0;p.deadline=null;p.status="finished";save();
+      recordSession("completed",p.deadline,"pomodoro");if(p.phase==="focus")state.cycleCount=Math.min(100000,state.cycleCount+1);else if(p.phase==="long-break")state.cycleCount=0;p.remaining=0;p.deadline=null;p.status="finished";save();
     }
   }
   function render(){
     const now=Date.now();checkCompletion(now);
     const pom=state.mode==="pomodoro",p=state.pomodoro,w=state.stopwatch;
     const status=pom?p.status:w.status;
-    const phaseName=p.phase==="focus"?"Focus":"Break";
+    const phaseName=p.phase==="focus"?"Focus":p.phase==="long-break"?"Long break":"Short break";
     const value=fmt(pom?remaining(now):elapsed(now),pom);
     set(ui.clock,value);ui.clock.classList.toggle("long",value.length>5);
     ui.clock.setAttribute("aria-label",value+(pom?" remaining":" elapsed"));
-    ui.phaseTabs.hidden=!pom;ui.phaseFocus.setAttribute("aria-pressed",String(p.phase==="focus"));ui.phaseBreak.setAttribute("aria-pressed",String(p.phase==="break"));
-    ui.phaseFocus.disabled=p.status==="running";ui.phaseBreak.disabled=p.status==="running";
+    ui.phaseTabs.hidden=!pom;ui.phaseFocus.setAttribute("aria-pressed",String(p.phase==="focus"));ui.phaseBreak.setAttribute("aria-pressed",String(p.phase==="break"));ui.phaseLongBreak.setAttribute("aria-pressed",String(p.phase==="long-break"));
+    ui.phaseFocus.disabled=p.status==="running";ui.phaseBreak.disabled=p.status==="running";ui.phaseLongBreak.disabled=p.status==="running";ui.cycleLabel.hidden=!pom;set(ui.cycleLabel,Math.min(state.cycleCount,state.longBreakAfter)+" / "+state.longBreakAfter+" focus sessions"+(state.cycleCount>=state.longBreakAfter?" · Long break due":""));
     set(ui.modeLabel,pom?phaseName+" session":"Stopwatch");
     set(ui.modeToggle,pom?"Use stopwatch ↗":"Use Pomodoro ↗");
     set(ui.start,status==="running"?"Pause":status==="paused"?"Resume":status==="finished"?"Restart":"Start");
     ui.reset.disabled=status==="idle";
     ui.next.hidden=!pom||status!=="finished";
-    set(ui.next,p.phase==="focus"?"Start break":"Start focus");
+    set(ui.next,p.phase==="focus"?(nextBreak()==="long-break"?"Start long break":"Start short break"):"Start focus");
     ui.progress.hidden=!pom;
     if(pom){
       const percent=Math.max(0,Math.min(100,(1-remaining(now)/p.duration)*100));
@@ -621,7 +628,7 @@
       set(ui.endLabel,"End time");
       set(ui.endValue,"No fixed end");
     }
-    const msg=status==="running"?(pom?(p.phase==="focus"?"Focus in progress.":"Break in progress."):"Stopwatch running."):status==="paused"?"Paused.":status==="finished"?(p.phase==="focus"?"Focus complete! Take a break.":"Break complete! Ready to focus?"):"Ready when you are.";
+    const msg=status==="running"?(pom?(p.phase==="focus"?"Focus in progress.":"Break in progress."):"Stopwatch running."):status==="paused"?"Paused.":status==="finished"?(p.phase==="focus"?(nextBreak()==="long-break"?"Focus complete! Time for a long break.":"Focus complete! Take a short break."):"Break complete! Ready to focus?"):"Ready when you are.";
     set(ui.status,msg);ui.dot.classList.toggle("running",status==="running");ui.dot.classList.toggle("finished",status==="finished");
     ui.clear.disabled=!state.task;
     renderProgress();renderTodos();
@@ -674,11 +681,11 @@
   }
   function selectPhase(phase){
     if(state.pomodoro.status==="running"||state.pomodoro.phase===phase)return;
-    state.pomodoro=newPomodoro(phase);save();render();
+    if(state.pomodoro.status==="paused")recordSession("ended");state.tracking=null;state.pomodoro=newPomodoro(phase);save();render();
   }
   function nextPhase(){
     if(state.pomodoro.status!=="finished")return;
-    state.pomodoro=newPomodoro(state.pomodoro.phase==="focus"?"break":"focus");startPause();
+    state.pomodoro=newPomodoro(state.pomodoro.phase==="focus"?nextBreak():"focus");startPause();
   }
   function toggleMode(){
     if(active())return;state.mode=state.mode==="pomodoro"?"stopwatch":"pomodoro";save();render();
@@ -719,19 +726,19 @@
   $("end-paused-session").addEventListener("click",endSession);
   function toggleSettings(open){
     ui.settings.hidden=!open;ui.settingsToggle.setAttribute("aria-expanded",String(open));
-    if(open){ui.focusMinutes.value=state.focusMinutes;ui.breakMinutes.value=state.breakMinutes;ui.focusMinutes.focus()}
+    if(open){ui.focusMinutes.value=state.focusMinutes;ui.breakMinutes.value=state.breakMinutes;ui.longBreakMinutes.value=state.longBreakMinutes;ui.longBreakAfter.value=state.longBreakAfter;ui.focusMinutes.focus()}
   }
   ui.settingsToggle.addEventListener("click",()=>toggleSettings(ui.settings.hidden));
   $("settings-cancel").addEventListener("click",()=>{toggleSettings(false);ui.settingsToggle.focus()});
   ui.settings.addEventListener("submit",e=>{
-    e.preventDefault();const f=Number(ui.focusMinutes.value),b=Number(ui.breakMinutes.value);
-    if(!Number.isInteger(f)||f<1||f>180||!Number.isInteger(b)||b<1||b>60)return;
-    state.focusMinutes=f;state.breakMinutes=b;
+    e.preventDefault();const f=Number(ui.focusMinutes.value),b=Number(ui.breakMinutes.value),l=Number(ui.longBreakMinutes.value),n=Number(ui.longBreakAfter.value);
+    if(!Number.isInteger(f)||f<1||f>180||!Number.isInteger(b)||b<1||b>60||!Number.isInteger(l)||l<1||l>180||!Number.isInteger(n)||n<1||n>20)return;
+    state.focusMinutes=f;state.breakMinutes=b;state.longBreakMinutes=l;state.longBreakAfter=n;
     if(state.pomodoro.status==="idle")state.pomodoro=newPomodoro(state.pomodoro.phase);
     save();toggleSettings(false);render();ui.settingsToggle.focus();
   });
   ui.start.addEventListener("click",startPause);ui.reset.addEventListener("click",reset);ui.next.addEventListener("click",nextPhase);
-  ui.phaseFocus.addEventListener("click",()=>selectPhase("focus"));ui.phaseBreak.addEventListener("click",()=>selectPhase("break"));ui.modeToggle.addEventListener("click",toggleMode);
+  ui.phaseFocus.addEventListener("click",()=>selectPhase("focus"));ui.phaseBreak.addEventListener("click",()=>selectPhase("break"));ui.phaseLongBreak.addEventListener("click",()=>selectPhase("long-break"));ui.modeToggle.addEventListener("click",toggleMode);
   ui.task.value=state.task;
   ui.task.addEventListener("input",()=>{state.task=ui.task.value;save();render()});
   ui.clear.addEventListener("click",()=>{state.task="";ui.task.value="";save();render();ui.task.focus()});
