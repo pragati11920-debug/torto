@@ -273,6 +273,11 @@
     }
     @media(prefers-reduced-motion:reduce){.daily-meter-fill{transition:none}}
 
+      /* Larger, consistent navigation glyphs */
+    .side-glyph{font-size:25px;width:29px;line-height:1}
+    .sidebar-collapsed .side-glyph{font-size:27px;width:29px}
+    @media(max-width:720px){.sidebar .side-glyph{font-size:22px;width:24px}.sidebar-collapsed .side-glyph{font-size:24px;width:25px}}
+    @media(max-width:360px){.sidebar .side-glyph{font-size:20px;width:22px}}
   </style>
 </head>
 <body>
