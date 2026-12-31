@@ -116,7 +116,7 @@
     .task-row{display:flex;gap:8px;align-items:stretch;margin-top:8px}
     .task-field{margin-top:0;flex:1;min-width:0}
     .task-row button{flex:none}
-    .focus-foot{justify-content:flex-start}
+    .focus-foot{justify-content:space-between;flex-wrap:wrap}.cloud-status{font-size:11px;color:#4a4a4a;white-space:normal}.cloud-status[data-state="error"]{color:#333;text-decoration:underline;text-underline-offset:3px}
     .focus-foot .status-dot.running{background:#80af52}
     .focus-foot .status-dot.finished{background:#eac35b}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -237,7 +237,7 @@
             <div class="task-row"><input class="task-field" id="session-task" type="text" maxlength="200" placeholder="e.g. Revise DBMS unit 1" autocomplete="off"><button class="small-button" id="clear-task" type="button">Clear</button></div>
           </div>
         </div>
-        <div class="window-footer focus-foot"><span class="status"><span class="status-dot" id="shell-status-dot" aria-hidden="true"></span><span id="shell-status" role="status" aria-live="polite">Ready when you are.</span></span></div>
+        <div class="window-footer focus-foot"><span class="status"><span class="status-dot" id="shell-status-dot" aria-hidden="true"></span><span id="shell-status" role="status" aria-live="polite">Ready when you are.</span></span><span class="cloud-status" id="cloud-status" role="status">Connecting to cloud…</span></div>
       </section>
     </main>
     </div>
@@ -286,7 +286,7 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const KEY = "torto.shell-mode.v1";
-  const fresh = () => ({version:1,focusMinutes:25,breakMinutes:5,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
+  const fresh = () => ({version:1,focusMinutes:25,breakMinutes:5,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
   const isNum = n => Number.isFinite(n) && n >= 0;
   const bounded = (n,min,max,fallback) => Number.isInteger(n) && n>=min && n<=max ? n : fallback;
   function load(){
@@ -308,6 +308,8 @@
       }
       d.customReasons=Array.isArray(s.customReasons)?s.customReasons.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.slice(0,100)).slice(0,20):[];
       d.pauseHistory=Array.isArray(s.pauseHistory)?s.pauseHistory.filter(x=>x&&typeof x.reason==="string"&&isNum(x.startedAt)&&isNum(x.resumeAt)).slice(-100):[];
+      d.sessionHistory=Array.isArray(s.sessionHistory)?s.sessionHistory.filter(x=>x&&typeof x.id==="string"&&isNum(x.activeMs)&&isNum(x.endedAt)).slice(-100):[];
+      if(s.tracking&&typeof s.tracking.id==="string"&&isNum(s.tracking.startedAt)&&["pomodoro","stopwatch"].includes(s.tracking.mode)){d.tracking={id:s.tracking.id.slice(0,80),mode:s.tracking.mode,phase:s.tracking.phase==="break"?"break":"focus",task:typeof s.tracking.task==="string"?s.tracking.task.slice(0,200):"",startedAt:s.tracking.startedAt}}
       const q=s.pause;
       if(q&&q.mode===d.mode&&typeof q.reason==="string"&&isNum(q.startedAt)&&isNum(q.resumeAt)&&q.resumeAt-q.startedAt>=60000&&q.resumeAt-q.startedAt<=300000&&((q.mode==="pomodoro"&&d.pomodoro.status==="paused")||(q.mode==="stopwatch"&&d.stopwatch.status==="paused")))d.pause={mode:q.mode,reason:q.reason.slice(0,100),startedAt:q.startedAt,resumeAt:q.resumeAt};
       return d;
@@ -318,7 +320,69 @@
   const overlay={desktop:$("desktop-shell"),screen:$("session-screen"),clock:$("session-clock"),end:$("session-end"),pauseButton:$("session-pause"),information:$("pause-information"),reasonDisplay:$("pause-reason-display"),countdown:$("pause-countdown"),until:$("pause-until"),dialog:$("pause-dialog"),form:$("pause-form"),reason:$("pause-reason"),customLabel:$("custom-reason-label"),custom:$("custom-reason"),duration:$("pause-duration")};
   const presets=["Water refill","Bathroom","Stretch","Unexpected interruption"];
   const active=()=>{const t=state.mode==="pomodoro"?state.pomodoro:state.stopwatch;return t.status==="running"||!!state.pause};
-  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}};
+
+  // Browser-specific guest credential, never included in the saved state.
+  const CLOUD_URL="https://wrsfbuktmujrsbljavqx.supabase.co/functions/v1/torto-guest-sync";
+  const CLOUD_KEY="sb_publishable_wLKgvRzd71xw7ui4gy73Ew_kVXFh8yr";
+  const DEVICE_KEY="torto.cloud.device.v1",REV_KEY="torto.cloud.revision.v1",DIRTY_KEY="torto.cloud.dirty.v1";
+  const cloudStatus=$("cloud-status");
+  const localGet=k=>{try{return localStorage.getItem(k)}catch{return null}};
+  const localPut=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+  const randomHex=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,"0")).join("");
+  let device=localGet(DEVICE_KEY);
+  try{if(!/^[0-9a-f]{64}$/.test(device||"")){device=randomHex();localPut(DEVICE_KEY,device)}}catch{device=null}
+  let revision=Number(localGet(REV_KEY)||0),dirty=localGet(DIRTY_KEY)==="1";
+  let cloudReady=false,cloudBusy=false,cloudTimer=null,cloudRetry=0;
+  const cloudLabel=(text,error=false)=>{if(cloudStatus){cloudStatus.textContent=text;cloudStatus.dataset.state=error?"error":"ok"}};
+  const setDirty=value=>{dirty=value;localPut(DIRTY_KEY,value?"1":"0")};
+  const scheduleSync=(delay=800)=>{if(!device)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(syncCloud,delay)};
+  async function cloudRequest(body){
+    const r=await fetch(CLOUD_URL,{method:"POST",headers:{"Content-Type":"application/json",apikey:CLOUD_KEY,"x-torto-device":device},body:JSON.stringify(body)});
+    const result=await r.json();if(!r.ok){const e=new Error(result.error||"Sync failed");e.status=r.status;e.revision=result.revision;throw e}return result;
+  }
+  function adoptRemote(record){
+    localPut(KEY,JSON.stringify(record.state));revision=Number(record.revision)||0;localPut(REV_KEY,String(revision));setDirty(false);state=load();ui.task.value=state.task;render();
+  }
+  async function initCloud(){
+    if(!device){cloudLabel("Local only",true);return}
+    if(cloudBusy)return;cloudBusy=true;
+    try{
+      const {record}=await cloudRequest({action:"load"});
+      cloudReady=true;cloudRetry=0;
+      const hasLocal=!!localGet(KEY);
+      if(record&&(!hasLocal||(!dirty&&Number(record.revision)>revision)))adoptRemote(record);
+      else if(hasLocal&&(!record||dirty||revision>Number(record.revision||0))){
+        revision=Math.max(Date.now(),revision,Number(record?.revision||0)+1);localPut(REV_KEY,String(revision));setDirty(true);
+      }
+      cloudLabel(dirty?"Saving to cloud…":record?"Saved to cloud":"Cloud ready");
+    }catch{cloudReady=false;cloudLabel("Offline · saved locally",true);scheduleSync(15000)}
+    finally{cloudBusy=false;if(cloudReady&&dirty)scheduleSync(100)}
+  }
+  async function syncCloud(){
+    if(!device||cloudBusy)return;
+    if(!cloudReady){await initCloud();return}
+    if(!dirty)return;
+    cloudBusy=true;const sending=revision;const snapshot=JSON.parse(JSON.stringify(state));cloudLabel("Saving to cloud…");
+    try{
+      await cloudRequest({action:"save",revision:sending,state:snapshot});
+      cloudRetry=0;
+      if(revision===sending){setDirty(false);cloudLabel("Saved to cloud")}
+    }catch(e){
+      if(e.status===409){
+        // Another tab may have a newer copy. Preserve local changes with a newer revision.
+        revision=Math.max(Date.now(),revision+1,Number(e.revision||0)+1);localPut(REV_KEY,String(revision));setDirty(true);
+      }else cloudLabel("Offline · saved locally",true);
+      cloudRetry=Math.min(cloudRetry+1,5);
+    }finally{cloudBusy=false;if(dirty)scheduleSync(Math.min(30000,800*Math.pow(2,cloudRetry)))}
+  }
+  const save=()=>{
+    localPut(KEY,JSON.stringify(state));
+    revision=Math.max(Date.now(),revision+1,Number(localGet(REV_KEY)||0)+1);
+    localPut(REV_KEY,String(revision));setDirty(true);scheduleSync();
+  };
+  addEventListener("online",()=>{cloudReady?syncCloud():initCloud()});
+  addEventListener("storage",e=>{if(e.key===KEY&&e.newValue){const incoming=Number(localGet(REV_KEY)||0);if(incoming>=revision){revision=incoming;dirty=localGet(DIRTY_KEY)==="1";state=load();ui.task.value=state.task;render();if(dirty)scheduleSync()}}});
+
   const duration=phase=>(phase==="focus"?state.focusMinutes:state.breakMinutes)*60000;
   const newPomodoro=phase=>({phase,duration:duration(phase),remaining:duration(phase),deadline:null,status:"idle"});
   const remaining=(now=Date.now())=>state.pomodoro.status==="running"?Math.max(0,state.pomodoro.deadline-now):state.pomodoro.remaining;
@@ -336,6 +400,19 @@
     const same=date.toDateString()===now.toDateString();
     return same?clock:new Intl.DateTimeFormat(undefined,{month:"short",day:"numeric"}).format(date)+", "+clock;
   }
+  function beginTracking(now){
+    if(state.tracking&&state.tracking.mode===state.mode)return;
+    state.tracking={id:typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():String(now)+"-"+Math.random().toString(36).slice(2),mode:state.mode,phase:state.mode==="pomodoro"?state.pomodoro.phase:"focus",task:state.task,startedAt:now};
+  }
+  function recordSession(status,now=Date.now(),mode=state.mode){
+    const p=state.pomodoro,activeMs=mode==="pomodoro"?Math.max(0,p.duration-remaining(now)):elapsed(now);
+    if(activeMs>0){
+      const tracking=state.tracking;
+      state.sessionHistory.push({id:tracking?.id||String(now)+"-"+mode,mode,phase:mode==="pomodoro"?p.phase:"focus",task:tracking?.task??state.task,startedAt:tracking?.startedAt??Math.max(0,now-activeMs),endedAt:now,activeMs:Math.round(activeMs),status});
+      state.sessionHistory=state.sessionHistory.slice(-100);
+    }
+    state.tracking=null;
+  }
   function checkCompletion(now=Date.now()){
     if(state.pause&&now>=state.pause.resumeAt){
       const q=state.pause;state.pause=null;
@@ -345,7 +422,7 @@
     }
     const p=state.pomodoro;
     if(p.status==="running"&&p.deadline<=now){
-      p.remaining=0;p.deadline=null;p.status="finished";save();
+      recordSession("completed",p.deadline,"pomodoro");p.remaining=0;p.deadline=null;p.status="finished";save();
     }
   }
   function render(){
@@ -408,16 +485,18 @@
       if(state.pomodoro.status==="running"){openPauseDialog();return}
       else{
         if(state.pomodoro.status==="finished")state.pomodoro=newPomodoro(state.pomodoro.phase);
-        const p=state.pomodoro;p.deadline=now+p.remaining;p.status="running";
+        const p=state.pomodoro;beginTracking(now);p.deadline=now+p.remaining;p.status="running";
       }
     }else{
       const w=state.stopwatch;if(w.status==="running"){openPauseDialog();return}
-      else{w.startedAt=now;w.status="running"}
+      else{beginTracking(now);w.startedAt=now;w.status="running"}
     }
     save();render();
   }
   function reset(){
-    state.pause=null;
+    const t=state.mode==="pomodoro"?state.pomodoro:state.stopwatch;
+    if(t.status==="running"||t.status==="paused")recordSession("ended");
+    state.tracking=null;state.pause=null;
     if(state.mode==="pomodoro")state.pomodoro=newPomodoro(state.pomodoro.phase);
     else state.stopwatch={elapsed:0,startedAt:null,status:"idle"};
     save();render();
@@ -508,7 +587,7 @@
   sidebarToggle.addEventListener("click",()=>{sidebarCollapsed=!sidebarCollapsed;try{localStorage.setItem("torto.sidebarCollapsed",String(sidebarCollapsed))}catch{}renderSidebar()});
   renderSidebar();
 
-  route();setInterval(render,200);
+  route();setInterval(render,200);initCloud();
 })();
 </script>
 </body>
