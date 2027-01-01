@@ -538,6 +538,8 @@
     .todo-action{border:1.5px solid var(--ink);padding:6px 10px;font-size:11px;font-weight:800;background:#eee;min-height:31px;flex:none}
     .todo-action:hover{background:#c8c8c8}
     .todo-edit{flex:1;min-width:0;border:var(--line);background:white;padding:8px;font-size:15px}
+    .todo-edit-feedback{flex:1 0 100%;width:100%;font-size:12px;font-weight:800;line-height:1.4;margin:3px 0 0;color:var(--ink)}
+    .todo-edit-feedback:focus{outline:2px dashed var(--ink);outline-offset:3px}
     .todo-empty{padding:24px 14px;color:#555;font-size:14px;line-height:1.5}
     .todo-manage{border-top:var(--line);padding:12px 14px;background:#f5f5f3;display:grid;gap:10px}
     .todo-manage-toggle{justify-self:end;min-height:36px}
@@ -1748,7 +1750,7 @@
     state.todos=todos;state.todoChanges=todoChanges;todoError("");save();render();return true;
   }
   function removeTask(id){
-    const t=state.todos.find(t=>t.id===id);if(t)reviewTaskChange("delete",t,null);
+    const t=state.todos.find(t=>t.id===id);if(t){try{reviewTaskChange("delete",t,null)}catch(error){console.error("Task review could not open",error);todoError("Could not open the task review. Try again. Your task has not been deleted.")}}
   }
   function toggleTask(id,done){setTodos(state.todos.map(t=>t.id===id?{...t,done,completedAt:done?Date.now():null}:t))}
   function displayTodoTime(value){
@@ -1825,7 +1827,7 @@
     set(taskChangeUi.before,taskSnapshotText(before));taskChangeUi.afterRow.hidden=deleting;if(after)set(taskChangeUi.after,taskSnapshotText(after));
     set(taskChangeUi.ackText,deleting?"I understand this task will be archived and remain in my planned progress.":"I understand the original task and my reason will stay in my edit history.");
     set(taskChangeUi.submit,deleting?"Confirm & archive":"Confirm edit");set($("task-change-cancel"),deleting?"Keep task":"Cancel review");updateTaskChangeControls();
-    taskChangeUi.dialog.showModal();taskChangeUi.reason.focus();
+    try{taskChangeUi.dialog.showModal();taskChangeUi.reason.focus()}catch(error){pendingTaskChange=null;updateTaskChangeControls();throw error}
   }
   function closeTaskChange(){taskChangeUi.dialog.close()}
   taskChangeUi.reason.addEventListener("input",updateTaskChangeControls);taskChangeUi.ack.addEventListener("change",updateTaskChangeControls);
@@ -1846,6 +1848,11 @@
     if(todoUi.view.hidden)return;
     const stamp=selectedDate+"|"+(editingId||"")+"|"+dayKey(new Date());
     if(todoRef===state.todos&&todoStamp===stamp)return;
+    // A cloud refresh of unrelated tasks must not discard an in-progress edit.
+    const previousEdit=editingId&&todoRef?.find(t=>t.id===editingId),latestEdit=editingId&&state.todos.find(t=>t.id===editingId);
+    const editRow=todoUi.list.querySelector(".todo-item.editing");
+    const keepDraft=previousEdit&&latestEdit&&JSON.stringify(previousEdit)===JSON.stringify(latestEdit)&&editRow&&todoStamp===stamp&&JSON.stringify(todoRef.filter(t=>t.date===selectedDate))===JSON.stringify(state.todos.filter(t=>t.date===selectedDate));
+    if(keepDraft){todoRef=state.todos;return}
     todoRef=state.todos;todoStamp=stamp;todoUi.date.value=selectedDate;
     const list=state.todos.filter(t=>t.date===selectedDate);renderTodoManager(list);
     const done=list.filter(t=>t.done).length,percent=list.length?Math.round(done/list.length*100):0;
@@ -1864,10 +1871,23 @@
         const end=node("input","todo-time-input");end.setAttribute("aria-label","Edit task end time");
         const fromLabel=node("div","todo-range-part"),toLabel=node("div","todo-range-part"),range=node("div","todo-range-edit");fromLabel.append(node("span","","From"),todoTimeCombo(time,task.time,"task start time"));toLabel.append(node("span","","To"),todoTimeCombo(end,task.endTime,"task end time"));range.append(fromLabel,toLabel);
         const saveButton=node("button","todo-action","Review");saveButton.type="button";const cancel=node("button","todo-action","Cancel");cancel.type="button";
-        const finish=()=>{const value=input.value.trim();if(!value){todoError("Enter a task description.");return}const startValue=todoInputTime(time),endValue=todoInputTime(end);if(!validTodoRange(startValue,endValue))return;const after={...task,text:value,time:startValue,endTime:endValue};if(after.text===task.text&&after.time===task.time&&after.endTime===task.endTime){editingId=null;todoError("");renderTodos();return}reviewTaskChange("edit",task,after)};
+        const feedback=node("p","todo-edit-feedback");feedback.hidden=true;feedback.setAttribute("role","alert");feedback.tabIndex=-1;
+        const report=message=>{set(feedback,message);feedback.hidden=!message;if(message)feedback.focus()};
+        const finish=()=>{
+          closeTodoPicker();todoError("");report("");
+          const value=input.value.trim();if(!value){report("Enter a task description before reviewing.");return}
+          const startValue=todoInputTime(time),endValue=todoInputTime(end);
+          if(!validTodoRange(startValue,endValue,report))return;
+          const current=state.todos.find(t=>t.id===task.id);
+          if(!current||JSON.stringify(current)!==JSON.stringify(task)){report("This task changed while you were editing. Cancel and reopen it to review the latest version.");return}
+          const after={...current,text:value,time:startValue,endTime:endValue};
+          if(after.text===current.text&&after.time===current.time&&after.endTime===current.endTime){report("Nothing has changed yet. Change the task name or time, then select Review.");return}
+          try{reviewTaskChange("edit",current,after)}catch(error){console.error("Task review could not open",error);report("Could not open the review. Try again or refresh the page. Your task has not been changed.")}
+        };
         saveButton.addEventListener("click",finish);cancel.addEventListener("click",()=>{editingId=null;todoError("");renderTodos()});
         for(const field of [input,time,end])field.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();finish()}else if(e.key==="Escape"){editingId=null;todoError("");renderTodos()}});
-        fields.append(input,range);row.append(saveButton,cancel);
+        for(const field of [input,time,end])field.addEventListener("input",()=>{if(!feedback.hidden)report("")});
+        fields.append(input,range,feedback);row.append(saveButton,cancel);
       }else{
         const text=node("span","todo-text",task.text);fields.append(text);
         if(task.time||task.endTime)fields.append(node("span","todo-time-badge",displayTodoRange(task.time,task.endTime)));
