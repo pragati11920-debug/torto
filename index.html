@@ -605,6 +605,62 @@
       .sidebar-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;justify-items:stretch}.sidebar-links .side-link{min-height:37px}.sidebar-collapsed .sidebar-links{display:flex;flex-direction:row;gap:6px;flex-wrap:wrap}
     }
     @media(prefers-reduced-motion:reduce){.daily-meter-fill{transition:none}}
+    /* Weekly planner */
+    .weekly-window{max-width:1180px}
+    .weekly-content{padding:clamp(17px,3.5vw,36px);min-width:0}
+    .weekly-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+    .weekly-heading h1{font-size:clamp(34px,5vw,55px);letter-spacing:-.065em;line-height:1;font-weight:900;margin:0}
+    .weekly-heading p{font:700 12px ui-monospace,SFMono-Regular,Consolas,monospace;color:#555;margin:9px 0 0}
+    .weekly-nav-controls{display:flex;gap:6px;align-items:center}
+    .weekly-nav-controls button{border:var(--line);background:white;padding:8px 12px;min-height:37px;font-weight:800;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
+    .weekly-nav-controls button:nth-child(2){background:var(--chrome)}
+    .weekly-nav-controls button:hover{background:#dededc}
+    .weekly-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:var(--line);background:white;box-shadow:3px 3px 0 var(--ink);margin-bottom:18px}
+    .weekly-overview>div{display:grid;align-content:center;gap:5px;min-width:0;padding:13px;border-right:var(--line)}
+    .weekly-overview>div:last-child{border-right:0}
+    .weekly-overview span{font-size:12px;font-weight:800;color:#444}
+    .weekly-overview strong{font:900 clamp(21px,2.5vw,32px) ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.06em;overflow-wrap:anywhere}
+    .weekly-overview-progress .daily-meter{height:12px;min-width:0}
+    .weekly-overview-progress small{font-size:11px;color:#555}
+    .weekly-compose{border:var(--line);background:#f0f0ee;box-shadow:3px 3px 0 var(--ink);margin-bottom:22px}
+    .weekly-panel-title{padding:10px 13px;background:var(--chrome);border-bottom:var(--line)}
+    .weekly-panel-title h2{font-size:14px;font-weight:900;margin:0}
+    .weekly-add{padding:12px;margin:0;gap:8px}
+    .weekly-date-field,.weekly-task-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+    .weekly-date-field{flex:0 1 145px}
+    .weekly-task-field{flex:1 1 160px}
+    .weekly-add label{font-size:11px;font-weight:800;color:#444}
+    .weekly-date-field select{min-height:45px;width:100%;border:var(--line);background:white;color:var(--ink);border-radius:0;padding:6px;font:inherit;font-size:13px}
+    .weekly-task-field input{width:100%}
+    .weekly-add>.todo-time-field{flex:0 1 138px}
+    .weekly-add .todo-time-combo{width:100%}
+    .weekly-add .timer-control{min-height:45px;padding:10px 13px;min-width:70px}
+    .weekly-feedback{font-size:12px;font-weight:800;padding:0 12px 12px;margin:0;overflow-wrap:anywhere}
+    .weekly-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:14px;align-items:start}
+    .weekly-day{border:var(--line);background:white;box-shadow:3px 3px 0 var(--ink);min-width:0}
+    .weekly-day-header{background:var(--chrome);border-bottom:var(--line);display:flex;align-items:start;justify-content:space-between;gap:7px;padding:11px 12px}
+    .weekly-day[aria-current=date] .weekly-day-header{background:var(--ink);color:white}
+    .weekly-day-heading h2{font-size:16px;font-weight:900;margin:0 0 4px}
+    .weekly-day-heading span{display:block;font:700 11px ui-monospace,SFMono-Regular,Consolas,monospace}
+    .weekly-day-count{font-size:11px;font-weight:800;white-space:nowrap}
+    .weekly-day-archive{margin:0;padding:7px 11px;border-bottom:1px solid #ddd;color:#666;font-size:11px}
+    .weekly-day-tasks{list-style:none;margin:0;padding:0}
+    .weekly-task-row{border-top:1px solid #ddd;padding:10px 11px;display:flex;gap:8px;align-items:flex-start;min-width:0}
+    .weekly-task-row:first-child{border-top:0}
+    .weekly-task-row input{accent-color:var(--ink);width:18px;height:18px;margin:2px 0 0;flex:none;cursor:pointer}
+    .weekly-task-row label{display:flex;gap:8px;align-items:flex-start;flex:1;min-width:0;cursor:pointer}
+    .weekly-task-row label>span{flex:1;min-width:0;overflow-wrap:anywhere;display:grid;gap:5px}
+    .weekly-task-row strong{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+    .weekly-task-row.done strong{text-decoration:line-through;color:#777}
+    .weekly-task-row small{font:700 11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#555}
+    .weekly-day-empty{padding:17px 12px;font-size:13px;color:#666;margin:0}
+    .weekly-day-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 11px;border-top:1px solid #ddd;background:#f3f3f1}
+    .weekly-day-footer a{font-size:11px;font-weight:800;text-underline-offset:3px;white-space:nowrap}
+    .weekly-day-footer button{border:1px solid var(--ink);background:white;padding:6px 8px;font-size:11px;font-weight:800;min-height:30px}
+    .weekly-day-footer button:hover{background:var(--chrome)}
+    @media(max-width:720px){.weekly-content{padding:16px 12px}.weekly-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.weekly-overview>div:nth-child(2){border-right:0}.weekly-overview>div:nth-child(-n+2){border-bottom:var(--line)}.weekly-date-field{flex:1 1 120px}.weekly-task-field{flex:1 1 150px}.weekly-add>.todo-time-field{flex:1 1 110px}.weekly-overview>div{padding:10px}}
+    @media(max-width:720px){.weekly-add .todo-time-field:nth-of-type(3) .todo-clock-popup{left:0;right:auto}}
+    @media(max-width:400px){.weekly-days{grid-template-columns:1fr}.weekly-task-field{flex-basis:100%}.weekly-add .todo-clock-popup{max-width:min(250px,calc(100vw - 55px))}}
 
       /* Larger, consistent navigation glyphs */
     .side-glyph{font-size:25px;width:29px;line-height:1}
@@ -645,6 +701,7 @@
       <a class="side-link" id="home-nav" href="#home" aria-label="Dashboard" title="Dashboard" aria-current="page"><span class="side-glyph" aria-hidden="true">⌂</span><span class="side-text">Dashboard</span></a>
       <a class="side-link" id="focus-nav" href="#focus" aria-label="Shell Mode (Focus timer)" title="Shell Mode"><span class="side-glyph" aria-hidden="true">◷</span><span class="side-text">Shell Mode</span></a>
       <a class="side-link" id="todo-nav" href="#todos" aria-label="To-dos" title="To-dos"><span class="side-glyph" aria-hidden="true">☑</span><span class="side-text">To-dos</span></a>
+      <a class="side-link" id="weekly-nav" href="#weekly" aria-label="Weekly Planner" title="Weekly Planner"><span class="side-glyph" aria-hidden="true">▤</span><span class="side-text">Weekly Planner</span></a>
       <a class="side-link" id="habit-nav" href="#habits" aria-label="Habits" title="Habits"><span class="side-glyph" aria-hidden="true">▦</span><span class="side-text">Habits</span></a>
       <a class="side-link" id="progress-nav" href="#progress" aria-label="Progress" title="Progress"><span class="side-glyph" aria-hidden="true">▥</span><span class="side-text">Progress</span></a>
       <a class="side-link" id="friends-nav" href="#friends" aria-label="Friends" title="Friends"><span class="side-glyph" aria-hidden="true">♧</span><span class="side-text">Friends</span></a>
@@ -767,6 +824,32 @@
         </div>
         <div class="window-footer"><span>Tasks are saved by date.</span><span class="cloud-status" id="todo-cloud-status" role="status">Connecting to cloud…</span></div>
       </section>
+      <section class="window weekly-window" id="weekly-view" aria-labelledby="weekly-title" hidden>
+        <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / weekly-planner</div><div class="window-lines"></div></div>
+        <div class="weekly-content">
+          <header class="weekly-heading"><div><h1 id="weekly-title">Weekly Planner</h1><p id="weekly-range"></p></div><div class="weekly-nav-controls" aria-label="Choose week"><button id="weekly-prev" type="button" aria-label="Previous week" title="Previous week">‹</button><button id="weekly-today" type="button">This week</button><button id="weekly-next" type="button" aria-label="Next week" title="Next week">›</button></div></header>
+          <div class="weekly-overview">
+            <div><span>Planned tasks</span><strong id="weekly-planned">0</strong></div>
+            <div><span>Completed</span><strong id="weekly-completed">0</strong></div>
+            <div><span>Scheduled time</span><strong id="weekly-time">0m</strong></div>
+            <div class="weekly-overview-progress"><span id="weekly-percent">0% complete</span><div class="daily-meter" id="weekly-meter" role="progressbar" aria-label="Weekly task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="daily-meter-fill" id="weekly-fill"></div></div><small id="weekly-archive-count" hidden></small></div>
+          </div>
+          <section class="weekly-compose" aria-labelledby="weekly-compose-title">
+            <div class="weekly-panel-title"><h2 id="weekly-compose-title">Plan a task</h2></div>
+            <form class="todo-add weekly-add" id="weekly-form">
+              <div class="weekly-date-field"><label for="weekly-date">Day</label><select id="weekly-date" required></select></div>
+              <div class="weekly-task-field"><label for="weekly-task">Task</label><input id="weekly-task" required maxlength="160" autocomplete="off" placeholder="Add a task…"></div>
+              <div class="todo-time-field"><label for="weekly-time-start">From (optional)</label><input id="weekly-time-start" class="todo-time-input" type="text" placeholder="1pm" maxlength="12" autocomplete="off"></div>
+              <div class="todo-time-field"><label for="weekly-time-end">To (optional)</label><input id="weekly-time-end" class="todo-time-input" type="text" placeholder="2pm" maxlength="12" autocomplete="off"></div>
+              <button class="timer-control start" type="submit">+ Add</button>
+            </form>
+            <p class="weekly-feedback" id="weekly-feedback" role="status" hidden></p>
+          </section>
+          <div id="weekly-days" class="weekly-days" aria-label="Monday to Sunday tasks"></div>
+        </div>
+        <div class="window-footer"><span>Tasks sync with your daily checklist.</span><span class="cloud-status" id="weekly-cloud-status" role="status">Connecting to cloud…</span></div>
+      </section>
+
       <section class="window habit-window" id="habit-view" aria-labelledby="habit-title" hidden>
         <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / habits.log</div><div class="window-lines"></div></div>
         <div class="habit-content">
@@ -1184,7 +1267,7 @@
   try{if(!/^[0-9a-f]{64}$/.test(device||"")){device=randomHex();localPut(DEVICE_KEY,device)}}catch{device=null}
   let revision=Number(localGet(REV_KEY)||0),dirty=localGet(DIRTY_KEY)==="1";
   let cloudReady=false,cloudBusy=false,cloudTimer=null,cloudRetry=0;
-  const cloudLabel=(text,error=false)=>{for(const el of [cloudStatus,$("todo-cloud-status"),$("habit-cloud-status"),$("dashboard-cloud-status")]){if(el){el.textContent=text;el.dataset.state=error?"error":"ok"}}};
+  const cloudLabel=(text,error=false)=>{for(const el of [cloudStatus,$("todo-cloud-status"),$("habit-cloud-status"),$("dashboard-cloud-status"),$("weekly-cloud-status")]){if(el){el.textContent=text;el.dataset.state=error?"error":"ok"}}};
   const setDirty=value=>{dirty=value;localPut(DIRTY_KEY,value?"1":"0")};
   const scheduleSync=(delay=800)=>{if(!device)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(syncCloud,delay)};
   async function cloudRequest(body){
@@ -1319,7 +1402,7 @@
     set(ui.status,lastReward&&now<lastReward.until?msg+" +"+lastReward.points+" pts earned!":msg);ui.dot.classList.toggle("running",status==="running");ui.dot.classList.toggle("finished",status==="finished");
     ui.clear.disabled=!state.task;
     set($("focus-total-time"),focusTotalText(state.totalFocusMs));
-    renderProgress();renderTodos();renderProfile();renderHabits();renderDailyDashboard(new Date(now));
+    renderProgress();renderTodos();renderProfile();renderHabits();renderDailyDashboard(new Date(now));renderWeeklyPlanner(new Date(now));
     if(!isBreak()||p.status==="idle")breakMinimized=false;
     const breakActive=breakInProgress(),visible=active()&&!(breakActive&&breakMinimized),wasVisible=!overlay.screen.hidden;
     const miniVisible=isBreak()&&breakMinimized&&(breakActive||p.status==="finished");
@@ -1616,10 +1699,10 @@
   todoTimeCombo(todoUi.time,"","start time");todoTimeCombo(todoUi.endTime,"","end time");
   document.addEventListener("pointerdown",e=>{if(activeTodoPicker&&!activeTodoPicker.wrap.contains(e.target))closeTodoPicker()});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&activeTodoPicker){e.preventDefault();closeTodoPicker(true)}});
-  function validTodoRange(start,end){
-    if(start===null||end===null){todoError("Enter a valid time, e.g. 1pm or 13:30.");return false}
-    if(end&&!start){todoError("Choose a start time first.");return false}
-    if(start&&end&&end<=start){todoError("End time must be later than the start time.");return false}
+  function validTodoRange(start,end,report=todoError){
+    if(start===null||end===null){report("Enter a valid time, e.g. 1pm or 13:30.");return false}
+    if(end&&!start){report("Choose a start time first.");return false}
+    if(start&&end&&end<=start){report("End time must be later than the start time.");return false}
     return true;
   }
   const taskChangeUi={dialog:$("task-change-dialog"),form:$("task-change-form"),heading:$("task-change-heading"),intro:$("task-change-intro"),before:$("task-change-before"),afterRow:$("task-change-after-row"),after:$("task-change-after"),reason:$("task-change-reason"),count:$("task-change-count"),ack:$("task-change-ack"),ackText:$("task-change-ack-text"),submit:$("task-change-submit"),error:$("task-change-error")};
@@ -1786,6 +1869,103 @@
     for(const c of changes){if(c.kind==="delete"&&!records.has(c.before.id))records.set(c.before.id,c.before)}
     return [...records.values()];
   }
+  const weeklyUi={view:$("weekly-view"),nav:$("weekly-nav"),range:$("weekly-range"),prev:$("weekly-prev"),next:$("weekly-next"),today:$("weekly-today"),planned:$("weekly-planned"),completed:$("weekly-completed"),time:$("weekly-time"),percent:$("weekly-percent"),meter:$("weekly-meter"),fill:$("weekly-fill"),archive:$("weekly-archive-count"),form:$("weekly-form"),date:$("weekly-date"),task:$("weekly-task"),start:$("weekly-time-start"),end:$("weekly-time-end"),feedback:$("weekly-feedback"),days:$("weekly-days")};
+  function mondayOf(date){
+    const monday=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+    monday.setDate(monday.getDate()-(monday.getDay()+6)%7);return monday;
+  }
+  function plannerWeekDays(start){
+    const first=dateFromKey(start);
+    return Array.from({length:7},(_,i)=>new Date(first.getFullYear(),first.getMonth(),first.getDate()+i));
+  }
+  let weeklyStart=dayKey(mondayOf(new Date())),weeklyCache=null,weeklyDateWeek="";
+  function weeklyFeedback(message){set(weeklyUi.feedback,message);weeklyUi.feedback.hidden=!message}
+  function weekShift(start,offset){const date=dateFromKey(start);date.setDate(date.getDate()+offset*7);return dayKey(date)}
+  function validPlannerWeek(start){return validDay(start)&&plannerWeekDays(start).every(d=>validDay(dayKey(d)))}
+  function choosePlannerWeek(start,preferredDate){
+    if(!validPlannerWeek(start))return;
+    weeklyStart=start;closeTodoPicker();weeklyFeedback("");renderWeeklyPlanner();
+    if(preferredDate&&plannerWeekDays(start).some(d=>dayKey(d)===preferredDate))weeklyUi.date.value=preferredDate;
+  }
+  function plannerDuration(task){
+    if(!task.time||!task.endTime||task.endTime<=task.time)return 0;
+    const mins=v=>{const [h,m]=v.split(":").map(Number);return h*60+m};
+    return Math.max(0,mins(task.endTime)-mins(task.time))*60000;
+  }
+  function weeklyPlannerData(s,start){
+    const dates=plannerWeekDays(start),keys=dates.map(dayKey),keySet=new Set(keys);
+    const planned=tasksForProgress(s.todos,s.todoChanges).filter(t=>keySet.has(t.date)),active=s.todos.filter(t=>keySet.has(t.date));
+    const days=dates.map((date,i)=>{
+      const key=keys[i],tasks=active.filter(t=>t.date===key).sort((a,b)=>(a.time||"99:99").localeCompare(b.time||"99:99")||(a.createdAt||0)-(b.createdAt||0)),all=planned.filter(t=>t.date===key);
+      return {date,key,tasks,total:all.length,done:all.filter(t=>t.done).length,archived:all.length-tasks.length};
+    });
+    return {days,total:planned.length,completed:planned.filter(t=>t.done).length,archived:planned.length-active.length,scheduledMs:active.reduce((sum,t)=>sum+plannerDuration(t),0)};
+  }
+  function renderWeeklyPlanner(now=new Date()){
+    if(weeklyUi.view.hidden)return;
+    const today=dayKey(now),stamp=weeklyStart+"|"+today,w=weeklyUi;
+    if(weeklyCache&&weeklyCache.state===state&&weeklyCache.todos===state.todos&&weeklyCache.changes===state.todoChanges&&weeklyCache.stamp===stamp)return;
+    weeklyCache={state,todos:state.todos,changes:state.todoChanges,stamp};
+    const data=weeklyPlannerData(state,weeklyStart),first=data.days[0].date,last=data.days[6].date,rangeFmt=new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short",year:"numeric"});
+    const range=typeof rangeFmt.formatRange==="function"?rangeFmt.formatRange(first,last):rangeFmt.format(first)+" – "+rangeFmt.format(last);
+    set(w.range,range);set(w.planned,String(data.total));set(w.completed,String(data.completed));set(w.time,timeText(data.scheduledMs));
+    const percent=data.total?Math.round(data.completed/data.total*100):0;
+    set(w.percent,percent+"% complete");w.fill.style.width=percent+"%";w.meter.setAttribute("aria-valuenow",String(percent));
+    w.archive.hidden=!data.archived;set(w.archive,data.archived+" archived included");
+    w.prev.disabled=!validPlannerWeek(weekShift(weeklyStart,-1));w.next.disabled=!validPlannerWeek(weekShift(weeklyStart,1));
+    if(weeklyDateWeek!==weeklyStart){
+      const preferred=data.days.some(d=>d.key===today)?today:data.days[0].key;
+      w.date.replaceChildren(...data.days.map(d=>{const option=node("option","",new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric"}).format(d.date));option.value=d.key;return option}));
+      w.date.value=preferred;weeklyDateWeek=weeklyStart;
+    }
+    const focused=document.activeElement?.dataset.weeklyTaskId;
+    w.days.replaceChildren();
+    for(const day of data.days){
+      const card=node("section","weekly-day");
+      if(day.key===today)card.setAttribute("aria-current","date");
+      const weekday=new Intl.DateTimeFormat(undefined,{weekday:"long"}).format(day.date),head=node("div","weekly-day-header"),heading=node("div","weekly-day-heading");
+      card.setAttribute("aria-label",weekday+" "+shortDate(day.date));
+      heading.append(node("h2","",weekday),node("span","",shortDate(day.date)+(day.key===today?" · Today":"")));head.append(heading,node("span","weekly-day-count",day.done+"/"+day.total+" done"));card.append(head);
+      if(day.archived)card.append(node("p","weekly-day-archive",day.archived+" archived"));
+      const list=node("ul","weekly-day-tasks");
+      for(const task of day.tasks){
+        const row=node("li","weekly-task-row"+(task.done?" done":"")),label=node("label"),check=node("input"),text=node("span");
+        check.type="checkbox";check.checked=task.done;check.dataset.weeklyTaskId=task.id;
+        text.append(node("strong","",task.text));
+        if(task.time||task.endTime)text.append(node("small","",displayTodoRange(task.time,task.endTime)));
+        label.append(check,text);row.append(label);list.append(row);
+        check.addEventListener("change",()=>{
+          const desired=check.checked,current=state.todos.find(t=>t.id===task.id);
+          if(!current){check.checked=task.done;weeklyFeedback("This task is no longer available.");return}
+          toggleTask(task.id,desired);
+          const saved=state.todos.find(t=>t.id===task.id);
+          if(!saved||saved.done!==desired){check.checked=!!saved?.done;weeklyFeedback("Couldn't save this task. Your existing tasks have been kept.")}else weeklyFeedback("");
+        });
+      }
+      card.append(list);
+      if(!day.tasks.length)card.append(node("p","weekly-day-empty","No tasks planned"));
+      const footer=node("div","weekly-day-footer"),open=node("a","","Open day ↗"),add=node("button","","+ Task");
+      open.href="#todos";open.setAttribute("aria-label","Open checklist for "+weekday+" "+shortDate(day.date));open.addEventListener("click",()=>chooseTodoDate(day.key));
+      add.type="button";add.setAttribute("aria-label","Plan a task for "+weekday+" "+shortDate(day.date));add.addEventListener("click",()=>{w.date.value=day.key;weeklyFeedback("");w.task.focus()});
+      footer.append(open,add);card.append(footer);w.days.append(card);
+    }
+    if(focused)[...w.days.querySelectorAll("[data-weekly-task-id]")].find(el=>el.dataset.weeklyTaskId===focused)?.focus({preventScroll:true});
+  }
+  todoTimeCombo(weeklyUi.start,"","weekly task start time");todoTimeCombo(weeklyUi.end,"","weekly task end time");
+  weeklyUi.prev.addEventListener("click",()=>choosePlannerWeek(weekShift(weeklyStart,-1)));
+  weeklyUi.next.addEventListener("click",()=>choosePlannerWeek(weekShift(weeklyStart,1)));
+  weeklyUi.today.addEventListener("click",()=>{const now=new Date();choosePlannerWeek(dayKey(mondayOf(now)),dayKey(now))});
+  weeklyUi.form.addEventListener("submit",e=>{
+    e.preventDefault();const w=weeklyUi,date=w.date.value,text=w.task.value.trim(),start=todoInputTime(w.start),end=todoInputTime(w.end);
+    if(!validDay(date)||!plannerWeekDays(weeklyStart).some(d=>dayKey(d)===date)){weeklyFeedback("Select a day within this week.");return}
+    if(!text){weeklyFeedback("Enter a task first.");return}
+    if(!validTodoRange(start,end,weeklyFeedback))return;
+    const id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);
+    const task={id,text:text.slice(0,160),date,time:start,endTime:end,done:false,createdAt:Date.now(),completedAt:null};
+    if(setTodos([...state.todos,task])){
+      w.task.value="";w.start.value="";w.end.value="";closeTodoPicker();weeklyFeedback("Task added to "+new Intl.DateTimeFormat(undefined,{weekday:"long",month:"short",day:"numeric"}).format(dateFromKey(date))+".");w.task.focus();
+    }else weeklyFeedback("Saved history is full. Your existing tasks have been kept.");
+  });
   const editedHistoryUi={dialog:$("edited-history-dialog"),open:$("edited-history-open"),close:$("edited-history-close"),scroll:$("edited-history-scroll"),latest:$("edited-history-latest"),total:$("edited-history-total")};
   editedHistoryUi.open.addEventListener("click",()=>{
     if(editedHistoryUi.dialog.open)return;
@@ -2259,10 +2439,10 @@
 
   function route(){
     if(!bootReady)return;
-    const focus=location.hash==="#focus",progress=location.hash==="#progress",todos=location.hash==="#todos",habits=location.hash==="#habits",friends=location.hash==="#friends",profile=location.hash==="#profile",home=!focus&&!progress&&!todos&&!habits&&!friends&&!profile;
-    if(!todos)closeTodoPicker();ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;todoUi.view.hidden=!todos;habitUi.view.hidden=!habits;friendsUi.view.hidden=!friends;profileUi.view.hidden=!profile;
-    for(const [nav,selected] of [[ui.homeNav,home],[ui.focusNav,focus],[todoUi.nav,todos],[habitUi.nav,habits],[progressUi.nav,progress],[friendsUi.nav,friends],[profileUi.nav,profile]]){nav.toggleAttribute("aria-current",selected);if(selected)nav.setAttribute("aria-current","page")}
-    document.title=focus?"Shell Mode — Torto":progress?"Progress — Torto":todos?"To-dos — Torto":habits?"Habits — Torto":friends?"Friends — Torto":profile?"Profile — Torto":"The Daily Shell — Torto";
+    const focus=location.hash==="#focus",progress=location.hash==="#progress",todos=location.hash==="#todos",weekly=location.hash==="#weekly",habits=location.hash==="#habits",friends=location.hash==="#friends",profile=location.hash==="#profile",home=!focus&&!progress&&!todos&&!weekly&&!habits&&!friends&&!profile;
+    closeTodoPicker();ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;todoUi.view.hidden=!todos;weeklyUi.view.hidden=!weekly;habitUi.view.hidden=!habits;friendsUi.view.hidden=!friends;profileUi.view.hidden=!profile;
+    for(const [nav,selected] of [[ui.homeNav,home],[ui.focusNav,focus],[todoUi.nav,todos],[weeklyUi.nav,weekly],[habitUi.nav,habits],[progressUi.nav,progress],[friendsUi.nav,friends],[profileUi.nav,profile]]){nav.toggleAttribute("aria-current",selected);if(selected)nav.setAttribute("aria-current","page")}
+    document.title=focus?"Shell Mode — Torto":progress?"Progress — Torto":todos?"To-dos — Torto":weekly?"Weekly Planner — Torto":habits?"Habits — Torto":friends?"Friends — Torto":profile?"Profile — Torto":"The Daily Shell — Torto";
     render();friendsRoute(friends);
   }
   addEventListener("hashchange",route);document.addEventListener("visibilitychange",render);addEventListener("pageshow",render);
