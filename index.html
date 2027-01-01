@@ -103,6 +103,47 @@
     #account-dialog .account-email{font-weight:800}
     .account-conflict{border:var(--line);padding:12px;margin:12px 0}
     @media(max-width:550px){.account-button{font-size:11px;padding:5px 7px}.menu{gap:5px}.auth-gate{margin:12vh 20px}}
+    .profile-window{max-width:1100px}
+    .profile-content{padding:clamp(18px,4vw,36px)}
+    .profile-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
+    .profile-heading h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.055em;margin:0}
+    .profile-summary{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-bottom:25px}
+    .profile-identity,.points-panel{border:var(--line);background:white;padding:15px;box-shadow:3px 3px 0 var(--ink)}
+    .profile-identity{display:flex;gap:16px;align-items:center;min-width:0}
+    .profile-avatar-large{width:112px;height:112px;image-rendering:pixelated;border:var(--line);background:#f3f0ec;flex:none}
+    .profile-fields{min-width:0;flex:1}
+    .profile-fields label{display:block;font-size:12px;font-weight:800;margin-bottom:5px}
+    .profile-fields input{min-width:0;width:100%;border:var(--line);padding:8px;background:white;border-radius:0}
+    .profile-name-form{display:flex;align-items:center;gap:6px}
+    .profile-equipped{font-size:12px;font-weight:700;margin:9px 0 0;overflow-wrap:anywhere}
+    .points-label{font:700 12px ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;margin:0}
+    .points-balance{font:900 clamp(30px,5vw,48px) ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.06em;margin:4px 0;overflow-wrap:anywhere}
+    .points-panel p:last-child{font-size:12px;margin:8px 0 0;line-height:1.5}
+    .avatar-shop-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    .avatar-shop-heading h2{font-size:24px;letter-spacing:-.045em;margin:0}
+    .avatar-shop-heading p{font-size:12px;margin:5px 0 0;color:#555}
+    .avatar-filter{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800}
+    .avatar-filter select{font:inherit;min-height:36px;background:white;border:var(--line);padding:6px 8px;border-radius:0}
+    .avatar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:13px}
+    .avatar-card{min-width:0;border:var(--line);background:white;box-shadow:2px 2px 0 var(--ink);display:flex;flex-direction:column}
+    .avatar-card.is-equipped{outline:2px solid var(--ink);outline-offset:2px}
+    .avatar-portrait{display:flex;justify-content:center;align-items:center;aspect-ratio:1.25;border-bottom:var(--line);background-color:var(--portrait,#eee);background-image:radial-gradient(#15151520 .7px,transparent .8px);background-size:5px 5px;position:relative}
+    .avatar-portrait canvas{width:min(88%,112px);height:auto;aspect-ratio:1;image-rendering:pixelated;filter:drop-shadow(2px 3px 0 #15151514)}
+    .avatar-locked{position:absolute;top:5px;right:5px;background:#fff;border:1px solid var(--ink);font:700 10px ui-monospace,monospace;padding:3px 4px}
+    .avatar-card-body{padding:10px;display:flex;flex-direction:column;flex:1;gap:6px}
+    .avatar-card-name{font-size:14px;font-weight:900;line-height:1.2;margin:0;overflow-wrap:anywhere}
+    .avatar-meta{font-size:11px;font-weight:700;display:flex;gap:4px;justify-content:space-between;flex-wrap:wrap;color:#454545}
+    .avatar-meta .avatar-tier{color:var(--tier-ink,#333)}
+    .avatar-cost{font:800 14px ui-monospace,SFMono-Regular,Consolas,monospace;margin:2px 0 0}
+    .avatar-card button{margin-top:auto;width:100%;border:var(--line);font-size:12px;font-weight:800;min-height:34px;background:#e4e4e0;padding:6px}
+    .avatar-card button:not(:disabled):hover{background:#151515;color:white}
+    .avatar-card button:disabled{opacity:1;color:#777;background:#efefeb;border-color:#888}
+    .avatar-card.is-equipped button{background:#151515;color:#fff;border-color:#151515}
+    .profile-message{min-height:18px;font-size:12px;font-weight:700;margin:9px 0 14px}
+    .profile-points-link{border:var(--line);background:white;padding:6px 9px;font:800 13px ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
+    .profile-points-link:hover{background:#e5e5e2;text-decoration:none!important}
+    @media(max-width:700px){.profile-summary{grid-template-columns:1fr}.profile-avatar-large{width:84px;height:84px}.profile-content{padding:15px}.avatar-grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:9px}.avatar-card-body{padding:8px}.profile-points-link{font-size:11px;padding:5px 6px}.menu>a[href*="github.com"]{display:none}}
+    @media(max-width:350px){.avatar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-avatar-large{width:64px;height:64px}.profile-name-form{flex-wrap:wrap}}
     .sound-settings{margin-top:18px;padding-top:15px;border-top:var(--line)}
     .sound-settings label{font-size:13px;font-weight:800;display:block}
     .sound-row{margin:7px 0 12px}
@@ -323,6 +364,7 @@
       <nav class="menu" aria-label="Main navigation">
         <a href="#home">Home</a>
         <a href="https://github.com/pragati11920-debug/torto" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="#profile" class="profile-points-link" aria-label="Profile and avatar shop"><span id="header-points">0</span> pts</a>
         <button class="account-button" id="account-button" type="button">Sign in</button>
       </nav>
     </header>
@@ -334,6 +376,7 @@
       <a class="side-link" id="focus-nav" href="#focus" aria-label="Shell Mode (Focus timer)" title="Shell Mode"><span class="side-glyph" aria-hidden="true">◷</span><span class="side-text">Shell Mode</span></a>
       <a class="side-link" id="todo-nav" href="#todos" aria-label="To-dos" title="To-dos"><span class="side-glyph" aria-hidden="true">☑</span><span class="side-text">To-dos</span></a>
       <a class="side-link" id="progress-nav" href="#progress" aria-label="Progress" title="Progress"><span class="side-glyph" aria-hidden="true">▥</span><span class="side-text">Progress</span></a>
+      <a class="side-link" id="profile-nav" href="#profile" aria-label="Profile and avatars" title="Profile & avatars"><span class="side-glyph" aria-hidden="true">♙</span><span class="side-text">Profile</span></a>
       </div>
     </aside>
     <main class="workspace">
@@ -414,6 +457,20 @@
           </div>
         </div>
         <div class="window-footer"><span>Tasks are saved by date.</span><span class="cloud-status" id="todo-cloud-status" role="status">Connecting to cloud…</span></div>
+      </section>
+      <section class="window profile-window" id="profile-view" aria-labelledby="profile-title" hidden>
+        <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / profile.dat</div><div class="window-lines"></div></div>
+        <div class="profile-content">
+          <div class="profile-heading"><h1 id="profile-title">Profile</h1></div>
+          <div class="profile-summary">
+            <div class="profile-identity"><canvas id="profile-avatar" class="profile-avatar-large" width="32" height="32" aria-label="Equipped avatar" role="img"></canvas><div class="profile-fields"><label for="profile-name">Your name</label><form id="profile-name-form" class="profile-name-form"><input id="profile-name" type="text" autocomplete="nickname" placeholder="Enter your name" maxlength="40"><button class="small-button" type="submit">Save</button></form><p class="profile-equipped" id="profile-equipped">Sproutback · Power 1</p></div></div>
+            <div class="points-panel"><p class="points-label">Available points</p><p class="points-balance"><span id="profile-points">0</span> pts</p><p id="profile-earned">0 total earned</p><p>Earn 2 points per full minute of completed Pomodoro focus or stopped stopwatch study. Breaks and abandoned Pomodoros don't earn points.</p></div>
+          </div>
+          <div class="avatar-shop-heading"><div><h2>Avatar shop</h2><p id="avatar-count">1 / 50 unlocked</p></div><label class="avatar-filter" for="avatar-filter">Show <select id="avatar-filter"><option value="all">All avatars</option><option value="owned">Unlocked</option><option value="Common">Common</option><option value="Rare">Rare</option><option value="Epic">Epic</option><option value="Legendary">Legendary</option><option value="Mythic">Mythic</option></select></label></div>
+          <p class="profile-message" id="profile-message" role="status">Choose an avatar to equip or unlock.</p>
+          <div id="avatar-grid" class="avatar-grid" aria-label="Avatar shop"></div>
+        </div>
+        <div class="window-footer"><span>Avatars are cosmetic.</span><span>Study to unlock more.</span></div>
       </section>
       <section class="window progress-window" id="progress-view" aria-labelledby="progress-title" hidden>
         <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / progress.log</div><div class="window-lines"></div></div>
@@ -506,7 +563,40 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const KEY = "torto.shell-mode.v1";
-  const fresh = () => ({version:1,focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],todos:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
+  const AVATARS=[{"id":"realm-0","name":"Sproutback","tier":"Common","rank":0,"power":1,"cost":0,"kind":0,"palette":["#8cba9a","#426b58","#dcecba","#f4d077"]},{"id":"realm-1","name":"Mosswick","tier":"Common","rank":0,"power":4,"cost":50,"kind":1,"palette":["#b9a2cc","#66517b","#f2d9c2","#e9c777"]},{"id":"realm-2","name":"Fernshadow","tier":"Common","rank":0,"power":6,"cost":75,"kind":2,"palette":["#93b8ad","#4f6b65","#f6dcc2","#bacd77"]},{"id":"realm-3","name":"Tin Squire","tier":"Common","rank":0,"power":8,"cost":100,"kind":3,"palette":["#b5b9c6","#68717f","#faf4d6","#f4bf67"]},{"id":"realm-4","name":"Dewwing","tier":"Common","rank":0,"power":10,"cost":125,"kind":4,"palette":["#e7b8cc","#986688","#fff4c8","#abd9d8"]},{"id":"realm-5","name":"Pebblepaws","tier":"Common","rank":0,"power":12,"cost":150,"kind":5,"palette":["#c89c75","#825d58","#f5d7a9","#f7ba6b"]},{"id":"realm-6","name":"Ember Wyrmling","tier":"Common","rank":0,"power":14,"cost":200,"kind":6,"palette":["#d9a0a0","#92585a","#f4d0a7","#f0cc74"]},{"id":"realm-7","name":"Wispkin","tier":"Common","rank":0,"power":16,"cost":250,"kind":7,"palette":["#a4bed9","#627896","#f3f4fa","#c9add9"]},{"id":"realm-8","name":"Copper Cog","tier":"Common","rank":0,"power":18,"cost":300,"kind":8,"palette":["#c6ae8d","#806d5f","#f5e4bc","#83c8ba"]},{"id":"realm-9","name":"Moonseed","tier":"Common","rank":0,"power":20,"cost":350,"kind":9,"palette":["#a4afd4","#625d92","#e0d6ef","#f9d87b"]},{"id":"realm-10","name":"Coralback","tier":"Rare","rank":1,"power":22,"cost":400,"kind":0,"palette":["#81c5cf","#3c7488","#bce5e8","#ff9d83"]},{"id":"realm-11","name":"Frostweaver","tier":"Rare","rank":1,"power":24,"cost":450,"kind":1,"palette":["#a0cdeb","#486b9b","#e8f4fb","#ffcf72"]},{"id":"realm-12","name":"Dusk Scout","tier":"Rare","rank":1,"power":26,"cost":500,"kind":2,"palette":["#8d92bb","#47476c","#c1c1e4","#e7b4c8"]},{"id":"realm-13","name":"Silver Sentinel","tier":"Rare","rank":1,"power":28,"cost":550,"kind":3,"palette":["#c2d0d9","#647b90","#f5fbfc","#95d4ca"]},{"id":"realm-14","name":"Bloom Sylph","tier":"Rare","rank":1,"power":30,"cost":600,"kind":4,"palette":["#b2d897","#648950","#fff1c9","#f3aeba"]},{"id":"realm-15","name":"Storm Lynx","tier":"Rare","rank":1,"power":32,"cost":650,"kind":5,"palette":["#91aacd","#465d98","#d1def2","#ffdb7f"]},{"id":"realm-16","name":"Cinder Drake","tier":"Rare","rank":1,"power":34,"cost":700,"kind":6,"palette":["#d8916a","#a45b47","#ffd1ac","#ffcb6e"]},{"id":"realm-17","name":"River Phantom","tier":"Rare","rank":1,"power":36,"cost":750,"kind":7,"palette":["#7ec2bb","#427d80","#d8f6e9","#bfaef2"]},{"id":"realm-18","name":"Gearsmith","tier":"Rare","rank":1,"power":38,"cost":800,"kind":8,"palette":["#b7a98d","#695d52","#e7dcc1","#ffc36b"]},{"id":"realm-19","name":"Orbitling","tier":"Rare","rank":1,"power":40,"cost":900,"kind":9,"palette":["#a7a8e6","#5c589f","#dbdcfd","#ffc873"]},{"id":"realm-20","name":"Boulderback","tier":"Epic","rank":2,"power":42,"cost":1000,"kind":0,"palette":["#b6a5a0","#6d5d64","#eddfcb","#7bd8bd"]},{"id":"realm-21","name":"Runesage","tier":"Epic","rank":2,"power":44,"cost":1100,"kind":1,"palette":["#ac90d6","#67439f","#ede0ff","#8de8df"]},{"id":"realm-22","name":"Nightveil","tier":"Epic","rank":2,"power":46,"cost":1200,"kind":2,"palette":["#717396","#37354f","#c3b2e3","#d2a7ed"]},{"id":"realm-23","name":"Obsidian Guard","tier":"Epic","rank":2,"power":48,"cost":1300,"kind":3,"palette":["#6f7388","#3f3c55","#c9c1da","#c18fe8"]},{"id":"realm-24","name":"Prism Pixie","tier":"Epic","rank":2,"power":50,"cost":1400,"kind":4,"palette":["#e1a4dc","#93569d","#fef0e6","#8ad6e2"]},{"id":"realm-25","name":"Thunderfang","tier":"Epic","rank":2,"power":52,"cost":1500,"kind":5,"palette":["#aaa4db","#625d9f","#e7e4fa","#ffdd67"]},{"id":"realm-26","name":"Glacier Drake","tier":"Epic","rank":2,"power":54,"cost":1600,"kind":6,"palette":["#a5d0f2","#547da9","#e6f8ff","#81dddc"]},{"id":"realm-27","name":"Echo Revenant","tier":"Epic","rank":2,"power":56,"cost":1700,"kind":7,"palette":["#a8a1cd","#66558c","#f2e5ff","#aaefda"]},{"id":"realm-28","name":"Aether Automaton","tier":"Epic","rank":2,"power":58,"cost":1800,"kind":8,"palette":["#86c2ce","#386d88","#d8f1ee","#e4a8ec"]},{"id":"realm-29","name":"Nebula Eye","tier":"Epic","rank":2,"power":60,"cost":1900,"kind":9,"palette":["#be91d6","#684581","#f7dcf9","#85e4ee"]},{"id":"realm-30","name":"Worldshell","tier":"Legendary","rank":3,"power":62,"cost":2100,"kind":0,"palette":["#91b49b","#46584e","#f0e0a7","#eec05d"]},{"id":"realm-31","name":"Solar Seer","tier":"Legendary","rank":3,"power":64,"cost":2300,"kind":1,"palette":["#e5b85f","#a16d3d","#fff0c2","#f3d876"]},{"id":"realm-32","name":"Eclipse Hunter","tier":"Legendary","rank":3,"power":66,"cost":2500,"kind":2,"palette":["#b2a8b9","#5b526e","#f4e3cc","#f6ba58"]},{"id":"realm-33","name":"Dawn Paladin","tier":"Legendary","rank":3,"power":68,"cost":2700,"kind":3,"palette":["#e5c87c","#9a754d","#fff1ca","#f5d061"]},{"id":"realm-34","name":"Aurora Queen","tier":"Legendary","rank":3,"power":70,"cost":2900,"kind":4,"palette":["#d8b0e1","#8c66b4","#f8e2f3","#f4d46a"]},{"id":"realm-35","name":"Moonmane","tier":"Legendary","rank":3,"power":72,"cost":3100,"kind":5,"palette":["#b6bdce","#596d8e","#f6ebd1","#f6d57d"]},{"id":"realm-36","name":"Inferno Elder","tier":"Legendary","rank":3,"power":74,"cost":3300,"kind":6,"palette":["#d86f50","#963d43","#ffe0ad","#ffd26e"]},{"id":"realm-37","name":"Astral Warden","tier":"Legendary","rank":3,"power":76,"cost":3500,"kind":7,"palette":["#a9c7d8","#577c97","#fff2d8","#f2d47f"]},{"id":"realm-38","name":"Titan Forge","tier":"Legendary","rank":3,"power":78,"cost":3700,"kind":8,"palette":["#c19e74","#795a47","#f9e3aa","#f3c94d"]},{"id":"realm-39","name":"Star Oracle","tier":"Legendary","rank":3,"power":80,"cost":3900,"kind":9,"palette":["#b5b3e0","#6966a1","#f1e5d8","#f8ce65"]},{"id":"realm-40","name":"Eternaback","tier":"Mythic","rank":4,"power":82,"cost":4200,"kind":0,"palette":["#9ccbc5","#456b86","#edf7ed","#fee49b"]},{"id":"realm-41","name":"Chronomancer","tier":"Mythic","rank":4,"power":84,"cost":4400,"kind":1,"palette":["#a1b6f2","#5b58ad","#f1dff9","#6ce9df"]},{"id":"realm-42","name":"Voidwalker","tier":"Mythic","rank":4,"power":86,"cost":4600,"kind":2,"palette":["#867cb8","#4b416c","#dcd0fd","#e5a1fb"]},{"id":"realm-43","name":"Celestial Knight","tier":"Mythic","rank":4,"power":88,"cost":4800,"kind":3,"palette":["#dfd9f9","#7871ac","#fff5e0","#f3e0a1"]},{"id":"realm-44","name":"Dream Sovereign","tier":"Mythic","rank":4,"power":90,"cost":5000,"kind":4,"palette":["#d5a9e1","#925cb5","#fff0fb","#99e8d2"]},{"id":"realm-45","name":"Cosmic Fenrir","tier":"Mythic","rank":4,"power":92,"cost":5200,"kind":5,"palette":["#a2c2e3","#4c619f","#f5ecff","#df9ff1"]},{"id":"realm-46","name":"Nova Leviathan","tier":"Mythic","rank":4,"power":94,"cost":5400,"kind":6,"palette":["#e2a5bd","#a15694","#f9e3d9","#a1f2ee"]},{"id":"realm-47","name":"Soul of the Moon","tier":"Mythic","rank":4,"power":96,"cost":5600,"kind":7,"palette":["#b8a7f4","#7562bb","#efeaff","#eef1a5"]},{"id":"realm-48","name":"Infinite Engine","tier":"Mythic","rank":4,"power":98,"cost":5800,"kind":8,"palette":["#a5bddd","#53668e","#e2fcfb","#d5a5fc"]},{"id":"realm-49","name":"Origin Star","tier":"Mythic","rank":4,"power":100,"cost":6000,"kind":9,"palette":["#d3cffb","#726eb5","#fff8db","#fbdc80"]}];
+  const AVATAR_BY_ID=new Map(AVATARS.map(a=>[a.id,a])),STARTER=AVATARS[0].id,POINT_RATE=2;
+  const freshProfile=()=>({name:"",avatar:STARTER,unlocked:[STARTER],earned:0,rewarded:[]});
+  const availablePoints=p=>Math.max(0,p.earned-p.unlocked.reduce((sum,id)=>sum+(AVATAR_BY_ID.get(id)?.cost||0),0));
+  function sessionPoints(session){
+    if(!session||!Number.isFinite(session.activeMs)||session.activeMs<60000)return 0;
+    const eligible=(session.mode==="pomodoro"&&session.phase==="focus"&&session.status==="completed")||(session.mode==="stopwatch"&&["ended","completed"].includes(session.status));
+    return eligible?Math.min(1000000,Math.floor(session.activeMs/60000)*POINT_RATE):0;
+  }
+  function awardPoints(profile,session){
+    const gained=sessionPoints(session);
+    if(!gained||typeof session.id!=="string"||profile.rewarded.includes(session.id))return 0;
+    profile.earned=Math.min(1000000000,profile.earned+gained);
+    profile.rewarded.push(session.id);profile.rewarded=profile.rewarded.slice(-250);return gained;
+  }
+  function restoreProfile(raw,history){
+    const p=freshProfile();
+    if(!raw||typeof raw!=="object"){for(const session of history)awardPoints(p,session);return p}
+    p.name=typeof raw.name==="string"?raw.name.trim().slice(0,40):"";
+    p.earned=Number.isSafeInteger(raw.earned)&&raw.earned>=0?Math.min(1000000000,raw.earned):0;
+    let budget=p.earned;
+    if(Array.isArray(raw.unlocked))for(const id of raw.unlocked){const a=AVATAR_BY_ID.get(id);if(a&&!p.unlocked.includes(id)&&budget>=a.cost){p.unlocked.push(id);budget-=a.cost}}
+    p.avatar=p.unlocked.includes(raw.avatar)?raw.avatar:STARTER;
+    p.rewarded=Array.isArray(raw.rewarded)?[...new Set(raw.rewarded.filter(x=>typeof x==="string").map(x=>x.slice(0,120)))].slice(-250):[];
+    return p;
+  }
+  function purchaseAvatar(profile,id){
+    const avatar=AVATAR_BY_ID.get(id);
+    if(!avatar)return "invalid";
+    if(profile.unlocked.includes(id)){profile.avatar=id;return "equipped"}
+    if(availablePoints(profile)<avatar.cost)return "insufficient";
+    profile.unlocked.push(id);profile.avatar=id;return "purchased";
+  }
+  const fresh = () => ({version:1,profile:freshProfile(),focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],todos:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
   const isNum = n => Number.isFinite(n) && n >= 0;
   const bounded = (n,min,max,fallback) => Number.isInteger(n) && n>=min && n<=max ? n : fallback;
   function load(snapshot){
@@ -529,6 +619,7 @@
       d.customReasons=Array.isArray(s.customReasons)?s.customReasons.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.slice(0,100)).slice(0,20):[];
       d.pauseHistory=Array.isArray(s.pauseHistory)?s.pauseHistory.filter(x=>x&&typeof x.reason==="string"&&isNum(x.startedAt)&&isNum(x.resumeAt)).slice(-100):[];
       d.sessionHistory=Array.isArray(s.sessionHistory)?s.sessionHistory.filter(x=>x&&typeof x.id==="string"&&isNum(x.activeMs)&&isNum(x.endedAt)).slice(-100):[];
+      d.profile=restoreProfile(s.profile,d.sessionHistory);
       d.todos=Array.isArray(s.todos)?s.todos.filter(t=>t&&typeof t.id==="string"&&typeof t.text==="string"&&t.text.trim()&&typeof t.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t=>({id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,done:t.done===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null})):[];
       if(s.tracking&&typeof s.tracking.id==="string"&&isNum(s.tracking.startedAt)&&["pomodoro","stopwatch"].includes(s.tracking.mode)){d.tracking={id:s.tracking.id.slice(0,80),mode:s.tracking.mode,phase:["focus","break","long-break"].includes(s.tracking.phase)?s.tracking.phase:"focus",task:typeof s.tracking.task==="string"?s.tracking.task.slice(0,200):"",startedAt:s.tracking.startedAt}}
       const q=s.pause;
@@ -695,11 +786,14 @@
     if(state.tracking&&state.tracking.mode===state.mode)return;
     state.tracking={id:typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():String(now)+"-"+Math.random().toString(36).slice(2),mode:state.mode,phase:state.mode==="pomodoro"?state.pomodoro.phase:"focus",task:state.task,startedAt:now};
   }
+  let lastReward=null;
   function recordSession(status,now=Date.now(),mode=state.mode){
     const p=state.pomodoro,activeMs=mode==="pomodoro"?Math.max(0,p.duration-remaining(now)):elapsed(now);
     if(activeMs>0){
       const tracking=state.tracking;
-      state.sessionHistory.push({id:tracking?.id||String(now)+"-"+mode,mode,phase:mode==="pomodoro"?p.phase:"focus",task:tracking?.task??state.task,startedAt:tracking?.startedAt??Math.max(0,now-activeMs),endedAt:now,activeMs:Math.round(activeMs),status});
+      const session={id:tracking?.id||String(now)+"-"+mode,mode,phase:mode==="pomodoro"?p.phase:"focus",task:tracking?.task??state.task,startedAt:tracking?.startedAt??Math.max(0,now-activeMs),endedAt:now,activeMs:Math.round(activeMs),status};
+      session.points=awardPoints(state.profile,session);if(session.points)lastReward={points:session.points,until:Date.now()+12000};
+      state.sessionHistory.push(session);
       state.sessionHistory=state.sessionHistory.slice(-100);
     }
     state.tracking=null;
@@ -744,9 +838,9 @@
       set(ui.endValue,"No fixed end");
     }
     const msg=status==="running"?(pom?(p.phase==="focus"?"Focus in progress.":"Break in progress."):"Stopwatch running."):status==="paused"?"Paused.":status==="finished"?(p.phase==="focus"?(nextBreak()==="long-break"?"Focus complete! Time for a long break.":"Focus complete! Take a short break."):"Break complete! Ready to focus?"):"Ready when you are.";
-    set(ui.status,msg);ui.dot.classList.toggle("running",status==="running");ui.dot.classList.toggle("finished",status==="finished");
+    set(ui.status,lastReward&&now<lastReward.until?msg+" +"+lastReward.points+" pts earned!":msg);ui.dot.classList.toggle("running",status==="running");ui.dot.classList.toggle("finished",status==="finished");
     ui.clear.disabled=!state.task;
-    renderProgress();renderTodos();
+    renderProgress();renderTodos();renderProfile();
     const visible=active(),wasVisible=!overlay.screen.hidden;
     overlay.screen.hidden=!visible;overlay.desktop.hidden=visible;
     if(visible){
@@ -1008,12 +1102,163 @@
   function choosePeriod(value){period=value;progressUi.week.setAttribute("aria-pressed",String(period===7));progressUi.month.setAttribute("aria-pressed",String(period===30));renderProgress()}
   progressUi.week.addEventListener("click",()=>choosePeriod(7));progressUi.month.addEventListener("click",()=>choosePeriod(30));
 
+  const profileUi={view:$("profile-view"),nav:$("profile-nav"),name:$("profile-name"),form:$("profile-name-form"),portrait:$("profile-avatar"),equipped:$("profile-equipped"),points:$("profile-points"),header:$("header-points"),earned:$("profile-earned"),count:$("avatar-count"),filter:$("avatar-filter"),grid:$("avatar-grid"),message:$("profile-message")};
+  const tierBackground=["#e9e9e3","#e3edf2","#eee4f3","#f3ebd6","#e5e6f4"];
+  const tierInk=["#4c5145","#31596e","#68467d","#795719","#534b89"];
+  const pointFormat=new Intl.NumberFormat(undefined,{maximumFractionDigits:0});
+  const pts=n=>pointFormat.format(n);
+  let profileStamp="",profileNameSeen=null;
+  function drawAvatar(canvas,avatar){
+    if(!canvas||!avatar)return;
+    const ctx=canvas.getContext("2d");if(!ctx)return;
+    ctx.clearRect(0,0,32,32);ctx.imageSmoothingEnabled=false;
+    const [base,shade,light,accent]=avatar.palette,ink="#24242b",white="#fff9ea";
+    const r=(x,y,w,h,c)=>{if(w<=0||h<=0)return;ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
+    // Pixel polygons are rasterized into whole-pixel scanlines, never antialiased.
+    function poly(points,color){
+      const ys=points.map(p=>p[1]);
+      for(let y=Math.max(0,Math.floor(Math.min(...ys)));y<Math.min(32,Math.ceil(Math.max(...ys)));y++){
+        const hits=[];for(let i=0,j=points.length-1;i<points.length;j=i++){
+          const [ax,ay]=points[i],[bx,by]=points[j];
+          if((ay>y+.5)!==(by>y+.5))hits.push(ax+(y+.5-ay)*(bx-ax)/(by-ay));
+        }
+        hits.sort((a,b)=>a-b);for(let i=0;i+1<hits.length;i+=2){const x=Math.ceil(hits[i]-.5),end=Math.ceil(hits[i+1]-.5);if(end>x)r(x,y,end-x,1,color)}
+      }
+    }
+    function round(x,y,w,h,fill,shadow=shade){
+      r(x+2,y,w-4,h,ink);r(x,y+2,w,h-4,ink);r(x+1,y+1,w-2,h-2,ink);
+      r(x+2,y+1,w-4,h-2,fill);r(x+1,y+3,w-2,h-6,fill);r(x+2,y+h-3,w-4,2,shadow);r(x+3,y+2,w-6,1,light);
+    }
+    function star(x,y,c=accent){r(x,y-2,1,5,c);r(x-2,y,5,1,c);r(x-1,y-1,3,3,c);r(x,y,1,1,white)}
+    function eyes(x,y,gap=6){r(x,y,2,3,ink);r(x+gap,y,2,3,ink);r(x,y,1,1,white);r(x+gap,y,1,1,white)}
+    function face(x,y,w,h){round(x,y,w,h,light,base);eyes(x+3,y+5,w-8);r(x+Math.floor(w/2)-1,y+h-4,3,1,shade)}
+    r(6,29,20,1,"#24242b20");r(9,30,14,1,"#24242b15");
+    switch(avatar.kind){
+      case 0: // Shellback
+        round(5,21,5,7,base);round(16,21,5,7,base);
+        poly([[3,21],[0,24],[5,24],[8,22]],ink);poly([[2,22],[5,21],[6,23],[3,23]],base);
+        round(4,10,19,15,shade,ink);round(5,11,17,13,base,shade);
+        poly([[10,12],[15,12],[18,15],[17,20],[12,22],[8,18],[8,15]],ink);
+        poly([[11,13],[14,13],[17,15],[16,19],[12,21],[9,18],[9,15]],accent);
+        r(6,16,2,4,light);r(17,17,2,4,light);round(20,13,10,11,base,shade);r(25,16,2,3,ink);r(25,16,1,1,white);r(27,21,2,1,ink);r(22,20,3,1,light);
+        star(25,7);
+        break;
+      case 1: // Mage
+        poly([[7,28],[10,18],[22,18],[26,28]],ink);poly([[9,27],[11,19],[21,19],[24,27]],base);r(11,25,10,2,shade);r(15,20,2,7,accent);
+        face(10,10,12,13);
+        poly([[3,12],[11,8],[14,2],[17,1],[20,4],[21,8],[29,12],[27,15],[5,15]],ink);
+        poly([[6,12],[12,9],[15,3],[17,3],[19,7],[20,10],[26,12],[25,13],[7,13]],base);
+        r(9,10,14,2,shade);r(15,10,4,2,accent);r(26,17,2,12,ink);r(27,18,1,9,shade);star(27,15);
+        break;
+      case 2: // Hooded ranger
+        poly([[5,28],[8,19],[12,17],[20,17],[24,19],[27,28]],ink);poly([[7,27],[10,20],[14,18],[18,18],[22,20],[25,27]],base);r(10,25,13,2,shade);
+        poly([[5,17],[6,9],[12,3],[20,3],[26,9],[27,17],[23,22],[9,22]],ink);poly([[7,16],[8,10],[13,5],[19,5],[24,10],[25,16],[22,20],[10,20]],base);
+        round(10,10,12,11,shade);r(12,12,8,5,light);eyes(12,13,6);r(11,18,10,3,shade);r(15,21,2,6,accent);r(8,23,3,3,accent);
+        poly([[28,8],[30,11],[30,20],[28,24],[27,23],[29,19],[29,12]],ink);r(27,10,1,13,accent);r(22,22,6,1,light);
+        break;
+      case 3: // Knight
+        round(5,19,22,10,shade);round(10,19,12,10,base);r(8,22,3,3,light);r(21,22,3,3,light);r(15,22,2,5,accent);
+        round(8,5,16,17,base);r(10,10,12,5,ink);r(11,10,10,1,shade);r(13,12,2,2,white);r(18,12,2,2,white);r(15,15,2,5,shade);r(11,18,1,2,shade);r(20,18,1,2,shade);
+        r(15,3,3,4,ink);r(16,2,2,4,accent);r(16,2,4,1,accent);
+        poly([[22,19],[30,18],[30,24],[26,29],[22,26]],ink);poly([[23,20],[29,20],[29,24],[26,27],[23,25]],accent);r(26,21,1,5,light);r(24,23,5,1,light);
+        r(3,11,2,14,ink);r(4,10,1,13,light);r(1,20,6,2,ink);r(3,22,2,5,shade);
+        break;
+      case 4: // Fae
+        poly([[11,14],[3,5],[1,9],[2,19],[8,23],[4,27],[12,26],[16,21]],ink);
+        poly([[10,14],[4,8],[3,11],[4,18],[10,21],[7,25],[12,24],[14,20]],base);
+        poly([[21,14],[29,5],[31,9],[30,19],[24,23],[28,27],[20,26],[16,21]],ink);
+        poly([[22,14],[28,8],[29,11],[28,18],[22,21],[25,25],[20,24],[18,20]],base);
+        r(5,12,2,2,light);r(25,12,2,2,light);r(7,17,2,2,accent);r(23,17,2,2,accent);
+        round(11,18,10,10,base);face(10,8,12,13);r(11,8,10,3,shade);r(9,11,3,3,base);r(20,11,3,3,base);r(14,4,1,5,ink);r(18,4,1,5,ink);star(14,4);star(18,4);
+        break;
+      case 5: // Familiar
+        round(8,20,17,9,shade);round(9,21,15,8,base);
+        poly([[6,12],[5,2],[15,8],[17,8],[27,2],[26,12],[28,18],[23,24],[9,24],[4,18]],ink);
+        poly([[7,11],[7,5],[14,10],[18,10],[25,5],[25,11],[26,17],[22,22],[10,22],[6,17]],base);
+        poly([[8,6],[12,10],[8,10]],light);poly([[24,6],[20,10],[24,10]],light);r(11,12,10,3,shade);
+        round(9,14,14,9,light,base);eyes(9,13,12);r(15,17,3,2,ink);r(16,19,1,2,ink);r(13,21,6,1,shade);r(10,26,3,3,light);r(19,26,3,3,light);r(24,24,4,2,ink);r(26,22,3,3,base);
+        break;
+      case 6: // Drake
+        poly([[11,14],[1,6],[2,20],[5,17],[9,21],[12,20]],ink);poly([[10,14],[3,9],[4,17],[6,15],[10,19]],shade);
+        poly([[21,14],[31,6],[30,20],[27,17],[23,21],[20,20]],ink);poly([[22,14],[29,9],[28,17],[26,15],[22,19]],shade);
+        round(9,19,15,10,base);r(12,23,8,4,light);r(7,24,4,5,ink);r(8,24,4,3,base);r(22,23,4,5,base);
+        poly([[9,11],[7,2],[13,6],[16,5],[19,6],[25,2],[23,11],[25,19],[21,24],[11,24],[7,19]],ink);
+        poly([[10,11],[10,5],[14,8],[16,7],[18,8],[22,5],[22,11],[23,18],[20,22],[12,22],[9,18]],base);
+        r(10,4,2,5,accent);r(20,4,2,5,accent);r(14,7,4,3,accent);eyes(11,12,8);round(11,17,10,5,light,base);r(13,18,1,1,ink);r(18,18,1,1,ink);r(14,21,4,1,ink);
+        break;
+      case 7: // Spirit
+        poly([[4,27],[6,19],[6,11],[9,5],[14,2],[19,2],[24,5],[27,12],[27,20],[29,28],[24,25],[21,28],[17,25],[13,28],[9,25]],ink);
+        poly([[6,24],[8,18],[8,11],[11,6],[15,4],[18,4],[22,6],[25,12],[25,20],[26,25],[24,23],[21,26],[17,23],[13,26],[9,23]],base);
+        r(10,9,3,8,light);r(20,8,3,3,light);r(10,20,3,2,shade);r(21,21,3,2,shade);eyes(12,13,7);r(15,18,3,2,ink);r(16,18,1,1,white);
+        star(5,6,accent);star(27,5,accent);
+        break;
+      case 8: // Construct
+        round(7,20,18,9,shade);r(10,21,12,7,base);r(12,23,8,3,ink);r(13,24,6,1,accent);
+        r(5,21,3,7,ink);r(5,22,2,5,base);r(25,21,3,7,ink);r(26,22,2,5,base);
+        round(5,6,22,15,base);r(7,10,18,8,ink);r(9,11,14,6,shade);r(11,12,3,3,accent);r(18,12,3,3,accent);r(12,12,1,1,white);r(19,12,1,1,white);r(13,19,6,1,light);r(15,2,2,5,ink);r(14,1,4,3,accent);r(1,11,4,5,ink);r(2,12,3,3,shade);r(27,11,4,5,ink);r(27,12,3,3,shade);
+        break;
+      case 9: // Celestial orb
+        poly([[3,16],[6,8],[13,3],[21,3],[28,9],[31,16],[27,24],[20,28],[12,28],[5,23]],ink);
+        poly([[5,16],[8,9],[14,5],[20,5],[26,10],[29,16],[25,23],[20,26],[13,26],[7,22]],shade);
+        round(7,8,18,17,base);r(10,10,5,2,light);r(9,12,2,3,light);round(10,12,12,9,white,light);round(14,12,6,8,ink,ink);r(15,13,2,2,white);r(12,22,8,2,shade);
+        poly([[1,21],[3,20],[9,23],[20,23],[28,19],[31,16],[31,19],[28,22],[20,25],[10,25],[4,24]],accent);star(5,6);star(27,7);
+        break;
+    }
+    // Power tiers change the accessories as well as the unique hand-selected palette.
+    if(avatar.rank===1){r(3,3,3,1,accent);r(4,2,1,3,accent)}
+    if(avatar.rank===2){star(3,4);star(28,3);r(2,27,1,1,accent)}
+    if(avatar.rank===3){poly([[11,5],[10,1],[13,3],[16,0],[19,3],[22,1],[21,5]],ink);poly([[12,4],[12,2],[14,4],[16,1],[18,4],[20,2],[20,4]],accent);star(3,5);star(28,4)}
+    if(avatar.rank===4){r(9,1,14,1,accent);r(7,2,2,1,accent);r(23,2,2,1,accent);star(3,5,accent);star(29,6,accent);star(4,26,light);star(28,26,light);r(16,2,1,1,white)}
+  }
+  function createAvatarCard(avatar){
+    const p=state.profile,owned=p.unlocked.includes(avatar.id),equipped=p.avatar===avatar.id,affordable=availablePoints(p)>=avatar.cost;
+    const card=document.createElement("article");card.className="avatar-card"+(equipped?" is-equipped":"");card.style.setProperty("--portrait",tierBackground[avatar.rank]);card.style.setProperty("--tier-ink",tierInk[avatar.rank]);
+    const portrait=document.createElement("div");portrait.className="avatar-portrait";
+    const c=document.createElement("canvas");c.width=c.height=32;c.setAttribute("role","img");c.setAttribute("aria-label",avatar.name+" pixel avatar");drawAvatar(c,avatar);portrait.append(c);
+    if(!owned){const lock=document.createElement("span");lock.className="avatar-locked";lock.textContent="LOCKED";portrait.append(lock)}
+    const body=document.createElement("div");body.className="avatar-card-body";
+    const title=document.createElement("h3");title.className="avatar-card-name";title.textContent=avatar.name;
+    const meta=document.createElement("div");meta.className="avatar-meta";
+    const tier=document.createElement("span");tier.className="avatar-tier";tier.textContent=avatar.tier;
+    const power=document.createElement("span");power.textContent="Power "+avatar.power;meta.append(tier,power);
+    const cost=document.createElement("p");cost.className="avatar-cost";cost.textContent=avatar.cost===0?"Free":pts(avatar.cost)+" pts";
+    const button=document.createElement("button");button.type="button";button.dataset.avatar=avatar.id;
+    button.textContent=equipped?"Equipped":owned?"Equip":affordable?"Buy & equip":"Locked";
+    button.disabled=equipped||(!owned&&!affordable);
+    button.setAttribute("aria-label",equipped?avatar.name+" equipped":owned?"Equip "+avatar.name:affordable?"Buy and equip "+avatar.name+" for "+avatar.cost+" points":avatar.name+", requires "+avatar.cost+" points");
+    button.addEventListener("click",()=>{
+      const result=purchaseAvatar(state.profile,avatar.id);
+      if(result==="invalid"||result==="insufficient")return;
+      profileUi.message.textContent=result==="purchased"?avatar.name+" unlocked and equipped! −"+pts(avatar.cost)+" pts.":avatar.name+" equipped.";
+      save();render();
+    });
+    body.append(title,meta,cost,button);card.append(portrait,body);return card;
+  }
+  function renderProfile(){
+    const p=state.profile,points=availablePoints(p);set(profileUi.header,pts(points));
+    if(profileUi.view.hidden)return;
+    if(profileNameSeen!==p.name){profileNameSeen=p.name;profileUi.name.value=p.name}
+    const stamp=JSON.stringify([p.name,p.avatar,p.unlocked,p.earned,profileUi.filter.value]);
+    if(stamp===profileStamp)return;profileStamp=stamp;
+    const avatar=AVATAR_BY_ID.get(p.avatar)||AVATARS[0];
+    drawAvatar(profileUi.portrait,avatar);profileUi.portrait.setAttribute("aria-label",avatar.name+" equipped avatar");
+    set(profileUi.equipped,avatar.name+" · Power "+avatar.power);
+    set(profileUi.points,pts(points));set(profileUi.earned,pts(p.earned)+" total earned");set(profileUi.count,p.unlocked.length+" / "+AVATARS.length+" unlocked");
+    const filter=profileUi.filter.value;
+    const list=AVATARS.filter(a=>filter==="all"||(filter==="owned"&&p.unlocked.includes(a.id))||a.tier===filter);
+    const focused=document.activeElement?.dataset?.avatar;
+    profileUi.grid.replaceChildren(...list.map(createAvatarCard));
+    if(focused){const target=Array.from(profileUi.grid.querySelectorAll("button[data-avatar]")).find(b=>b.dataset.avatar===focused);if(target&&!target.disabled)target.focus()}
+  }
+  profileUi.form.addEventListener("submit",e=>{e.preventDefault();state.profile.name=profileUi.name.value.trim().slice(0,40);profileUi.name.value=state.profile.name;profileUi.message.textContent="Name saved.";save();render()});
+  profileUi.filter.addEventListener("change",()=>{profileUi.message.textContent="Choose an avatar to equip or unlock.";renderProfile()});
+
   function route(){
     if(!bootReady)return;
-    const focus=location.hash==="#focus",progress=location.hash==="#progress",todos=location.hash==="#todos",home=!focus&&!progress&&!todos;
-    ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;todoUi.view.hidden=!todos;
-    for(const [nav,selected] of [[ui.homeNav,home],[ui.focusNav,focus],[todoUi.nav,todos],[progressUi.nav,progress]]){nav.toggleAttribute("aria-current",selected);if(selected)nav.setAttribute("aria-current","page")}
-    document.title=focus?"Shell Mode — Torto":progress?"Progress — Torto":todos?"To-dos — Torto":"Torto — Work in progress";
+    const focus=location.hash==="#focus",progress=location.hash==="#progress",todos=location.hash==="#todos",profile=location.hash==="#profile",home=!focus&&!progress&&!todos&&!profile;
+    ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;todoUi.view.hidden=!todos;profileUi.view.hidden=!profile;
+    for(const [nav,selected] of [[ui.homeNav,home],[ui.focusNav,focus],[todoUi.nav,todos],[progressUi.nav,progress],[profileUi.nav,profile]]){nav.toggleAttribute("aria-current",selected);if(selected)nav.setAttribute("aria-current","page")}
+    document.title=focus?"Shell Mode — Torto":progress?"Progress — Torto":todos?"To-dos — Torto":profile?"Profile — Torto":"Torto — Work in progress";
     render();
   }
   addEventListener("hashchange",route);document.addEventListener("visibilitychange",render);addEventListener("pageshow",render);
@@ -1034,7 +1279,7 @@
 
   const accountUi={dialog:$("account-dialog"),button:$("account-button"),email:$("account-email"),message:$("account-message"),import:$("account-import"),login:$("google-login"),logout:$("account-logout"),conflict:$("account-conflict")};
   const accountTable=()=>authClient.from("torto_account_state");
-  const guestHasData=()=>{const g=load();return !!(g.todos.length||g.sessionHistory.length||g.pauseHistory.length||g.task||g.tracking||g.focusMinutes!==25||g.breakMinutes!==5||g.longBreakMinutes!==15||g.longBreakAfter!==4)};
+  const guestHasData=()=>{const g=load();return !!(g.todos.length||g.sessionHistory.length||g.pauseHistory.length||g.task||g.tracking||g.focusMinutes!==25||g.breakMinutes!==5||g.longBreakMinutes!==15||g.longBreakAfter!==4||g.profile.name||g.profile.earned||g.profile.unlocked.length>1)};
   function accountLabel(message,error=false){cloudLabel(message,error);if(accountUser)accountUi.message.textContent=message}
   function updateAccountUi(){
     const signed=!!accountUser;
