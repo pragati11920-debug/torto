@@ -400,6 +400,17 @@
     .friends-task-row{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #ddd;font-size:14px}.friends-task-row:last-child{border-bottom:0}
     .friends-task-row strong{font-size:14px;flex:1;min-width:0;overflow-wrap:anywhere}.friends-task-row small{color:#555;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px}
     .friends-task-check{display:grid;width:18px;height:18px;place-items:center;flex:none;border:1.5px solid var(--ink);font-size:13px;font-weight:900}.friends-task-check.done{background:var(--ink);color:white}
+    .friends-habit-list{list-style:none;margin:0;padding:0}
+    .friends-habit-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #ddd;padding:12px 0}
+    .friends-habit-entry:last-child{border-bottom:0}
+    .friends-habit-name{flex:1 1 130px;min-width:0;overflow-wrap:anywhere}
+    .friends-habit-name strong{font-size:14px;display:block}
+    .friends-habit-name small{font-size:12px;color:#555;display:block;margin-top:4px}
+    .friends-habit-week{display:grid;grid-template-columns:repeat(7,25px);gap:4px}
+    .friends-habit-day{display:grid;gap:3px;text-align:center;font-size:10px;font-weight:800;color:#555}
+    .friends-habit-day b{display:grid;place-items:center;height:25px;border:1px solid #aaa;background:#eee;font-size:13px;color:var(--ink)}
+    .friends-habit-day b.done{background:var(--ink);border-color:var(--ink);color:white}
+    .friends-habit-day b.ineligible{border:1px dashed #aaa;background:white;color:#aaa}
     .friends-heatmap{display:grid;grid-template-columns:repeat(16,minmax(12px,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:4px;max-width:420px;min-width:238px}
     @media(max-width:850px){.friends-grid{grid-template-columns:1fr}}@media(max-width:520px){.friends-content{padding:16px 12px}.friends-panel-body{padding:11px}.friends-row{padding:10px}.friends-task-row{flex-wrap:wrap}.friends-profile-summary strong{font-size:22px}.sidebar-collapsed .sidebar-links{flex-wrap:wrap}}
     /* Daily to-do notebook */
@@ -711,6 +722,7 @@
                   <label class="friends-share-option"><input type="checkbox" id="friends-share-focus"><span><strong>Study progress</strong><small>Last 7 days of focus time and sessions, no task notes.</small></span></label>
                   <label class="friends-share-option"><input type="checkbox" id="friends-share-todos"><span><strong>Today's to-do list</strong><small>Task names, scheduled times and completion status.</small></span></label>
                   <label class="friends-share-option"><input type="checkbox" id="friends-share-habits"><span><strong>Habit activity</strong><small>16-week completion graph, without habit names.</small></span></label>
+                  <label class="friends-share-option"><input type="checkbox" id="friends-share-habit-details"><span><strong>Habit details</strong><small>Actual habit names and completion for the last 7 days.</small></span></label>
                   <button type="submit" class="friends-button primary" id="friends-share-save" disabled>Save sharing</button>
                   <p>These settings apply to all accepted friends. Uncheck a category and save to stop sharing it.</p>
                 </form></div></section>
@@ -1952,7 +1964,7 @@
   profileUi.form.addEventListener("submit",e=>{e.preventDefault();state.profile.name=profileUi.name.value.trim().slice(0,40);profileUi.name.value=state.profile.name;profileUi.message.textContent="Name saved.";save();render()});
   profileUi.filter.addEventListener("change",()=>{profileUi.message.textContent="Choose an avatar to equip or unlock.";renderProfile()});
 
-  const friendsUi={view:$("friends-view"),nav:$("friends-nav"),guest:$("friends-guest"),workspace:$("friends-workspace"),overview:$("friends-overview"),refresh:$("friends-refresh"),status:$("friends-status"),code:$("friends-code"),addForm:$("friends-add-form"),addCode:$("friends-add-code"),sharing:$("friends-sharing-form"),saveSharing:$("friends-share-save"),focus:$("friends-share-focus"),todos:$("friends-share-todos"),habits:$("friends-share-habits"),requests:$("friends-requests"),requestsEmpty:$("friends-requests-empty"),requestCount:$("friends-request-count"),list:$("friends-list"),listEmpty:$("friends-list-empty"),count:$("friends-count"),profile:$("friends-profile-view"),profileName:$("friends-profile-name"),profileContent:$("friends-profile-content")};
+  const friendsUi={view:$("friends-view"),nav:$("friends-nav"),guest:$("friends-guest"),workspace:$("friends-workspace"),overview:$("friends-overview"),refresh:$("friends-refresh"),status:$("friends-status"),code:$("friends-code"),addForm:$("friends-add-form"),addCode:$("friends-add-code"),sharing:$("friends-sharing-form"),saveSharing:$("friends-share-save"),focus:$("friends-share-focus"),todos:$("friends-share-todos"),habits:$("friends-share-habits"),habitDetails:$("friends-share-habit-details"),requests:$("friends-requests"),requestsEmpty:$("friends-requests-empty"),requestCount:$("friends-request-count"),list:$("friends-list"),listEmpty:$("friends-list-empty"),count:$("friends-count"),profile:$("friends-profile-view"),profileName:$("friends-profile-name"),profileContent:$("friends-profile-content")};
   let friendsEpoch=0,friendsBusy=false,friendsSelected=null,friendsPreferences=null,friendsLoaded=false,friendsLoading=false;
   function friendsStatus(message){set(friendsUi.status,message);friendsUi.status.hidden=!message}
   async function friendsRpc(op,payload={}){
@@ -1964,9 +1976,9 @@
     return data;
   }
   const friendCodeFormat=code=>String(code||"").match(/.{1,4}/g)?.join("-")||"";
-  function currentFriendsPrefs(){return {focus:friendsUi.focus.checked,todos:friendsUi.todos.checked,habits:friendsUi.habits.checked}}
-  function friendsPrefsDirty(){const p=friendsPreferences,c=currentFriendsPrefs();return !!p&&(p.focus!==c.focus||p.todos!==c.todos||p.habits!==c.habits)}
-  function updateFriendsControls(){friendsUi.saveSharing.disabled=friendsBusy||!friendsPrefsDirty();friendsUi.refresh.disabled=friendsBusy||friendsLoading;for(const box of [friendsUi.focus,friendsUi.todos,friendsUi.habits])box.disabled=friendsBusy;for(const el of [friendsUi.addCode,friendsUi.addForm.querySelector("button"),$("friends-rotate")])el.disabled=friendsBusy||friendsLoading}
+  function currentFriendsPrefs(){return {focus:friendsUi.focus.checked,todos:friendsUi.todos.checked,habits:friendsUi.habits.checked,habitDetails:friendsUi.habitDetails.checked}}
+  function friendsPrefsDirty(){const p=friendsPreferences,c=currentFriendsPrefs();return !!p&&(p.focus!==c.focus||p.todos!==c.todos||p.habits!==c.habits||p.habitDetails!==c.habitDetails)}
+  function updateFriendsControls(){friendsUi.saveSharing.disabled=friendsBusy||!friendsPrefsDirty();friendsUi.refresh.disabled=friendsBusy||friendsLoading;for(const box of [friendsUi.focus,friendsUi.todos,friendsUi.habits,friendsUi.habitDetails])box.disabled=friendsBusy;for(const el of [friendsUi.addCode,friendsUi.addForm.querySelector("button"),$("friends-rotate")])el.disabled=friendsBusy||friendsLoading}
   function friendButton(text,label,action,primary=false){const b=node("button","friends-button"+(primary?" primary":""),text);b.type="button";b.setAttribute("aria-label",label);b.addEventListener("click",action);return b}
   function friendsRow(conn){
     const row=node("li","friends-row"),person=node(conn.status==="friend"?"button":"div","friends-person");
@@ -1983,8 +1995,8 @@
     return row;
   }
   function renderFriendsList(data,keepDraft=false){
-    const preferences={focus:data.shareFocus===true,todos:data.shareTodos===true,habits:data.shareHabits===true},draft=keepDraft&&friendsPrefsDirty()?currentFriendsPrefs():null;
-    friendsPreferences=preferences;const shown=draft||preferences;friendsUi.focus.checked=shown.focus;friendsUi.todos.checked=shown.todos;friendsUi.habits.checked=shown.habits;
+    const preferences={focus:data.shareFocus===true,todos:data.shareTodos===true,habits:data.shareHabits===true,habitDetails:data.shareHabitDetails===true},draft=keepDraft&&friendsPrefsDirty()?currentFriendsPrefs():null;
+    friendsPreferences=preferences;const shown=draft||preferences;friendsUi.focus.checked=shown.focus;friendsUi.todos.checked=shown.todos;friendsUi.habits.checked=shown.habits;friendsUi.habitDetails.checked=shown.habitDetails;
     friendsUi.code.value=friendCodeFormat(data.code);
     const all=Array.isArray(data.connections)?data.connections:[],requests=all.filter(c=>c.status!=="friend"),friends=all.filter(c=>c.status==="friend");
     friendsUi.requests.replaceChildren(...requests.map(friendsRow));friendsUi.list.replaceChildren(...friends.map(friendsRow));
@@ -2029,6 +2041,20 @@
       if(!data.todos.length)body.append(node("p","","No tasks planned today."));
       for(const t of data.todos){const row=node("div","friends-task-row"),check=node("span","friends-task-check"+(t.done?" done":""),t.done?"✓":"");check.setAttribute("aria-label",t.done?"Complete":"Incomplete");row.append(check,node("strong","",t.text||"Task"));if(t.from||t.to)row.append(node("small","",displayTodoRange(t.from,t.to)));body.append(row)}
     }
+    if(Array.isArray(data.habitDetails)){
+      shown++;const body=friendsPanel("Habits","Last 7 days"),list=node("ul","friends-habit-list"),habits=data.habitDetails;
+      if(!habits.length)body.append(node("p","","No habits tracked yet."));
+      for(const h of habits){
+        const row=node("li","friends-habit-entry"),name=node("div","friends-habit-name"),week=node("div","friends-habit-week"),days=Array.isArray(h.days)?h.days:[],today=days.at(-1),done=days.filter(d=>d.eligible&&d.done).length,total=days.filter(d=>d.eligible).length;
+        name.append(node("strong","",h.name||"Habit"),node("small","",(today?.done?"Done today":"Not done today")+" · "+done+"/"+total+" days"));
+        for(const d of days){
+          const label=new Intl.DateTimeFormat(undefined,{weekday:"short"}).format(dateFromKey(d.date)).slice(0,2),cell=node("div","friends-habit-day"),status=!d.eligible?"Not started":d.done?"Complete":"Incomplete",mark=node("b",!d.eligible?"ineligible":d.done?"done":"",!d.eligible?"—":d.done?"✓":"·");
+          cell.title=d.date+" · "+status;mark.setAttribute("aria-label",cell.title);cell.append(node("span","",label),mark);week.append(cell);
+        }
+        row.append(name,week);list.append(row);
+      }
+      body.append(list);
+    }
     if(data.habits){
       shown++;const body=friendsPanel("Habit activity","Last 16 weeks"),days=Array.isArray(data.habits.days)?data.habits.days:[];body.append(node("p","",String(data.habits.checks||0)+" habit checks"));const wrap=node("div","habit-heatmap-scroll"),heat=node("div","friends-heatmap");heat.setAttribute("role","img");heat.setAttribute("aria-label","112-day habit activity. Darker squares mean more habits completed.");
       for(const d of days){const cell=node("div","habit-heat-cell");cell.dataset.level=String(d.eligible?Math.ceil(4*d.done/d.eligible):0);cell.title=d.date+" · "+d.done+" of "+d.eligible+" habits";heat.append(cell)}
@@ -2055,7 +2081,7 @@
   $("friends-copy").addEventListener("click",async()=>{if(!friendsUi.code.value)return;try{await navigator.clipboard.writeText(friendsUi.code.value);friendsStatus("Friend code copied.")}catch{friendsUi.code.focus();friendsUi.code.select();friendsStatus("Select and copy your friend code.")}});
   $("friends-rotate").addEventListener("click",()=>{if(confirm("Reset your friend code? The old code won't work, but existing friends and requests will stay."))friendsMutate("rotate",{},"Friend code reset.")});
   friendsUi.addForm.addEventListener("submit",async e=>{e.preventDefault();const code=friendsUi.addCode.value.trim();if(code&&await friendsMutate("request",{code},"Friend request sent."))friendsUi.addCode.value=""});
-  for(const checkbox of [friendsUi.focus,friendsUi.todos,friendsUi.habits])checkbox.addEventListener("change",updateFriendsControls);
+  for(const checkbox of [friendsUi.focus,friendsUi.todos,friendsUi.habits,friendsUi.habitDetails])checkbox.addEventListener("change",updateFriendsControls);
   friendsUi.sharing.addEventListener("submit",e=>{e.preventDefault();if(friendsPrefsDirty())friendsMutate("preferences",currentFriendsPrefs(),"Sharing preferences saved.")});
   setInterval(()=>{if(!friendsUi.view.hidden&&accountUser&&!document.hidden&&!friendsBusy){if(friendsSelected)openFriend(friendsSelected,friendsUi.profileName.textContent,true);else if(!friendsPrefsDirty())refreshFriends({quiet:true})}},30000);
 
