@@ -1,0 +1,18 @@
+{
+  "name": "Torto — The Daily Shell",
+  "short_name": "Torto",
+  "description": "Your daily focus, tasks and habits in one notebook.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fafaf8",
+  "theme_color": "#c8c8c8",
+  "icons": [
+    {
+      "src": "/torto-logo.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
