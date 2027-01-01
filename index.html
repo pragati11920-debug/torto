@@ -827,8 +827,8 @@
             <button class="today-button" id="todo-today" type="button">Today</button>
           </div></div>
           <div class="daily-summary"><strong id="daily-date-label">Today's tasks</strong><span id="daily-count">0 of 0 complete</span><div id="daily-meter" class="daily-meter" role="progressbar" aria-label="Daily task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="daily-meter-fill" id="daily-fill"></div></div></div>
-          <p class="todo-time-hint">Type a time (e.g. 1pm) or use the clock icon.</p>
-          <form id="todo-form" class="todo-add"><label class="sr-only" for="todo-input">New task</label><input id="todo-input" maxlength="160" required placeholder="Add a task…" autocomplete="off"><div class="todo-time-field"><label for="todo-time">From (optional)</label><input class="todo-time-input" id="todo-time" type="text" placeholder="1pm" maxlength="12" autocomplete="off"></div><div class="todo-time-field"><label for="todo-end-time">To (optional)</label><input class="todo-time-input" id="todo-end-time" type="text" placeholder="2pm" maxlength="12" autocomplete="off"></div><button class="timer-control start" type="submit">+ Add</button></form>
+          <p class="todo-time-hint">Start and end times are required. Type a time (e.g. 1pm) or use the clock icon.</p>
+          <form id="todo-form" class="todo-add"><label class="sr-only" for="todo-input">New task</label><input id="todo-input" maxlength="160" required placeholder="Add a task…" autocomplete="off"><div class="todo-time-field"><label for="todo-time">From</label><input class="todo-time-input" id="todo-time" required type="text" placeholder="1pm" maxlength="12" autocomplete="off"></div><div class="todo-time-field"><label for="todo-end-time">To</label><input class="todo-time-input" id="todo-end-time" required type="text" placeholder="2pm" maxlength="12" autocomplete="off"></div><button class="timer-control start" type="submit">+ Add</button></form>
           <p class="todo-error" id="todo-error" role="status" hidden></p>
           <div class="todo-list-window"><div class="todo-list-title"><span>Checklist</span><span id="todo-pending">0 remaining</span></div>
             <ul class="todo-list" id="todo-list"></ul>
@@ -861,8 +861,8 @@
             <form class="todo-add weekly-add" id="weekly-form">
               <div class="weekly-date-field"><label for="weekly-date">Day</label><select id="weekly-date" required></select></div>
               <div class="weekly-task-field"><label for="weekly-task">Task</label><input id="weekly-task" required maxlength="160" autocomplete="off" placeholder="Add a task…"></div>
-              <div class="todo-time-field"><label for="weekly-time-start">From (optional)</label><input id="weekly-time-start" class="todo-time-input" type="text" placeholder="1pm" maxlength="12" autocomplete="off"></div>
-              <div class="todo-time-field"><label for="weekly-time-end">To (optional)</label><input id="weekly-time-end" class="todo-time-input" type="text" placeholder="2pm" maxlength="12" autocomplete="off"></div>
+              <div class="todo-time-field"><label for="weekly-time-start">From</label><input id="weekly-time-start" required class="todo-time-input" type="text" placeholder="1pm" maxlength="12" autocomplete="off"></div>
+              <div class="todo-time-field"><label for="weekly-time-end">To</label><input id="weekly-time-end" required class="todo-time-input" type="text" placeholder="2pm" maxlength="12" autocomplete="off"></div>
               <button class="timer-control start" type="submit">+ Add</button>
             </form>
             <p class="weekly-feedback" id="weekly-feedback" role="status" hidden></p>
@@ -888,7 +888,7 @@
           <section class="progress-panel"><div class="progress-panel-title"><h2>Recurring tasks</h2></div><div class="road-panel-body">
             <form id="recurrence-form" class="road-form"><label>Task<input id="recurrence-name" maxlength="160" required placeholder="e.g. Revise lecture notes"></label>
               <fieldset class="road-weekdays"><legend>Repeat on</legend><label><input type="checkbox" value="1" name="rec-day"> Mon</label><label><input type="checkbox" value="2" name="rec-day"> Tue</label><label><input type="checkbox" value="3" name="rec-day"> Wed</label><label><input type="checkbox" value="4" name="rec-day"> Thu</label><label><input type="checkbox" value="5" name="rec-day"> Fri</label><label><input type="checkbox" value="6" name="rec-day"> Sat</label><label><input type="checkbox" value="0" name="rec-day"> Sun</label></fieldset>
-              <div class="road-inline"><label>From (optional)<input class="todo-time-input" id="recurrence-from" placeholder="1pm" maxlength="12"></label><label>To (optional)<input class="todo-time-input" id="recurrence-to" placeholder="2pm" maxlength="12"></label><button class="road-button" type="submit">+ Repeat</button></div>
+              <div class="road-inline"><label>From<input class="todo-time-input" id="recurrence-from" required placeholder="1pm" maxlength="12"></label><label>To<input class="todo-time-input" id="recurrence-to" required placeholder="2pm" maxlength="12"></label><button class="road-button" type="submit">+ Repeat</button></div>
             </form><p class="road-hint">Upcoming occurrences are added to your checklist when you open Torto. Pausing a rule keeps already planned tasks.</p>
             <ul class="road-list" id="recurrence-list"></ul><p class="road-empty" id="recurrence-empty">No recurring tasks.</p>
           </div></section>
@@ -1778,7 +1778,7 @@
     picker.popup.hidden=true;picker.button.setAttribute("aria-expanded","false");if(returnFocus)picker.button.focus();
   }
   function todoTimeCombo(input,value,accessibleName){
-    input.type="text";input.maxLength=12;input.autocomplete="off";if(!input.placeholder)input.placeholder="e.g. 1pm";
+    input.type="text";input.required=true;input.maxLength=12;input.autocomplete="off";if(!input.placeholder)input.placeholder="e.g. 1pm";
     input.value=displayTodoTime(value);
     const wrap=node("div","todo-time-combo"),button=node("button","todo-time-picker-toggle","◷");button.type="button";button.title="Choose "+accessibleName;button.setAttribute("aria-label","Choose "+accessibleName);button.setAttribute("aria-expanded","false");button.setAttribute("aria-haspopup","dialog");
     const popup=node("div","todo-clock-popup");popup.hidden=true;popup.setAttribute("role","dialog");popup.setAttribute("aria-label","Pick "+accessibleName);
@@ -1808,8 +1808,8 @@
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&activeTodoPicker){e.preventDefault();closeTodoPicker(true)}});
   function validTodoRange(start,end,report=todoError){
     if(start===null||end===null){report("Enter a valid time, e.g. 1pm or 13:30.");return false}
-    if(end&&!start){report("Choose a start time first.");return false}
-    if(start&&end&&end<=start){report("End time must be later than the start time.");return false}
+    if(!start||!end){report("Both start and end times are required.");return false}
+    if(end<=start){report("End time must be later than the start time.");return false}
     return true;
   }
   const taskChangeUi={dialog:$("task-change-dialog"),form:$("task-change-form"),heading:$("task-change-heading"),intro:$("task-change-intro"),before:$("task-change-before"),afterRow:$("task-change-after-row"),after:$("task-change-after"),reason:$("task-change-reason"),count:$("task-change-count"),ack:$("task-change-ack"),ackText:$("task-change-ack-text"),submit:$("task-change-submit"),error:$("task-change-error")};
