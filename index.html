@@ -441,6 +441,14 @@
     .friends-row:first-child{border-top:0}.friends-person{display:flex;align-items:center;gap:11px;min-width:0;flex:1;text-align:left;background:transparent;border:0;padding:4px 0;color:var(--ink)}
     button.friends-person:hover strong{text-decoration:underline}.friends-person strong{font-size:15px;overflow-wrap:anywhere}.friends-person small{font-size:11px;color:#555;display:block;margin-top:4px}
     .friends-glyph{width:37px;height:37px;flex:none;display:grid;place-items:center;background:#e4e4e2;border:var(--line);font-size:22px;font-weight:900}
+    .friends-avatar{display:block;width:44px;height:44px;flex:none;image-rendering:pixelated;background:#f3f0ec;border:var(--line)}
+    .friends-equipped-card{display:flex;align-items:center;gap:16px;padding:14px;margin:0 0 20px;border:var(--line);background:white;box-shadow:3px 3px 0 var(--ink)}
+    .friends-equipped-card .friends-avatar{width:88px;height:88px}
+    .friends-equipped-info{min-width:0}
+    .friends-equipped-info span{display:block;font:700 11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#555;margin-bottom:5px}
+    .friends-equipped-info strong{display:block;font-size:clamp(19px,3vw,25px);letter-spacing:-.04em;overflow-wrap:anywhere}
+    .friends-equipped-info small{display:block;font-size:12px;color:#555;margin-top:5px}
+    @media(max-width:520px){.friends-equipped-card{gap:12px;padding:11px}.friends-equipped-card .friends-avatar{width:68px;height:68px}}
     .friends-row .friends-button{min-height:32px;font-size:11px;box-shadow:none;padding:5px 9px}
     .friends-empty{padding:16px;color:#555;font-size:13px;line-height:1.5}.friends-status{font-size:13px;font-weight:800;margin:0 0 16px;overflow-wrap:anywhere}
     .friends-display-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 20px}.friends-display-title h2{font-size:clamp(25px,4vw,40px);letter-spacing:-.045em;margin:0;overflow-wrap:anywhere}
@@ -797,7 +805,7 @@
           <div id="friends-workspace" hidden>
             <div id="friends-overview">
               <div class="friends-grid">
-                <section class="friends-panel" aria-labelledby="friends-code-title"><div class="progress-panel-title"><h2 id="friends-code-title">Your friend code</h2></div><div class="friends-panel-body"><p>Share this code with someone you know. They can send you a request.</p><div class="friends-code"><input id="friends-code" aria-label="Your friend code" readonly><button class="friends-button" type="button" id="friends-copy">Copy</button><button class="friends-button" type="button" id="friends-rotate">Reset</button></div><p>Your display name is visible to connected people. <a href="#profile">Edit your name ↗</a></p><form class="friends-form" id="friends-add-form"><label class="sr-only" for="friends-add-code">Friend's code</label><input id="friends-add-code" placeholder="Enter friend's code" maxlength="40" autocomplete="off" required><button type="submit" class="friends-button primary">+ Add friend</button></form></div></section>
+                <section class="friends-panel" aria-labelledby="friends-code-title"><div class="progress-panel-title"><h2 id="friends-code-title">Your friend code</h2></div><div class="friends-panel-body"><p>Share this code with someone you know. They can send you a request.</p><div class="friends-code"><input id="friends-code" aria-label="Your friend code" readonly><button class="friends-button" type="button" id="friends-copy">Copy</button><button class="friends-button" type="button" id="friends-rotate">Reset</button></div><p>Your display name is visible to connected people, and your equipped avatar to accepted friends. <a href="#profile">Edit your profile ↗</a></p><form class="friends-form" id="friends-add-form"><label class="sr-only" for="friends-add-code">Friend's code</label><input id="friends-add-code" placeholder="Enter friend's code" maxlength="40" autocomplete="off" required><button type="submit" class="friends-button primary">+ Add friend</button></form></div></section>
                 <section class="friends-panel" aria-labelledby="friends-sharing-title"><div class="progress-panel-title"><h2 id="friends-sharing-title">What friends can see</h2><span>Private by default</span></div><div class="friends-panel-body"><form class="friends-privacy-form" id="friends-sharing-form">
                   <label class="friends-share-option"><input type="checkbox" id="friends-share-focus"><span><strong>Study progress</strong><small>Last 7 days of focus time and sessions, no task notes.</small></span></label>
                   <label class="friends-share-option"><input type="checkbox" id="friends-share-todos"><span><strong>Today's to-do list</strong><small>Task names, scheduled times and completion status.</small></span></label>
@@ -2138,10 +2146,17 @@
   function friendsPrefsDirty(){const p=friendsPreferences,c=currentFriendsPrefs();return !!p&&(p.focus!==c.focus||p.todos!==c.todos||p.habits!==c.habits||p.habitDetails!==c.habitDetails)}
   function updateFriendsControls(){friendsUi.saveSharing.disabled=friendsBusy||!friendsPrefsDirty();friendsUi.refresh.disabled=friendsBusy||friendsLoading;for(const box of [friendsUi.focus,friendsUi.todos,friendsUi.habits,friendsUi.habitDetails])box.disabled=friendsBusy;for(const el of [friendsUi.addCode,friendsUi.addForm.querySelector("button"),$("friends-rotate")])el.disabled=friendsBusy||friendsLoading}
   function friendButton(text,label,action,primary=false){const b=node("button","friends-button"+(primary?" primary":""),text);b.type="button";b.setAttribute("aria-label",label);b.addEventListener("click",action);return b}
+  function friendAvatar(id){return AVATAR_BY_ID.get(id)||AVATAR_BY_ID.get(STARTER)}
+  function friendAvatarCanvas(avatar){
+    const canvas=node("canvas","friends-avatar");canvas.width=canvas.height=32;canvas.style.background=tierBackground[avatar.rank]||"#f3f0ec";
+    canvas.setAttribute("role","img");canvas.setAttribute("aria-label",avatar.name+" equipped avatar");drawAvatar(canvas,avatar);return canvas;
+  }
   function friendsRow(conn){
     const row=node("li","friends-row"),person=node(conn.status==="friend"?"button":"div","friends-person");
-    if(conn.status==="friend"){person.type="button";person.setAttribute("aria-label","Open "+conn.name+"'s shared activity");person.addEventListener("click",()=>openFriend(conn.id,conn.name))}
-    const glyph=node("span","friends-glyph","♙");glyph.setAttribute("aria-hidden","true");const desc=node("span");desc.append(node("strong","",conn.name||"Torto friend"),node("small","",conn.status==="friend"?"View shared activity ↗":conn.status==="received"?"Incoming request":"Request sent"));
+    const accepted=conn.status==="friend",avatar=accepted?friendAvatar(conn.avatar):null;
+    if(accepted){person.type="button";person.setAttribute("aria-label","Open "+(conn.name||"Torto friend")+"'s profile, "+avatar.name+" avatar");person.addEventListener("click",()=>openFriend(conn.id,conn.name))}
+    const glyph=accepted?friendAvatarCanvas(avatar):node("span","friends-glyph","♙");if(!accepted)glyph.setAttribute("aria-hidden","true");
+    const desc=node("span");desc.append(node("strong","",conn.name||"Torto friend"),node("small","",accepted?avatar.name+" · View shared activity ↗":conn.status==="received"?"Incoming request":"Request sent"));
     person.append(glyph,desc);row.append(person);
     if(conn.status==="received"){
       row.append(friendButton("Accept","Accept request from "+conn.name,()=>friendsMutate("accept",{id:conn.id},"Friend request accepted."),true),friendButton("Decline","Decline request from "+conn.name,()=>friendsMutate("remove",{id:conn.id},"Request declined.")));
@@ -2185,6 +2200,8 @@
   function friendsPanel(title,subtitle){const section=node("section","friends-panel"),head=node("div","progress-panel-title"),body=node("div","friends-panel-body");head.append(node("h2","",title));if(subtitle)head.append(node("span","",subtitle));section.append(head,body);friendsUi.profileContent.append(section);return body}
   function renderFriendProfile(data){
     set(friendsUi.profileName,data.name||"Torto friend");friendsUi.profileContent.replaceChildren();
+    const avatar=friendAvatar(data.avatar),identity=node("section","friends-equipped-card"),info=node("div","friends-equipped-info");
+    identity.setAttribute("aria-label","Equipped avatar");info.append(node("span","","Equipped avatar"),node("strong","",avatar.name),node("small","",avatar.tier+" · Power "+avatar.power));identity.append(friendAvatarCanvas(avatar),info);friendsUi.profileContent.append(identity);
     let shown=0;
     if(data.focus){
       shown++;const f=data.focus,body=friendsPanel("Study progress","Last 7 days"),stats=node("div","friends-profile-summary");
