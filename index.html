@@ -80,6 +80,10 @@
     .focus-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:24px}
     .focus-heading h1{font-size:clamp(32px,4vw,52px);font-weight:900;letter-spacing:-.065em;line-height:1;margin:0}
     .focus-heading p{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;margin:7px 0 0;color:#555}
+    .focus-total-stamp{border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:-5px;background:#ecece9;box-shadow:3px 3px 0 var(--ink);padding:9px 13px;min-width:112px;max-width:45%;text-align:center;flex:none;align-self:flex-start}
+    .focus-total-stamp span{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:9px;font-weight:800;letter-spacing:.06em}
+    .focus-total-stamp strong{display:block;margin-top:4px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(15px,2.2vw,22px);font-weight:900;line-height:1.15;overflow-wrap:anywhere}
+    @media(max-width:420px){.focus-heading{gap:10px}.focus-heading h1{font-size:32px}.focus-total-stamp{min-width:90px;padding:9px}.focus-total-stamp span{font-size:8px}}
     .shell-mark{height:56px;width:78px;overflow:hidden;display:grid;place-items:center;flex:none}
     .shell-mark img{width:106px;height:106px;transform:translate(-14px,-23px);image-rendering:pixelated}
     .timer-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:17px}
@@ -413,6 +417,9 @@
     .todo-add #todo-input{flex:1 1 180px}
     .todo-time-field{display:flex;flex-direction:column;gap:4px;flex:0 0 auto;min-width:0}
     .todo-time-field label{font-size:11px;font-weight:800;color:#444}
+    .todo-time-mode{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 10px;font-size:11px;color:#555}
+    .todo-time-mode button{border:1.5px solid var(--ink);background:var(--chrome);font-size:11px;font-weight:800;padding:6px 9px;min-height:29px}
+    .todo-time-input[type=text]{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
     .todo-add .todo-time-input,.todo-time-input{width:126px;min-width:0;flex:none;height:45px;border:var(--line);background:white;padding:8px;border-radius:0;font-family:inherit;font-size:13px;font-weight:700}
     .todo-time-badge{min-height:31px;flex:none;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-weight:800;border:1px solid #aaa;background:#f5f5f3;color:var(--ink);padding:6px 8px}
     .todo-time-badge:hover{border-color:var(--ink);background:#e6e6e4}
@@ -527,7 +534,7 @@
       <section class="window focus-window" id="focus-view" aria-labelledby="focus-title" hidden>
         <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / shell-mode.exe</div><div class="window-lines"></div></div>
         <div class="focus-content">
-          <header class="focus-heading"><div><h1 id="focus-title" tabindex="-1">Shell Mode</h1><p>Focus timer</p></div><div class="shell-mark" aria-hidden="true"><img src="/torto-logo.png" alt=""></div></header>
+          <header class="focus-heading"><div><h1 id="focus-title" tabindex="-1">Shell Mode</h1><p>Focus timer</p></div><div class="focus-total-stamp" aria-label="Total logged focus time"><span>TOTAL FOCUS</span><strong id="focus-total-time">0h 0m</strong></div></header>
           <div class="timer-toolbar">
             <button class="utility" id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-panel">⚙ Customize time &amp; sound</button>
             <button class="utility" id="mode-toggle" type="button">Use stopwatch ↗</button>
@@ -575,7 +582,8 @@
             <button class="today-button" id="todo-today" type="button">Today</button>
           </div></div>
           <div class="daily-summary"><strong id="daily-date-label">Today's tasks</strong><span id="daily-count">0 of 0 complete</span><div id="daily-meter" class="daily-meter" role="progressbar" aria-label="Daily task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="daily-meter-fill" id="daily-fill"></div></div></div>
-          <form id="todo-form" class="todo-add"><label class="sr-only" for="todo-input">New task</label><input id="todo-input" maxlength="160" required placeholder="Add a task…" autocomplete="off"><div class="todo-time-field"><label for="todo-time">From (optional)</label><input class="todo-time-input" id="todo-time" type="time" step="60"></div><div class="todo-time-field"><label for="todo-end-time">To (optional)</label><input class="todo-time-input" id="todo-end-time" type="time" step="60"></div><button class="timer-control start" type="submit">+ Add</button></form>
+          <div class="todo-time-mode"><span id="todo-time-hint">Type times like 1pm, 2:30pm or 14:30.</span><button id="todo-time-toggle" type="button" aria-pressed="true">Use time picker ↗</button></div>
+          <form id="todo-form" class="todo-add"><label class="sr-only" for="todo-input">New task</label><input id="todo-input" maxlength="160" required placeholder="Add a task…" autocomplete="off"><div class="todo-time-field"><label for="todo-time">From (optional)</label><input class="todo-time-input" id="todo-time" type="text" placeholder="1pm" maxlength="12" autocomplete="off"></div><div class="todo-time-field"><label for="todo-end-time">To (optional)</label><input class="todo-time-input" id="todo-end-time" type="text" placeholder="2pm" maxlength="12" autocomplete="off"></div><button class="timer-control start" type="submit">+ Add</button></form>
           <p class="todo-error" id="todo-error" role="status" hidden></p>
           <div class="todo-list-window"><div class="todo-list-title"><span>Checklist</span><span id="todo-pending">0 remaining</span></div>
             <ul class="todo-list" id="todo-list"></ul>
@@ -652,7 +660,7 @@
       <section class="window progress-window" id="progress-view" aria-labelledby="progress-title" hidden>
         <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / progress.log</div><div class="window-lines"></div></div>
         <div class="progress-content">
-          <div class="progress-heading"><h1 id="progress-title">Progress</h1><div class="period-switch" aria-label="Progress period"><button id="period-week" type="button" aria-pressed="true">7 days</button><button id="period-month" type="button" aria-pressed="false">30 days</button></div></div>
+          <div class="progress-heading"><h1 id="progress-title">Progress</h1><div class="period-switch" aria-label="Progress period"><button id="period-day" type="button" aria-pressed="false">1 day</button><button id="period-week" type="button" aria-pressed="true">7 days</button><button id="period-month" type="button" aria-pressed="false">30 days</button></div></div>
           <div class="stats-grid" aria-label="Focus statistics">
             <div class="stat-card"><p class="stat-label">Focus time</p><p class="stat-value" id="stat-time">0m</p></div>
             <div class="stat-card"><p class="stat-label">Sessions logged</p><p class="stat-value" id="stat-sessions">0</p></div>
@@ -795,10 +803,13 @@
     if(availablePoints(profile)<avatar.cost)return "insufficient";
     profile.unlocked.push(id);profile.avatar=id;return "purchased";
   }
-  const fresh = () => ({version:1,profile:freshProfile(),focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],todos:[],habits:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
+  const fresh = () => ({version:1,profile:freshProfile(),focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],totalFocusMs:0,todos:[],habits:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
   const isNum = n => Number.isFinite(n) && n >= 0;
   const bounded = (n,min,max,fallback) => Number.isInteger(n) && n>=min && n<=max ? n : fallback;
   const cleanTodoTime=value=>typeof value==="string"&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)?value:"";
+  function loggedFocusSession(x){return x&&Number.isFinite(x.activeMs)&&x.activeMs>0&&Number.isFinite(x.endedAt)&&(x.mode==="stopwatch"||(x.mode==="pomodoro"&&x.phase==="focus"))}
+  function totalFocusFromHistory(history){return history.filter(loggedFocusSession).reduce((sum,x)=>sum+x.activeMs,0)}
+  function focusTotalText(ms){const min=Math.floor(Math.max(0,ms)/60000);return Math.floor(min/60)+"h "+min%60+"m"}
   function habitValidDate(key){
     if(typeof key!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(key)||key<"1900-01-01"||key>"9999-12-31")return false;
     const [y,m,d]=key.split("-").map(Number),date=new Date(y,m-1,d);
@@ -835,6 +846,7 @@
       d.customReasons=Array.isArray(s.customReasons)?s.customReasons.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.slice(0,100)).slice(0,20):[];
       d.pauseHistory=Array.isArray(s.pauseHistory)?s.pauseHistory.filter(x=>x&&typeof x.reason==="string"&&isNum(x.startedAt)&&isNum(x.resumeAt)&&!["break","long-break"].includes(x.phase)).slice(-100):[];
       d.sessionHistory=Array.isArray(s.sessionHistory)?s.sessionHistory.filter(x=>x&&typeof x.id==="string"&&isNum(x.activeMs)&&isNum(x.endedAt)&&!(x.mode==="pomodoro"&&["break","long-break"].includes(x.phase))).slice(-100):[];
+      d.totalFocusMs=Math.max(isNum(s.totalFocusMs)?s.totalFocusMs:0,totalFocusFromHistory(d.sessionHistory));
       d.profile=restoreProfile(s.profile,d.sessionHistory);
       d.todos=Array.isArray(s.todos)?s.todos.filter(t=>t&&typeof t.id==="string"&&typeof t.text==="string"&&t.text.trim()&&typeof t.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t=>({id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,time:cleanTodoTime(t.time),endTime:cleanTodoTime(t.endTime),done:t.done===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null})):[];
       d.habits=restoreHabits(s.habits);
@@ -1016,6 +1028,7 @@
       const tracking=state.tracking;
       const session={id:tracking?.id||String(now)+"-"+mode,mode,phase:mode==="pomodoro"?p.phase:"focus",task:tracking?.task??state.task,startedAt:tracking?.startedAt??Math.max(0,now-activeMs),endedAt:now,activeMs:Math.round(activeMs),status};
       session.points=awardPoints(state.profile,session);if(session.points)lastReward={points:session.points,until:Date.now()+12000};
+      state.totalFocusMs=Math.max(state.totalFocusMs||0,totalFocusFromHistory(state.sessionHistory))+session.activeMs;
       state.sessionHistory.push(session);
       state.sessionHistory=state.sessionHistory.slice(-100);
     }
@@ -1063,6 +1076,7 @@
     const msg=status==="running"?(pom?(p.phase==="focus"?"Focus in progress.":"Break in progress."):"Stopwatch running."):status==="paused"?"Paused.":status==="finished"?(p.phase==="focus"?(nextBreak()==="long-break"?"Focus complete! Time for a long break.":"Focus complete! Take a short break."):"Break complete! Ready to focus?"):"Ready when you are.";
     set(ui.status,lastReward&&now<lastReward.until?msg+" +"+lastReward.points+" pts earned!":msg);ui.dot.classList.toggle("running",status==="running");ui.dot.classList.toggle("finished",status==="finished");
     ui.clear.disabled=!state.task;
+    set($("focus-total-time"),focusTotalText(state.totalFocusMs));
     renderProgress();renderTodos();renderProfile();renderHabits();
     if(!isBreak()||p.status==="idle")breakMinimized=false;
     const breakActive=breakInProgress(),visible=active()&&!(breakActive&&breakMinimized),wasVisible=!overlay.screen.hidden;
@@ -1201,7 +1215,7 @@
   ui.task.addEventListener("input",()=>{state.task=ui.task.value;save();render()});
   ui.clear.addEventListener("click",()=>{state.task="";ui.task.value="";save();render();ui.task.focus()});
 
-  const progressUi={view:$("progress-view"),nav:$("progress-nav"),week:$("period-week"),month:$("period-month"),time:$("stat-time"),sessions:$("stat-sessions"),streak:$("stat-streak"),pauses:$("stat-pauses"),chart:$("activity-chart"),range:$("activity-range"),note:$("activity-note"),recent:$("recent-sessions"),recentEmpty:$("sessions-empty"),reasons:$("pause-reasons"),reasonsEmpty:$("pauses-empty")};
+  const progressUi={view:$("progress-view"),nav:$("progress-nav"),day:$("period-day"),week:$("period-week"),month:$("period-month"),time:$("stat-time"),sessions:$("stat-sessions"),streak:$("stat-streak"),pauses:$("stat-pauses"),chart:$("activity-chart"),range:$("activity-range"),note:$("activity-note"),recent:$("recent-sessions"),recentEmpty:$("sessions-empty"),reasons:$("pause-reasons"),reasonsEmpty:$("pauses-empty")};
   let period=7,progressStamp="",progressStateRef=null,progressTodosRef=null;
   const dayKey=date=>[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
   function daysAgo(n,now=new Date()){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate());d.setDate(d.getDate()-n);return d}
@@ -1246,7 +1260,30 @@
     const a=displayTodoTime(start),b=displayTodoTime(end);
     return a?a+" – "+(b||"…"):b?"… – "+b:"Set time";
   }
+  let todoKeyboard=true;
+  function parseTypedTodoTime(value){
+    const raw=String(value||"").trim().toLowerCase().replace(/\s+/g,"").replace(/\./g,"");
+    if(!raw)return "";
+    let m=raw.match(/^(\d{1,2})(?::([0-5]\d))?(am|pm)$/);
+    if(m){let hour=Number(m[1]);if(hour<1||hour>12)return null;hour=hour%12+(m[3]==="pm"?12:0);return String(hour).padStart(2,"0")+":"+(m[2]||"00")}
+    m=raw.match(/^(\d{1,2})(?::([0-5]\d))?$/);
+    if(m&&Number(m[1])<24)return String(Number(m[1])).padStart(2,"0")+":"+(m[2]||"00");
+    return null;
+  }
+  function todoInputTime(input){return input.type==="time"?(input.value?cleanTodoTime(input.value)||null:""):parseTypedTodoTime(input.value)}
+  function configureTodoTime(input,value){
+    input.type=todoKeyboard?"text":"time";input.step="60";input.maxLength=12;input.autocomplete="off";input.placeholder="e.g. 1pm";
+    input.value=todoKeyboard?displayTodoTime(value):cleanTodoTime(value);
+  }
+  $("todo-time-toggle").addEventListener("click",()=>{
+    const inputs=[todoUi.time,todoUi.endTime,...todoUi.list.querySelectorAll(".todo-time-input")],values=inputs.map(todoInputTime);
+    if(values.includes(null)){todoError("Enter a valid time before switching input modes.");return}
+    todoKeyboard=!todoKeyboard;inputs.forEach((input,i)=>configureTodoTime(input,values[i]));
+    set($("todo-time-toggle"),todoKeyboard?"Use time picker ↗":"Type times with keyboard ↗");$("todo-time-toggle").setAttribute("aria-pressed",String(todoKeyboard));
+    set($("todo-time-hint"),todoKeyboard?"Type times like 1pm, 2:30pm or 14:30.":"Choose a start and end time using the picker.");todoError("");
+  });
   function validTodoRange(start,end){
+    if(start===null||end===null){todoError("Enter a valid time, e.g. 1pm or 13:30.");return false}
     if(end&&!start){todoError("Choose a start time first.");return false}
     if(start&&end&&end<=start){todoError("End time must be later than the start time.");return false}
     return true;
@@ -1268,11 +1305,11 @@
       if(editingId===task.id){
         row.classList.add("editing");
         const input=node("input","todo-edit");input.value=task.text;input.maxLength=160;input.setAttribute("aria-label","Edit task");
-        const time=node("input","todo-time-input");time.type="time";time.step="60";time.value=cleanTodoTime(task.time);time.setAttribute("aria-label","Edit task start time");
-        const end=node("input","todo-time-input");end.type="time";end.step="60";end.value=cleanTodoTime(task.endTime);end.setAttribute("aria-label","Edit task end time");
+        const time=node("input","todo-time-input");configureTodoTime(time,task.time);time.setAttribute("aria-label","Edit task start time");
+        const end=node("input","todo-time-input");configureTodoTime(end,task.endTime);end.setAttribute("aria-label","Edit task end time");
         const fromLabel=node("label","","From"),toLabel=node("label","","To"),range=node("div","todo-range-edit");fromLabel.append(time);toLabel.append(end);range.append(fromLabel,toLabel);
         const saveButton=node("button","todo-action","Save");saveButton.type="button";const cancel=node("button","todo-action","Cancel");cancel.type="button";
-        const finish=()=>{const value=input.value.trim();if(!value){todoError("Enter a task description.");return}const startValue=cleanTodoTime(time.value),endValue=cleanTodoTime(end.value);if(!validTodoRange(startValue,endValue))return;const updated=state.todos.map(t=>t.id===task.id?{...t,text:value,time:startValue,endTime:endValue}:t);if(!fitsTodoStorage(updated)){todoError("Your saved history is full.");return}editingId=null;setTodos(updated)};
+        const finish=()=>{const value=input.value.trim();if(!value){todoError("Enter a task description.");return}const startValue=todoInputTime(time),endValue=todoInputTime(end);if(!validTodoRange(startValue,endValue))return;const updated=state.todos.map(t=>t.id===task.id?{...t,text:value,time:startValue,endTime:endValue}:t);if(!fitsTodoStorage(updated)){todoError("Your saved history is full.");return}editingId=null;setTodos(updated)};
         saveButton.addEventListener("click",finish);cancel.addEventListener("click",()=>{editingId=null;todoError("");renderTodos()});
         for(const field of [input,time,end])field.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();finish()}else if(e.key==="Escape"){editingId=null;todoError("");renderTodos()}});
         fields.append(input,range);row.append(saveButton,cancel);
@@ -1286,7 +1323,7 @@
       todoUi.list.append(row);
     }
   }
-  todoUi.form.addEventListener("submit",e=>{e.preventDefault();const text=todoUi.input.value.trim();if(!text){todoError("Enter a task first.");return}const startValue=cleanTodoTime(todoUi.time.value),endValue=cleanTodoTime(todoUi.endTime.value);if(!validTodoRange(startValue,endValue))return;const id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);if(setTodos([...state.todos,{id,text:text.slice(0,160),date:selectedDate,time:startValue,endTime:endValue,done:false,createdAt:Date.now(),completedAt:null}])){todoUi.input.value="";todoUi.time.value="";todoUi.endTime.value="";todoUi.input.focus()}});
+  todoUi.form.addEventListener("submit",e=>{e.preventDefault();const text=todoUi.input.value.trim();if(!text){todoError("Enter a task first.");return}const startValue=todoInputTime(todoUi.time),endValue=todoInputTime(todoUi.endTime);if(!validTodoRange(startValue,endValue))return;const id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);if(setTodos([...state.todos,{id,text:text.slice(0,160),date:selectedDate,time:startValue,endTime:endValue,done:false,createdAt:Date.now(),completedAt:null}])){todoUi.input.value="";todoUi.time.value="";todoUi.endTime.value="";todoUi.input.focus()}});
   todoUi.date.addEventListener("change",()=>chooseTodoDate(todoUi.date.value));
   todoUi.prev.addEventListener("click",()=>shiftTodoDate(-1));todoUi.next.addEventListener("click",()=>shiftTodoDate(1));todoUi.today.addEventListener("click",()=>chooseTodoDate(dayKey(new Date())));
   const habitUi={view:$("habit-view"),nav:$("habit-nav"),form:$("habit-form"),name:$("habit-name"),start:$("habit-start"),startLabel:$("habit-start-label"),submit:$("habit-submit"),new:$("habit-new"),message:$("habit-message"),empty:$("habit-empty"),dashboard:$("habit-dashboard"),cards:$("habit-cards"),month:$("habit-month"),prev:$("habit-prev"),next:$("habit-next"),table:$("habit-table"),milestones:$("habit-milestones"),heat:$("habit-heatmap"),heatTotal:$("habit-heat-total")};
@@ -1396,7 +1433,7 @@
 
   function renderProgress(){
     if(progressUi.view.hidden)return;
-    const all=state.sessionHistory.filter(x=>x&&Number.isFinite(x.activeMs)&&x.activeMs>0&&Number.isFinite(x.endedAt)&&(x.mode==="stopwatch"||(x.mode==="pomodoro"&&x.phase==="focus")));
+    const all=state.sessionHistory.filter(loggedFocusSession);
     const pauses=state.pauseHistory.filter(x=>x&&Number.isFinite(x.startedAt)&&typeof x.reason==="string"&&!["break","long-break"].includes(x.phase));
     const now=new Date(),today=dayKey(now);
     const stamp=[period,today,state.sessionHistory.length,state.sessionHistory.at(-1)?.id,state.pauseHistory.length,state.pauseHistory.at(-1)?.startedAt].join("|");
@@ -1414,17 +1451,17 @@
     while(studied.has(dayKey(daysAgo(start+streak,now))))streak++;
     set(progressUi.time,timeText(sessions.reduce((sum,x)=>sum+x.activeMs,0)));
     set(progressUi.sessions,String(sessions.length));set(progressUi.streak,streak+" "+(streak===1?"day":"days"));set(progressUi.pauses,String(selectedPauses.length));
-    set(progressUi.range,shortDate(days[0])+" – "+shortDate(days[days.length-1]));
+    set(progressUi.range,period===1?"Today · "+shortDate(now):shortDate(days[0])+" – "+shortDate(days[days.length-1]));
     const max=Math.max(...totals.values(),60000);
     progressUi.chart.style.gridTemplateColumns="repeat("+period+",minmax(0,1fr))";progressUi.chart.classList.toggle("dense",period===30);
     progressUi.chart.replaceChildren();
     days.forEach((date,i)=>{
       const ms=totals.get(keys[i])||0,duration=timeText(ms),label=shortDate(date);
       const col=node("div","day-bar");col.setAttribute("role","listitem");col.setAttribute("aria-label",label+": "+duration);col.title=label+": "+duration;
-      const amount=node("div","bar-duration",period===7&&ms>0?duration:"");
+      const amount=node("div","bar-duration",period<=7&&ms>0?duration:"");
       const track=node("div","bar-track");const fill=node("div","bar-fill"+(ms===0?" zero":""));fill.style.height=ms===0?"2px":Math.max(.8,ms/max*100)+"%";track.append(fill);
       const showLabel=period===7||i===0||i===period-1||i%5===4;
-      const dayLabel=node("div","day-label",showLabel?(period===7?new Intl.DateTimeFormat(undefined,{weekday:"short"}).format(date):String(date.getDate())):"");
+      const dayLabel=node("div","day-label",showLabel?(period===1?"Today":period===7?new Intl.DateTimeFormat(undefined,{weekday:"short"}).format(date):String(date.getDate())):"");
       col.append(amount,track,dayLabel);progressUi.chart.append(col);
     });
     set(progressUi.note,sessions.length?"Breaks are excluded. Sessions count toward the day they finish.":"No focus time recorded in this period yet.");
@@ -1456,8 +1493,8 @@
       progressUi.reasons.append(row);
     });
   }
-  function choosePeriod(value){period=value;progressUi.week.setAttribute("aria-pressed",String(period===7));progressUi.month.setAttribute("aria-pressed",String(period===30));renderProgress()}
-  progressUi.week.addEventListener("click",()=>choosePeriod(7));progressUi.month.addEventListener("click",()=>choosePeriod(30));
+  function choosePeriod(value){period=value;progressUi.day.setAttribute("aria-pressed",String(period===1));progressUi.week.setAttribute("aria-pressed",String(period===7));progressUi.month.setAttribute("aria-pressed",String(period===30));renderProgress()}
+  progressUi.day.addEventListener("click",()=>choosePeriod(1));progressUi.week.addEventListener("click",()=>choosePeriod(7));progressUi.month.addEventListener("click",()=>choosePeriod(30));
 
   const profileUi={view:$("profile-view"),nav:$("profile-nav"),name:$("profile-name"),form:$("profile-name-form"),portrait:$("profile-avatar"),equipped:$("profile-equipped"),points:$("profile-points"),header:$("header-points"),earned:$("profile-earned"),count:$("avatar-count"),filter:$("avatar-filter"),grid:$("avatar-grid"),message:$("profile-message")};
   const tierBackground=["#e9e9e3","#e3edf2","#eee4f3","#f3ebd6","#e5e6f4"];
@@ -1743,7 +1780,7 @@
 
   const accountUi={dialog:$("account-dialog"),button:$("account-button"),email:$("account-email"),message:$("account-message"),import:$("account-import"),login:$("google-login"),logout:$("account-logout"),conflict:$("account-conflict")};
   const accountTable=()=>authClient.from("torto_account_state");
-  const guestHasData=()=>{const g=load();return !!(g.todos.length||g.habits.length||g.sessionHistory.length||g.pauseHistory.length||g.task||g.tracking||g.focusMinutes!==25||g.breakMinutes!==5||g.longBreakMinutes!==15||g.longBreakAfter!==4||g.profile.name||g.profile.earned||g.profile.unlocked.length>1)};
+  const guestHasData=()=>{const g=load();return !!(g.todos.length||g.habits.length||g.totalFocusMs||g.sessionHistory.length||g.pauseHistory.length||g.task||g.tracking||g.focusMinutes!==25||g.breakMinutes!==5||g.longBreakMinutes!==15||g.longBreakAfter!==4||g.profile.name||g.profile.earned||g.profile.unlocked.length>1)};
   function accountLabel(message,error=false){cloudLabel(message,error);if(accountUser)accountUi.message.textContent=message}
   function updateAccountUi(){
     const signed=!!accountUser;
