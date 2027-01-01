@@ -454,6 +454,9 @@
     .friends-task-row{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #ddd;font-size:14px}.friends-task-row:last-child{border-bottom:0}
     .friends-task-row strong{font-size:14px;flex:1;min-width:0;overflow-wrap:anywhere}.friends-task-row small{color:#555;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px}
     .friends-task-check{display:grid;width:18px;height:18px;place-items:center;flex:none;border:1.5px solid var(--ink);font-size:13px;font-weight:900}.friends-task-check.done{background:var(--ink);color:white}
+    .friends-habit-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;align-items:start}
+    .friends-habit-overview>section{min-width:0}
+    .friends-habit-overview>section h3{font-size:13px;font-weight:900;margin:0 0 10px}
     .friends-habit-list{list-style:none;margin:0;padding:0}
     .friends-habit-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #ddd;padding:12px 0}
     .friends-habit-entry:last-child{border-bottom:0}
@@ -2204,8 +2207,13 @@
       if(!data.todos.length)body.append(node("p","","No tasks planned today."));
       for(const t of data.todos){const row=node("div","friends-task-row"),check=node("span","friends-task-check"+(t.done?" done":""),t.done?"✓":"");check.setAttribute("aria-label",t.done?"Complete":"Incomplete");row.append(check,node("strong","",t.text||"Task"));if(t.from||t.to)row.append(node("small","",displayTodoRange(t.from,t.to)));body.append(row)}
     }
-    if(Array.isArray(data.habitDetails)){
-      shown++;const body=friendsPanel("Habits","Last 7 days"),list=node("ul","friends-habit-list"),habits=data.habitDetails;
+    const hasHabitDetails=Array.isArray(data.habitDetails),hasHabitChart=!!data.habits;
+    if(hasHabitDetails||hasHabitChart){
+      shown++;const panel=friendsPanel("Habit activity",""),overview=node("div","friends-habit-overview");
+      panel.append(overview);
+      if(hasHabitDetails){
+      const body=node("section"),list=node("ul","friends-habit-list"),habits=data.habitDetails;
+      body.append(node("h3","","Habit details · Last 7 days"));overview.append(body);
       if(!habits.length)body.append(node("p","","No habits tracked yet."));
       for(const h of habits){
         const row=node("li","friends-habit-entry"),name=node("div","friends-habit-name"),week=node("div","friends-habit-week"),days=Array.isArray(h.days)?h.days:[],today=days.at(-1),done=days.filter(d=>d.eligible&&d.done).length,total=days.filter(d=>d.eligible).length;
@@ -2218,10 +2226,11 @@
       }
       body.append(list);
     }
-    if(data.habits){
-      shown++;const body=friendsPanel("Habit activity","Last 16 weeks"),days=Array.isArray(data.habits.days)?data.habits.days:[];body.append(node("p","",String(data.habits.checks||0)+" habit checks"));const wrap=node("div","habit-heatmap-scroll"),heat=node("div","friends-heatmap");heat.setAttribute("role","img");heat.setAttribute("aria-label","112-day habit activity. Darker squares mean more habits completed.");
+      if(hasHabitChart){
+      const body=node("section"),days=Array.isArray(data.habits.days)?data.habits.days:[];body.append(node("h3","","Activity chart · Last 16 weeks"),node("p","",String(data.habits.checks||0)+" habit checks"));overview.append(body);const wrap=node("div","habit-heatmap-scroll"),heat=node("div","friends-heatmap");heat.setAttribute("role","img");heat.setAttribute("aria-label","112-day habit activity. Darker squares mean more habits completed.");
       for(const d of days){const cell=node("div","habit-heat-cell");cell.dataset.level=String(d.eligible?Math.ceil(4*d.done/d.eligible):0);cell.title=d.date+" · "+d.done+" of "+d.eligible+" habits";heat.append(cell)}
       wrap.append(heat);body.append(wrap);const legend=node("div","habit-legend");legend.append(node("span","","Less"));for(let n=0;n<5;n++){const cell=node("i");cell.dataset.level=String(n);legend.append(cell)}legend.append(node("span","","More"));body.append(legend);
+    }
     }
     if(!shown){const panel=friendsPanel("Private activity","");panel.append(node("p","","This friend hasn't chosen to share any activity yet."))}
   }
