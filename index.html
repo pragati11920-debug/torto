@@ -499,6 +499,25 @@
     .task-audit-before{font-size:12px;color:#555;text-decoration:line-through;overflow-wrap:anywhere}
     .task-audit-note{font-size:11px;color:#555;padding:10px 14px;margin:0;border-top:1px solid #ddd}
     .task-audit-count{font-weight:800;white-space:nowrap}
+    .edited-history-preview{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;text-align:left;padding:13px 14px;color:var(--ink);cursor:pointer}
+    .edited-history-preview:hover{background:#efefed}
+    .edited-history-preview:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+    .edited-history-preview .edited-history-heading{display:block;font-weight:900;font-size:15px;line-height:1.3}
+    .edited-history-preview .edited-history-count{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;color:#555;display:block;margin-top:4px}
+    .edited-history-preview .edited-history-open{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:12px;font-weight:800;white-space:nowrap}
+    .edited-history-latest{grid-column:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#555}
+    .edited-history-dialog{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;background:var(--paper);color:var(--ink);overflow:hidden}
+    .edited-history-dialog[open]{display:flex;flex-direction:column}
+    .edited-history-header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px clamp(14px,4vw,38px);background:var(--chrome);border-bottom:var(--line)}
+    .edited-history-header h2{font-weight:900;font-size:clamp(20px,3vw,30px);letter-spacing:-.04em;margin:0}
+    .edited-history-header button{min-height:38px;border:var(--line);background:white;font-weight:800;padding:8px 12px;white-space:nowrap}
+    .edited-history-scroll{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:clamp(14px,4vw,36px)}
+    .edited-history-content{max-width:900px;margin:0 auto}
+    .edited-history-content .task-audit-list{max-height:none;overflow:visible}
+    .edited-history-content .task-audit-row{padding:18px 16px;gap:8px}
+    .edited-history-content .task-audit-row strong{font-size:16px}
+    .edited-history-content .task-audit-reason{font-size:14px}
+    .edited-history-intro{font-size:13px;margin:0 0 16px;color:#555}
     @media(max-width:520px){.task-change-body{padding:16px}.task-audit-row{padding:11px 10px}}
     .todo-progress-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px 14px}
     .todo-progress-metric{border:1px solid #aaa;padding:10px;background:#f5f5f3}
@@ -742,7 +761,7 @@
           </section>
           <div class="progress-split">
             <section class="progress-panel" aria-labelledby="deleted-tasks-title"><div class="progress-panel-title"><h2 id="deleted-tasks-title">Deleted tasks</h2><span id="deleted-task-count" class="task-audit-count">0 archived</span></div><ul id="deleted-task-list" class="task-audit-list"></ul><div id="deleted-task-empty" class="progress-empty">No tasks archived yet.</div><p class="task-audit-note">All-time archive · deleted tasks still count in their original day's planned progress.</p></section>
-            <section class="progress-panel" aria-labelledby="edited-tasks-title"><div class="progress-panel-title"><h2 id="edited-tasks-title">Edited tasks</h2><span id="edited-task-count" class="task-audit-count">0 changes</span></div><ul id="edited-task-list" class="task-audit-list"></ul><div id="edited-task-empty" class="progress-empty">No task edits logged yet.</div><p class="task-audit-note">All-time history · previous versions and reasons are kept privately.</p></section>
+            <button class="progress-panel edited-history-preview" id="edited-history-open" type="button" aria-haspopup="dialog" aria-controls="edited-history-dialog"><span><span class="edited-history-heading">Edited tasks</span><span class="edited-history-count" id="edited-task-count">0 changes</span></span><span class="edited-history-open">Open history ↗</span><span id="edited-history-latest" class="edited-history-latest" hidden></span></button>
           </div>
           <div class="progress-split">
             <section class="progress-panel" aria-labelledby="recent-title"><div class="progress-panel-title"><h2 id="recent-title">Recent sessions</h2></div><ul class="session-list" id="recent-sessions"></ul><div class="progress-empty" id="sessions-empty">No focus sessions logged yet. <a href="#focus">Start a Shell Mode session ↗</a></div></section>
@@ -813,6 +832,15 @@
      <label for="early-end-custom" id="early-end-custom-label" hidden>Custom reason<input id="early-end-custom" maxlength="160" placeholder="Enter your reason…" autocomplete="off"></label>
      <div class="pause-dialog-actions"><button id="early-end-submit" class="timer-control start" type="submit" disabled>Confirm end</button><button id="early-end-cancel" class="timer-control" type="button">Keep going</button></div>
    </form>
+ </dialog>
+ <dialog id="edited-history-dialog" class="edited-history-dialog" aria-labelledby="edited-tasks-title">
+   <header class="edited-history-header"><h2 id="edited-tasks-title">Edited tasks</h2><button type="button" id="edited-history-close" autofocus>← Back to Progress</button></header>
+   <div class="edited-history-scroll" id="edited-history-scroll">
+     <div class="edited-history-content">
+       <p class="edited-history-intro">All-time history · previous versions and reasons are kept privately.</p>
+       <section class="progress-panel" aria-label="Task edit history"><div class="progress-panel-title"><h2>All edits</h2><span class="task-audit-count" id="edited-history-total">0 changes</span></div><ul id="edited-task-list" class="task-audit-list"></ul><div id="edited-task-empty" class="progress-empty">No task edits logged yet.</div></section>
+     </div>
+   </div>
  </dialog>
  <dialog id="task-change-dialog" class="task-change-dialog" aria-labelledby="task-change-heading">
    <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / task-review.log</div><div class="window-lines"></div></div>
@@ -1658,10 +1686,23 @@
     for(const c of changes){if(c.kind==="delete"&&!records.has(c.before.id))records.set(c.before.id,c.before)}
     return [...records.values()];
   }
+  const editedHistoryUi={dialog:$("edited-history-dialog"),open:$("edited-history-open"),close:$("edited-history-close"),scroll:$("edited-history-scroll"),latest:$("edited-history-latest"),total:$("edited-history-total")};
+  editedHistoryUi.open.addEventListener("click",()=>{
+    if(editedHistoryUi.dialog.open)return;
+    renderTodoAudit();editedHistoryUi.dialog.showModal();editedHistoryUi.scroll.scrollTop=0;editedHistoryUi.close.focus();
+  });
+  editedHistoryUi.close.addEventListener("click",()=>editedHistoryUi.dialog.close());
+  editedHistoryUi.dialog.addEventListener("close",()=>{if(!progressUi.view.hidden)editedHistoryUi.open.focus({preventScroll:true})});
   function renderTodoAudit(){
     for(const [kind,prefix] of [["delete","deleted"],["edit","edited"]]){
       const items=state.todoChanges.filter(c=>c.kind===kind).sort((a,b)=>b.at-a.at),list=$(prefix+"-task-list");
-      set($(prefix+"-task-count"),items.length+(kind==="delete"?" archived":" changes"));$(prefix+"-task-empty").hidden=items.length>0;list.replaceChildren();
+      const count=items.length+(kind==="delete"?" archived":items.length===1?" change":" changes");
+      set($(prefix+"-task-count"),count);$(prefix+"-task-empty").hidden=items.length>0;list.replaceChildren();
+      if(kind==="edit"){
+        set(editedHistoryUi.total,count);
+        editedHistoryUi.latest.hidden=!items.length;
+        set(editedHistoryUi.latest,items.length?"Latest: "+items[0].after.text:"");
+      }
       for(const c of items){
         const row=node("li","task-audit-row"),task=c.kind==="edit"?c.after:c.before;
         row.append(node("strong","",task.text));if(c.kind==="edit")row.append(node("span","task-audit-before",taskSnapshotText(c.before)));
