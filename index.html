@@ -77,12 +77,6 @@
     .daily-shell-caption{font-size:11px;line-height:1.4;color:#555;margin:0}
     .daily-shell-meter{border:1px solid var(--ink);height:10px;background:#e3e3e1;overflow:hidden}
     .daily-shell-meter>div{height:100%;background:repeating-linear-gradient(135deg,var(--ink) 0 4px,#666 4px 5px);width:0}
-    .daily-shell-goal-form{margin-top:auto;display:grid;gap:4px}
-    .daily-shell-goal-form label{font-size:11px;font-weight:800}
-    .daily-shell-goal-form>div{display:flex;gap:5px}
-    .daily-shell-goal-form input{width:100%;min-width:0;flex:1;border:1px solid var(--ink);border-radius:0;background:white;padding:5px 6px;font-size:13px;height:32px}
-    .daily-shell-goal-form button{border:1px solid var(--ink);background:var(--chrome);font-size:12px;font-weight:800;padding:5px 8px}
-    .daily-shell-goal-form button:hover{background:#aaa}
     .daily-shell-link{font-size:12px;font-weight:800;text-underline-offset:3px;margin-top:auto;align-self:flex-start}
     .daily-shell-next{border:var(--line);background:#e7e7e5;padding:14px 16px;box-shadow:3px 3px 0 var(--ink);margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
     .daily-shell-next-copy{min-width:0;flex:1 1 180px;display:grid;gap:5px}
@@ -144,6 +138,7 @@
     .settings-panel{background:#efefed;border:var(--line);padding:16px;margin-bottom:17px}
     .settings-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
     .settings-fields label,.task-label{display:block;font-size:13px;font-weight:800}
+    .daily-goal-settings-hint{display:block;font-size:11px;color:#555;font-weight:400;margin-top:5px}
     .settings-fields input,.task-field{width:100%;border:var(--line);border-radius:0;background:white;min-height:44px;padding:10px 12px;margin-top:7px;font-size:16px}
     .auth-pending #desktop-shell,.auth-pending #session-screen{display:none!important}
     .auth-gate{max-width:440px;margin:14vh auto;padding:24px;border:var(--line);background:white;box-shadow:5px 5px 0 var(--ink)}
@@ -666,7 +661,6 @@
               <h2 id="dashboard-focus-title">Focused today</h2><strong class="daily-shell-number" id="dashboard-focus">0h 0m</strong>
               <div id="dashboard-goal-meter" class="daily-shell-meter" role="progressbar" aria-label="Daily focus goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div id="dashboard-goal-fill"></div></div>
               <p id="dashboard-goal-caption" class="daily-shell-caption">No daily goal set</p>
-              <form id="dashboard-goal-form" class="daily-shell-goal-form"><label for="dashboard-goal-hours">Goal (hours)</label><div><input id="dashboard-goal-hours" type="number" min="0" max="24" step="0.25" placeholder="4" inputmode="decimal"><button type="submit">Save</button></div></form>
             </section>
             <section class="daily-shell-stat" aria-labelledby="dashboard-tasks-title">
               <h2 id="dashboard-tasks-title">Tasks complete</h2><strong class="daily-shell-number" id="dashboard-tasks">0/0</strong>
@@ -706,11 +700,11 @@
         <div class="focus-content">
           <header class="focus-heading"><div><h1 id="focus-title" tabindex="-1">Shell Mode</h1><p>Focus timer</p></div><div class="focus-total-stamp" aria-label="Total logged focus time"><span>TOTAL FOCUS</span><strong id="focus-total-time">0h 0m</strong></div></header>
           <div class="timer-toolbar">
-            <button class="utility" id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-panel">⚙ Customize time &amp; sound</button>
+            <button class="utility" id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-panel">⚙ Customize time, goal &amp; sound</button>
             <button class="utility" id="mode-toggle" type="button">Use stopwatch ↗</button>
           </div>
           <form id="settings-panel" class="settings-panel" hidden>
-            <div class="settings-fields"><label for="focus-minutes">Focus time (min)<input id="focus-minutes" type="number" min="1" max="180" step="1" required value="25"></label><label for="break-minutes">Short break (min)<input id="break-minutes" type="number" min="1" max="60" step="1" required value="5"></label><label for="long-break-minutes">Long break (min)<input id="long-break-minutes" type="number" min="1" max="180" step="1" required value="15"></label><label for="long-break-after">Long break after (sessions)<input id="long-break-after" type="number" min="1" max="20" step="1" required value="4"></label></div>
+            <div class="settings-fields"><label for="focus-minutes">Focus time (min)<input id="focus-minutes" type="number" min="1" max="180" step="1" required value="25"></label><label for="break-minutes">Short break (min)<input id="break-minutes" type="number" min="1" max="60" step="1" required value="5"></label><label for="long-break-minutes">Long break (min)<input id="long-break-minutes" type="number" min="1" max="180" step="1" required value="15"></label><label for="long-break-after">Long break after (sessions)<input id="long-break-after" type="number" min="1" max="20" step="1" required value="4"></label><label for="daily-focus-goal-hours">Daily focus goal (hours)<input id="daily-focus-goal-hours" type="number" min="0" max="24" step="0.25" placeholder="4" inputmode="decimal" aria-describedby="daily-focus-goal-help"><small class="daily-goal-settings-hint" id="daily-focus-goal-help">0 or blank clears the goal.</small></label></div>
             <div class="sound-settings">
               <label id="timer-sound-label">Timer sound</label>
               <div class="sound-row"><button type="button" id="timer-sound" aria-label="Listen to bamboo chimes"><span>Bamboo chimes</span><span aria-hidden="true">▶</span></button></div>
@@ -718,7 +712,7 @@
               <div class="volume-row"><input id="sound-volume" type="range" min="0" max="100" step="1" value="65"></div>
               <p class="sound-note" id="sound-note" role="status">Click Bamboo chimes to listen. Plays when a focus or break timer ends. <a href="/sounds/CREDITS.txt" target="_blank" rel="noopener">Sound credits</a></p>
             </div>
-            <div class="settings-actions"><button class="small-button primary" type="submit">Save settings</button><button class="small-button" id="settings-cancel" type="button">Cancel</button><p class="settings-message" id="settings-note">Changes apply to the next session if one is in progress.</p></div>
+            <div class="settings-actions"><button class="small-button primary" type="submit">Save settings</button><button class="small-button" id="settings-cancel" type="button">Cancel</button><p class="settings-message" id="settings-note" role="status">Changes apply to the next session if one is in progress.</p></div>
           </form>
           <div class="timer-face">
             <div class="phase-tabs" id="phase-tabs" aria-label="Pomodoro phase">
@@ -1102,7 +1096,7 @@
     }catch{return d}
   }
   let state=load();
-  const ui={home:$("home-view"),focus:$("focus-view"),homeNav:$("home-nav"),focusNav:$("focus-nav"),settings:$("settings-panel"),settingsToggle:$("settings-toggle"),focusMinutes:$("focus-minutes"),breakMinutes:$("break-minutes"),longBreakMinutes:$("long-break-minutes"),longBreakAfter:$("long-break-after"),cycleLabel:$("cycle-label"),modeToggle:$("mode-toggle"),phaseTabs:$("phase-tabs"),phaseFocus:$("phase-focus"),phaseBreak:$("phase-break"),phaseLongBreak:$("phase-long-break"),modeLabel:$("mode-label"),clock:$("clock"),endLabel:$("end-label"),endValue:$("end-value"),progress:$("progress-track"),fill:$("progress-fill"),start:$("start-pause"),reset:$("reset-timer"),next:$("next-phase"),task:$("session-task"),clear:$("clear-task"),status:$("shell-status"),dot:$("shell-status-dot")};
+  const ui={home:$("home-view"),focus:$("focus-view"),homeNav:$("home-nav"),focusNav:$("focus-nav"),settings:$("settings-panel"),settingsToggle:$("settings-toggle"),dailyGoal:$("daily-focus-goal-hours"),focusMinutes:$("focus-minutes"),breakMinutes:$("break-minutes"),longBreakMinutes:$("long-break-minutes"),longBreakAfter:$("long-break-after"),cycleLabel:$("cycle-label"),modeToggle:$("mode-toggle"),phaseTabs:$("phase-tabs"),phaseFocus:$("phase-focus"),phaseBreak:$("phase-break"),phaseLongBreak:$("phase-long-break"),modeLabel:$("mode-label"),clock:$("clock"),endLabel:$("end-label"),endValue:$("end-value"),progress:$("progress-track"),fill:$("progress-fill"),start:$("start-pause"),reset:$("reset-timer"),next:$("next-phase"),task:$("session-task"),clear:$("clear-task"),status:$("shell-status"),dot:$("shell-status-dot")};
   const overlay={desktop:$("desktop-shell"),screen:$("session-screen"),clock:$("session-clock"),end:$("session-end"),pauseButton:$("session-pause"),information:$("pause-information"),reasonDisplay:$("pause-reason-display"),countdown:$("pause-countdown"),until:$("pause-until"),dialog:$("pause-dialog"),form:$("pause-form"),reason:$("pause-reason"),customLabel:$("custom-reason-label"),custom:$("custom-reason"),duration:$("pause-duration")};
   const soundUi={sound:$("timer-sound"),volume:$("sound-volume"),value:$("sound-volume-value"),note:$("sound-note")};
   const DEFAULT_SOUND="bamboo-chime";
@@ -1476,14 +1470,16 @@
   $("end-paused-session").addEventListener("click",endSession);
   function toggleSettings(open){
     ui.settings.hidden=!open;ui.settingsToggle.setAttribute("aria-expanded",String(open));stopSound();
-    if(open){ui.focusMinutes.value=state.focusMinutes;ui.breakMinutes.value=state.breakMinutes;ui.longBreakMinutes.value=state.longBreakMinutes;ui.longBreakAfter.value=state.longBreakAfter;soundUi.volume.value=soundPrefs.volume;updateSoundControls();audioNote(soundHint);ui.focusMinutes.focus()}
+    if(open){ui.focusMinutes.value=state.focusMinutes;ui.breakMinutes.value=state.breakMinutes;ui.longBreakMinutes.value=state.longBreakMinutes;ui.longBreakAfter.value=state.longBreakAfter;ui.dailyGoal.value=state.dailyFocusGoalMinutes?String(state.dailyFocusGoalMinutes/60):"";set($("settings-note"),"Timer changes apply to the next session if one is in progress. Daily goals update immediately.");soundUi.volume.value=soundPrefs.volume;updateSoundControls();audioNote(soundHint);ui.focusMinutes.focus()}
   }
   ui.settingsToggle.addEventListener("click",()=>toggleSettings(ui.settings.hidden));
   $("settings-cancel").addEventListener("click",()=>{toggleSettings(false);ui.settingsToggle.focus()});
   ui.settings.addEventListener("submit",e=>{
-    e.preventDefault();const f=Number(ui.focusMinutes.value),b=Number(ui.breakMinutes.value),l=Number(ui.longBreakMinutes.value),n=Number(ui.longBreakAfter.value);
+    e.preventDefault();const f=Number(ui.focusMinutes.value),b=Number(ui.breakMinutes.value),l=Number(ui.longBreakMinutes.value),n=Number(ui.longBreakAfter.value),goalHours=ui.dailyGoal.value.trim()===""?0:Number(ui.dailyGoal.value),goal=goalHours*60;
+    if(!Number.isFinite(goalHours)||goalHours<0||goalHours>24||!Number.isInteger(goalHours*4)){set($("settings-note"),"Enter a daily focus goal from 0 to 24 hours, in 15-minute steps.");return}
+    if(goal!==state.dailyFocusGoalMinutes&&new TextEncoder().encode(JSON.stringify({...state,dailyFocusGoalMinutes:goal})).length>=380000){set($("settings-note"),"Saved history is full. Goal was not changed.");return}
     if(!Number.isInteger(f)||f<1||f>180||!Number.isInteger(b)||b<1||b>60||!Number.isInteger(l)||l<1||l>180||!Number.isInteger(n)||n<1||n>20)return;
-    state.focusMinutes=f;state.breakMinutes=b;state.longBreakMinutes=l;state.longBreakAfter=n;
+    state.focusMinutes=f;state.breakMinutes=b;state.longBreakMinutes=l;state.longBreakAfter=n;state.dailyFocusGoalMinutes=goal;
     soundPrefs={id:DEFAULT_SOUND,volume:Number(soundUi.volume.value)};try{localStorage.setItem(SOUND_KEY,JSON.stringify(soundPrefs))}catch{}
     if(state.pomodoro.status==="idle")state.pomodoro=newPomodoro(state.pomodoro.phase);
     save();toggleSettings(false);render();ui.settingsToggle.focus();
@@ -1813,8 +1809,8 @@
       }
     }
   }
-  const dashboardUi={view:$("home-view"),date:$("dashboard-date"),greeting:$("dashboard-greeting"),focus:$("dashboard-focus"),goal:$("dashboard-goal-hours"),goalForm:$("dashboard-goal-form"),goalCaption:$("dashboard-goal-caption"),taskCount:$("dashboard-tasks"),taskCaption:$("dashboard-task-caption"),habitCount:$("dashboard-habits"),habitCaption:$("dashboard-habit-caption"),streak:$("dashboard-streak"),sessions:$("dashboard-session-caption"),nextTitle:$("dashboard-next-title"),nextTask:$("dashboard-next-task"),nextTime:$("dashboard-next-time"),plannedTime:$("dashboard-planned-time"),tasks:$("dashboard-todo-list"),habits:$("dashboard-habit-list"),taskEmpty:$("dashboard-todo-empty"),habitEmpty:$("dashboard-habit-empty"),taskMore:$("dashboard-todo-more"),habitMore:$("dashboard-habit-more"),feedback:$("dashboard-feedback")};
-  let dashboardCache=null,dashboardGoalValue=null,dashboardGoalState=null;
+  const dashboardUi={view:$("home-view"),date:$("dashboard-date"),greeting:$("dashboard-greeting"),focus:$("dashboard-focus"),goalCaption:$("dashboard-goal-caption"),taskCount:$("dashboard-tasks"),taskCaption:$("dashboard-task-caption"),habitCount:$("dashboard-habits"),habitCaption:$("dashboard-habit-caption"),streak:$("dashboard-streak"),sessions:$("dashboard-session-caption"),nextTitle:$("dashboard-next-title"),nextTask:$("dashboard-next-task"),nextTime:$("dashboard-next-time"),plannedTime:$("dashboard-planned-time"),tasks:$("dashboard-todo-list"),habits:$("dashboard-habit-list"),taskEmpty:$("dashboard-todo-empty"),habitEmpty:$("dashboard-habit-empty"),taskMore:$("dashboard-todo-more"),habitMore:$("dashboard-habit-more"),feedback:$("dashboard-feedback")};
+  let dashboardCache=null;
   function dashboardFeedback(message){set(dashboardUi.feedback,message);dashboardUi.feedback.hidden=!message}
   function dashboardTimeMinutes(hhmm){const [hour,minute]=hhmm.split(":").map(Number);return hour*60+minute}
   function dailyDashboardData(s,now){
@@ -1851,8 +1847,7 @@
     set(d.greeting,state.profile.name?"Hello, "+state.profile.name+".":"");d.greeting.hidden=!state.profile.name;
     set(d.focus,focusTotalText(data.focusMs));
     $("dashboard-goal-meter").hidden=!goal;dashboardMeter("goal",data.focusMs,goal*60000);
-    set(d.goalCaption,goal?(data.focusMs>=goal*60000?"Goal reached · ":"of ")+focusTotalText(goal*60000):"Set a daily focus goal");
-    if(dashboardGoalState!==state||dashboardGoalValue!==goal){d.goal.value=goal?String(goal/60):"";dashboardGoalState=state;dashboardGoalValue=goal}
+    set(d.goalCaption,goal?(data.focusMs>=goal*60000?"Goal reached · ":"of ")+focusTotalText(goal*60000):"Set a goal in Shell Mode");
     set(d.taskCount,data.done+"/"+data.planned);dashboardMeter("task",data.done,data.planned);
     set(d.taskCaption,data.planned?(data.planned-data.done)+" remaining"+(data.archived?" · "+data.archived+" archived":""):"No tasks planned");
     set(d.habitCount,data.habitDone+"/"+data.habits.length);dashboardMeter("habit",data.habitDone,data.habits.length);
@@ -1882,13 +1877,6 @@
     }
     if(focusedKey)[...d.view.querySelectorAll("[data-dashboard-key]")].find(el=>el.dataset.dashboardKey===focusedKey)?.focus({preventScroll:true});
   }
-  dashboardUi.goalForm.addEventListener("submit",e=>{
-    e.preventDefault();const value=dashboardUi.goal.value.trim(),hours=value===""?0:Number(value),minutes=Math.round(hours*60);
-    if(!Number.isFinite(hours)||hours<0||hours>24||minutes%15!==0){dashboardFeedback("Enter a goal between 0 and 24 hours, in 15-minute steps.");return}
-    const goal=bounded(minutes,0,1440,0);
-    if(new TextEncoder().encode(JSON.stringify({...state,dailyFocusGoalMinutes:goal})).length>=380000){dashboardFeedback("Your saved history is full. Goal was not changed.");return}
-    state.dailyFocusGoalMinutes=goal;save();render();dashboardFeedback(goal?"Daily focus goal saved.":"Daily focus goal cleared.");
-  });
   for(const id of ["dashboard-schedule-link","dashboard-todo-link","dashboard-add-task"])$(id).addEventListener("click",()=>chooseTodoDate(dayKey(new Date())));
   function renderTodoProgress(keys){
     const planned=tasksForProgress(state.todos,state.todoChanges).filter(t=>keys.includes(t.date)),completed=planned.filter(t=>t.done).length;
