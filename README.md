@@ -28,14 +28,14 @@ Torto is a personal project built through **vibe coding**: an iterative, AI-assi
 
 ## What I learned from vibe coding Torto
 
-Building Torto from a simple landing page into a working productivity app helped me learn how a software project evolves beyond the initial idea.
+When I started building Torto, I realized that the quality of the result depended a lot on how I communicated my ideas to AI. Over time, I learned how to:
 
-- **Frontend development:** I learned how HTML, CSS and JavaScript work together to create interactive interfaces, and why responsive design matters.
-- **Product design:** I learned to turn ideas into usable features, rethink layouts based on real usage, and prioritize simplicity over adding unnecessary features.
-- **State and data management:** I gained a better understanding of how tasks, timers, habits and user settings are stored, updated and synced without losing existing data.
-- **Authentication and databases:** Working with Supabase introduced me to Google OAuth, email authentication, account-specific data and the importance of privacy and access controls.
-- **Version control and deployment:** I learned how GitHub commits, Vercel deployments and a continuous development workflow connect.
-- **Testing and debugging:** I learned to identify issues, communicate what isn't working, test changes and refine the app incrementally.
-- **Working with AI:** Vibe coding taught me how to give specific instructions, break larger problems into smaller changes, evaluate AI-generated code and functionality, and iterate rather than blindly accept the first result.
+- Write clear, specific prompts instead of giving vague instructions.
+- Break a bigger idea into smaller, manageable requests.
+- Give AI enough context about what I want, why I want it and how it should work.
+- Use reference images and describe which parts of a design I like, while maintaining my own aesthetic.
+- Give precise feedback when the result isn't what I imagined, rather than simply asking AI to make it better.
+- Think through different scenarios and specify rules, conditions and edge cases in my prompts.
+- Iterate on a feature until it actually fits my needs instead of accepting the first result.
 
-The biggest takeaway for me is that vibe coding is not just about asking AI to generate an app. It is about knowing what I want to build, making thoughtful product decisions, understanding how the pieces fit together, and taking responsibility for testing and improving the result.
+Vibe coding helped me learn how to turn an idea in my head into something tangible by asking better questions, communicating my vision clearly and constantly refining the output.
