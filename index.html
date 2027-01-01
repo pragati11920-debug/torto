@@ -310,6 +310,57 @@
     @media(max-width:360px){.sidebar .side-link{font-size:11px}.sidebar .side-glyph{font-size:16px;width:16px}.sidebar-toggle{width:27px}.stat-value{font-size:21px}}
 
   
+    /* Habit notebook */
+    .habit-window{max-width:1190px}.habit-content{padding:clamp(18px,3vw,36px);min-width:0}
+    .habit-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+    .habit-heading h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.065em;line-height:1;font-weight:900;margin:0}
+    .habit-heading p{font-size:13px;color:#555;margin:8px 0 0}
+    .habit-add{min-height:42px;box-shadow:3px 3px 0 var(--ink);border:var(--line);background:var(--ink);color:white;padding:10px 15px;font-size:13px;font-weight:800}
+    .habit-form{border:var(--line);background:white;box-shadow:3px 3px 0 var(--ink);padding:14px;margin:0 0 22px;display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+    .habit-form>label{display:flex;flex-direction:column;gap:5px;flex:1 1 155px;font-size:12px;font-weight:800}
+    .habit-form>label.habit-date-field{flex:0 1 155px}
+    .habit-form input{border:var(--line);border-radius:0;padding:9px;background:white;min-width:0;height:40px;width:100%;font-size:14px}
+    .habit-form button,.habit-control{border:var(--line);background:var(--chrome);padding:8px 12px;min-height:39px;font-size:12px;font-weight:800}
+    .habit-form button[type=submit]{background:var(--ink);color:#fff}.habit-message{margin:0 0 15px;font-size:13px;font-weight:800}
+    .habit-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+    .habit-card{min-width:0;border:var(--line);background:white;box-shadow:3px 3px 0 var(--ink);padding:15px 10px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+    .habit-ring{--rate:0%;width:82px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ink) 0 var(--rate),#e4e4e1 var(--rate) 100%);display:grid;place-items:center}
+    .habit-ring span{background:white;border-radius:50%;width:66px;height:66px;display:grid;place-content:center;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:20px;font-weight:900}
+    .habit-card h3{font-size:14px;line-height:1.25;overflow-wrap:anywhere;margin:1px 0 0}.habit-card p{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;color:#555;margin:0}
+    .habit-card-actions{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:auto}.habit-card-actions button{font-size:11px;min-height:29px;padding:5px 8px}
+    .habit-panel{border:var(--line);background:white;box-shadow:3px 3px 0 var(--ink);min-width:0;margin:0 0 22px}
+    .habit-panel .progress-panel-title{min-height:49px}.habit-panel .progress-panel-title h2{font-size:16px}
+    .habit-month-controls{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+    .habit-month-controls button{border:1.5px solid var(--ink);background:var(--paper);min-height:34px;min-width:30px;font-weight:800;font-size:13px;padding:4px 8px}
+    .habit-month-controls strong{min-width:112px;text-align:center;font-size:13px}
+    .habit-grid-help{font-size:12px;color:#444;margin:12px 14px 4px}
+    .habit-table-wrap{overflow-x:auto;padding:5px 12px 14px;scrollbar-color:#777 #eee}
+    .habit-table{border-collapse:separate;border-spacing:4px;min-width:100%;font-size:11px}
+    .habit-table th{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700;color:#555;text-align:center}
+    .habit-table th:first-child{min-width:145px;max-width:205px;position:sticky;left:0;z-index:1;background:white;text-align:left;padding-right:9px;white-space:normal;overflow-wrap:anywhere;font-family:Arial,Helvetica,sans-serif}
+    .habit-table tbody th{font-size:13px;color:var(--ink);line-height:1.25}.habit-table .habit-today{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+    .habit-table td{padding:0;text-align:center}.habit-day{width:23px;height:23px;padding:0;border:1px solid #adadab;background:#eee;display:grid;place-items:center;font-size:15px;line-height:1;font-weight:900;color:white}
+    .habit-day[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+    .habit-day:disabled{background:repeating-linear-gradient(135deg,#fafaf8 0 3px,#ededeb 3px 4px);border:1px solid #ddd;opacity:1}
+    .habit-day:not(:disabled):hover{outline:2px solid #777;outline-offset:1px}.habit-day:focus-visible{outline:2px dashed var(--ink);outline-offset:2px}
+    .habit-lower{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+    .habit-milestones{padding:7px 14px 13px}.habit-milestone{display:grid;grid-template-columns:minmax(90px,1fr) auto auto;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid #ddd;font-size:12px}
+    .habit-milestone:last-child{border-bottom:0}.habit-milestone strong{overflow-wrap:anywhere}.habit-badges{display:flex;gap:4px}
+    .habit-badge{display:grid;place-items:center;width:27px;height:27px;border:1px dashed #aaa;background:#eee;color:#777;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;font-weight:800}
+    .habit-badge.earned{background:var(--ink);border:1px solid var(--ink);color:white}.habit-best{white-space:nowrap;font-size:11px;color:#555}
+    .habit-heatmap-body{padding:13px 14px}.habit-heatmap-scroll{overflow-x:auto}
+    .habit-heatmap{display:grid;grid-template-columns:repeat(16,minmax(11px,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:3px;min-width:220px;max-width:470px}
+    .habit-heat-cell{aspect-ratio:1;background:#efefed;border:1px solid #ddd;min-width:0}
+    .habit-heat-cell[data-level="1"],.habit-legend i[data-level="1"]{background:#c7c7c5;border-color:#aaa}
+    .habit-heat-cell[data-level="2"],.habit-legend i[data-level="2"]{background:#929290;border-color:#777}
+    .habit-heat-cell[data-level="3"],.habit-legend i[data-level="3"]{background:#5b5b59;border-color:#555}
+    .habit-heat-cell[data-level="4"],.habit-legend i[data-level="4"]{background:#151515;border-color:#151515}
+    .habit-heat-cell[data-level="future"]{background:transparent;border:1px dashed #ddd}
+    .habit-legend{display:flex;align-items:center;gap:4px;margin-top:11px;font-size:10px;color:#555}.habit-legend i{display:block;width:12px;height:12px;background:#efefed;border:1px solid #ddd}
+    .habit-empty{border:var(--line);padding:22px;margin-bottom:22px;box-shadow:3px 3px 0 var(--ink);background:white;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .habit-empty h2{margin:0 0 5px;font-size:19px}.habit-empty p{margin:0;color:#555;font-size:13px}
+    @media(max-width:1000px){.habit-lower{grid-template-columns:1fr}}
+    @media(max-width:720px){.habit-content{padding:16px 12px}.habit-cards{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:9px}.habit-card{padding:11px 7px 9px}.habit-month-controls strong{min-width:94px;font-size:12px}.habit-table th:first-child{min-width:112px;max-width:142px}.habit-table-wrap{padding:4px 7px 11px}.habit-day{width:22px;height:22px}.habit-milestones{padding:6px 9px}.habit-milestone{gap:6px}}
     /* Daily to-do notebook */
     .todo-window{max-width:900px}
     .todo-content{padding:clamp(20px,3.5vw,40px);min-width:0}
@@ -369,7 +420,7 @@
     @media(max-width:720px){
       .todo-content{padding:19px 13px}.todo-heading{gap:14px;margin-bottom:19px}.date-control{width:100%}.date-control input{flex:1;max-width:none}.todo-item{gap:8px;padding:12px 9px}.todo-action{padding:6px 7px;font-size:10px}.todo-check{width:19px;height:19px}.todo-text{font-size:14px}
       .todo-progress-metrics{gap:6px;padding:12px 9px}.todo-progress-metric{padding:8px 6px}.todo-day-row{padding:9px;gap:7px;grid-template-columns:60px minmax(0,1fr) 48px}
-      .sidebar-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;justify-items:stretch}.sidebar-links .side-link{min-height:37px}.sidebar-collapsed .sidebar-links{display:flex;flex-direction:row;gap:6px}
+      .sidebar-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;justify-items:stretch}.sidebar-links .side-link{min-height:37px}.sidebar-collapsed .sidebar-links{display:flex;flex-direction:row;gap:6px;flex-wrap:wrap}
     }
     @media(prefers-reduced-motion:reduce){.daily-meter-fill{transition:none}}
 
@@ -412,6 +463,7 @@
       <a class="side-link" id="home-nav" href="#home" aria-label="Home" title="Home" aria-current="page"><span class="side-glyph" aria-hidden="true">⌂</span><span class="side-text">Home</span></a>
       <a class="side-link" id="focus-nav" href="#focus" aria-label="Shell Mode (Focus timer)" title="Shell Mode"><span class="side-glyph" aria-hidden="true">◷</span><span class="side-text">Shell Mode</span></a>
       <a class="side-link" id="todo-nav" href="#todos" aria-label="To-dos" title="To-dos"><span class="side-glyph" aria-hidden="true">☑</span><span class="side-text">To-dos</span></a>
+      <a class="side-link" id="habit-nav" href="#habits" aria-label="Habits" title="Habits"><span class="side-glyph" aria-hidden="true">▦</span><span class="side-text">Habits</span></a>
       <a class="side-link" id="progress-nav" href="#progress" aria-label="Progress" title="Progress"><span class="side-glyph" aria-hidden="true">▥</span><span class="side-text">Progress</span></a>
       <a class="side-link" id="profile-nav" href="#profile" aria-label="Profile and avatars" title="Profile & avatars"><span class="side-glyph" aria-hidden="true">♙</span><span class="side-text">Profile</span></a>
       </div>
@@ -494,6 +546,32 @@
           </div>
         </div>
         <div class="window-footer"><span>Tasks are saved by date.</span><span class="cloud-status" id="todo-cloud-status" role="status">Connecting to cloud…</span></div>
+      </section>
+      <section class="window habit-window" id="habit-view" aria-labelledby="habit-title" hidden>
+        <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / habits.log</div><div class="window-lines"></div></div>
+        <div class="habit-content">
+          <div class="habit-heading"><div><h1 id="habit-title">Habits</h1><p>Small steps, every day.</p></div><button id="habit-new" class="habit-add" type="button" aria-expanded="false">+ New habit</button></div>
+          <form class="habit-form" id="habit-form" hidden>
+            <label for="habit-name">Habit name<input id="habit-name" maxlength="70" placeholder="e.g. Read 10 pages" required autocomplete="off"></label>
+            <label class="habit-date-field" id="habit-start-label" for="habit-start">Start date<input id="habit-start" type="date" min="1900-01-01" required></label>
+            <button id="habit-submit" type="submit">Add habit</button><button type="button" id="habit-cancel">Cancel</button>
+          </form>
+          <p id="habit-message" class="habit-message" role="status" hidden></p>
+          <div class="habit-empty" id="habit-empty"><div><h2>Start your first habit</h2><p>Choose something small you want to do daily.</p></div><button type="button" id="habit-empty-new" class="habit-control">+ Add habit</button></div>
+          <div id="habit-dashboard" hidden>
+            <div class="habit-cards" id="habit-cards" aria-label="Monthly habit completion and streaks"></div>
+            <section class="habit-panel" aria-labelledby="habit-grid-title">
+              <div class="progress-panel-title"><h2 id="habit-grid-title">Monthly tracker</h2><div class="habit-month-controls"><button type="button" id="habit-prev" aria-label="Previous month">‹</button><strong id="habit-month" aria-live="polite"></strong><button type="button" id="habit-next" aria-label="Next month">›</button><button type="button" id="habit-today">Today</button></div></div>
+              <p class="habit-grid-help">Click a square to mark a day complete or undo it. Scroll to see the full month.</p>
+              <div class="habit-table-wrap"><table id="habit-table" class="habit-table" aria-label="Daily habit checks by month"></table></div>
+            </section>
+            <div class="habit-lower">
+              <section class="habit-panel" aria-labelledby="habit-milestone-title"><div class="progress-panel-title"><h2 id="habit-milestone-title">Milestones</h2><span>Consecutive days</span></div><div id="habit-milestones" class="habit-milestones"></div></section>
+              <section class="habit-panel" aria-labelledby="habit-heat-title"><div class="progress-panel-title"><h2 id="habit-heat-title">Last 16 weeks</h2><span id="habit-heat-total">All habits</span></div><div class="habit-heatmap-body"><div class="habit-heatmap-scroll"><div id="habit-heatmap" class="habit-heatmap" role="img" aria-label="Habit completion over the last sixteen weeks"></div></div><div class="habit-legend" aria-label="From no habits completed to all habits completed"><span>Less</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>More</span></div></div></section>
+            </div>
+          </div>
+        </div>
+        <div class="window-footer"><span>Daily habits · no points or penalties</span><span class="cloud-status" id="habit-cloud-status" role="status">Connecting to cloud…</span></div>
       </section>
       <section class="window profile-window" id="profile-view" aria-labelledby="profile-title" hidden>
         <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / profile.dat</div><div class="window-lines"></div></div>
@@ -655,10 +733,26 @@
     if(availablePoints(profile)<avatar.cost)return "insufficient";
     profile.unlocked.push(id);profile.avatar=id;return "purchased";
   }
-  const fresh = () => ({version:1,profile:freshProfile(),focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],todos:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
+  const fresh = () => ({version:1,profile:freshProfile(),focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],todos:[],habits:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
   const isNum = n => Number.isFinite(n) && n >= 0;
   const bounded = (n,min,max,fallback) => Number.isInteger(n) && n>=min && n<=max ? n : fallback;
   const cleanTodoTime=value=>typeof value==="string"&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)?value:"";
+  function habitValidDate(key){
+    if(typeof key!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(key)||key<"1900-01-01"||key>"9999-12-31")return false;
+    const [y,m,d]=key.split("-").map(Number),date=new Date(y,m-1,d);
+    return date.getFullYear()===y&&date.getMonth()===m-1&&date.getDate()===d;
+  }
+  function restoreHabits(raw){
+    if(!Array.isArray(raw))return [];
+    const ids=new Set(),result=[];
+    for(const x of raw){
+      if(!x||typeof x.id!=="string"||!x.id||ids.has(x.id)||typeof x.name!=="string"||!x.name.trim()||!habitValidDate(x.start))continue;
+      ids.add(x.id);
+      const checks=Array.isArray(x.checks)?[...new Set(x.checks.filter(k=>habitValidDate(k)&&k>=x.start))].sort():[];
+      result.push({id:x.id,name:x.name.trim().slice(0,70),start:x.start,checks});
+    }
+    return result;
+  }
   function load(snapshot){
     const d=fresh();
     try{
@@ -681,6 +775,7 @@
       d.sessionHistory=Array.isArray(s.sessionHistory)?s.sessionHistory.filter(x=>x&&typeof x.id==="string"&&isNum(x.activeMs)&&isNum(x.endedAt)&&!(x.mode==="pomodoro"&&["break","long-break"].includes(x.phase))).slice(-100):[];
       d.profile=restoreProfile(s.profile,d.sessionHistory);
       d.todos=Array.isArray(s.todos)?s.todos.filter(t=>t&&typeof t.id==="string"&&typeof t.text==="string"&&t.text.trim()&&typeof t.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t=>({id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,time:cleanTodoTime(t.time),done:t.done===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null})):[];
+      d.habits=restoreHabits(s.habits);
       if(s.tracking&&typeof s.tracking.id==="string"&&isNum(s.tracking.startedAt)&&["pomodoro","stopwatch"].includes(s.tracking.mode)){d.tracking={id:s.tracking.id.slice(0,80),mode:s.tracking.mode,phase:["focus","break","long-break"].includes(s.tracking.phase)?s.tracking.phase:"focus",task:typeof s.tracking.task==="string"?s.tracking.task.slice(0,200):"",startedAt:s.tracking.startedAt}}
       const q=s.pause;
       if(q&&q.mode===d.mode&&typeof q.reason==="string"&&isNum(q.startedAt)&&isNum(q.resumeAt)&&q.resumeAt-q.startedAt>=60000&&q.resumeAt-q.startedAt<=300000&&((q.mode==="pomodoro"&&d.pomodoro.phase==="focus"&&d.pomodoro.status==="paused")||(q.mode==="stopwatch"&&d.stopwatch.status==="paused")))d.pause={mode:q.mode,phase:"focus",reason:q.reason.slice(0,100),startedAt:q.startedAt,resumeAt:q.resumeAt};
@@ -774,7 +869,7 @@
   try{if(!/^[0-9a-f]{64}$/.test(device||"")){device=randomHex();localPut(DEVICE_KEY,device)}}catch{device=null}
   let revision=Number(localGet(REV_KEY)||0),dirty=localGet(DIRTY_KEY)==="1";
   let cloudReady=false,cloudBusy=false,cloudTimer=null,cloudRetry=0;
-  const cloudLabel=(text,error=false)=>{for(const el of [cloudStatus,$("todo-cloud-status")]){if(el){el.textContent=text;el.dataset.state=error?"error":"ok"}}};
+  const cloudLabel=(text,error=false)=>{for(const el of [cloudStatus,$("todo-cloud-status"),$("habit-cloud-status")]){if(el){el.textContent=text;el.dataset.state=error?"error":"ok"}}};
   const setDirty=value=>{dirty=value;localPut(DIRTY_KEY,value?"1":"0")};
   const scheduleSync=(delay=800)=>{if(!device)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(syncCloud,delay)};
   async function cloudRequest(body){
@@ -906,7 +1001,7 @@
     const msg=status==="running"?(pom?(p.phase==="focus"?"Focus in progress.":"Break in progress."):"Stopwatch running."):status==="paused"?"Paused.":status==="finished"?(p.phase==="focus"?(nextBreak()==="long-break"?"Focus complete! Time for a long break.":"Focus complete! Take a short break."):"Break complete! Ready to focus?"):"Ready when you are.";
     set(ui.status,lastReward&&now<lastReward.until?msg+" +"+lastReward.points+" pts earned!":msg);ui.dot.classList.toggle("running",status==="running");ui.dot.classList.toggle("finished",status==="finished");
     ui.clear.disabled=!state.task;
-    renderProgress();renderTodos();renderProfile();
+    renderProgress();renderTodos();renderProfile();renderHabits();
     if(!isBreak()||p.status==="idle")breakMinimized=false;
     const breakActive=breakInProgress(),visible=active()&&!(breakActive&&breakMinimized),wasVisible=!overlay.screen.hidden;
     const miniVisible=isBreak()&&breakMinimized&&(breakActive||p.status==="finished");
@@ -1120,6 +1215,96 @@
   todoUi.form.addEventListener("submit",e=>{e.preventDefault();const text=todoUi.input.value.trim();if(!text){todoError("Enter a task first.");return}const id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);if(setTodos([...state.todos,{id,text:text.slice(0,160),date:selectedDate,time:cleanTodoTime(todoUi.time.value),done:false,createdAt:Date.now(),completedAt:null}])){todoUi.input.value="";todoUi.time.value="";todoUi.input.focus()}});
   todoUi.date.addEventListener("change",()=>chooseTodoDate(todoUi.date.value));
   todoUi.prev.addEventListener("click",()=>shiftTodoDate(-1));todoUi.next.addEventListener("click",()=>shiftTodoDate(1));todoUi.today.addEventListener("click",()=>chooseTodoDate(dayKey(new Date())));
+  const habitUi={view:$("habit-view"),nav:$("habit-nav"),form:$("habit-form"),name:$("habit-name"),start:$("habit-start"),startLabel:$("habit-start-label"),submit:$("habit-submit"),new:$("habit-new"),message:$("habit-message"),empty:$("habit-empty"),dashboard:$("habit-dashboard"),cards:$("habit-cards"),month:$("habit-month"),prev:$("habit-prev"),next:$("habit-next"),table:$("habit-table"),milestones:$("habit-milestones"),heat:$("habit-heatmap"),heatTotal:$("habit-heat-total")};
+  let habitMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1),habitRef=null,habitStamp="",habitEditing=null;
+  const habitOrdinal=k=>{const [y,m,d]=k.split("-").map(Number);return Date.UTC(y,m-1,d)/86400000};
+  function habitStats(h,today,monthKeys){
+    const checks=h.checks.filter(k=>k<=today),hits=new Set(checks),eligible=monthKeys.filter(k=>k>=h.start&&k<=today);
+    const completed=eligible.filter(k=>hits.has(k)).length;
+    let best=0,run=0,previous=null,last=null;
+    for(const k of checks){const n=habitOrdinal(k);run=previous!==null&&n===previous+1?run+1:1;best=Math.max(best,run);previous=n;last=k}
+    const current=last&&habitOrdinal(today)-habitOrdinal(last)<=1?run:0;
+    return {rate:eligible.length?Math.round(completed/eligible.length*100):0,completed,eligible:eligible.length,best,current,hits};
+  }
+  function habitMessage(message){set(habitUi.message,message);habitUi.message.hidden=!message}
+  function setHabits(habits){
+    if(new TextEncoder().encode(JSON.stringify({...state,habits})).length>=380000){habitMessage("Your saved history is full. Free up space before adding more.");return false}
+    state.habits=habits;habitMessage("");save();render();return true;
+  }
+  function toggleHabit(id,key){
+    const item=state.habits.find(h=>h.id===id),today=dayKey(new Date());
+    if(!item||!habitValidDate(key)||key<item.start||key>today)return;
+    const active=item.checks.includes(key),checks=active?item.checks.filter(k=>k!==key):[...item.checks,key].sort();
+    if(setHabits(state.habits.map(h=>h.id===id?{...h,checks}:h)))habitMessage(active?"Check removed.":"Habit checked.");
+  }
+  function closeHabitForm(){habitEditing=null;habitUi.form.hidden=true;habitUi.new.setAttribute("aria-expanded","false");habitUi.form.reset()}
+  function openHabitForm(item=null){
+    habitMessage("");habitEditing=item?.id||null;habitUi.form.hidden=false;habitUi.new.setAttribute("aria-expanded","true");
+    habitUi.name.value=item?.name||"";habitUi.start.max=dayKey(new Date());habitUi.start.value=item?.start||dayKey(new Date());habitUi.start.disabled=!!item;habitUi.startLabel.hidden=!!item;
+    set(habitUi.submit,item?"Save name":"Add habit");habitUi.name.focus();
+  }
+  function removeHabit(item){
+    if(!confirm("Delete "+item.name+" and all of its habit history? This cannot be undone."))return;
+    if(setHabits(state.habits.filter(h=>h.id!==item.id))){if(habitEditing===item.id)closeHabitForm();habitMessage("Habit deleted.")}
+  }
+  function changeHabitMonth(offset){
+    const next=new Date(habitMonth.getFullYear(),habitMonth.getMonth()+offset,1),today=dayKey(new Date());
+    if(dayKey(next)<"1900-01-01"||dayKey(next)>today)return;
+    habitMonth=next;renderHabits();
+  }
+  function renderHabits(){
+    if(habitUi.view.hidden)return;
+    const now=new Date(),today=dayKey(now),month=dayKey(habitMonth),stamp=month+"|"+today;
+    if(habitRef===state.habits&&habitStamp===stamp)return;
+    habitRef=state.habits;habitStamp=stamp;
+    const habits=state.habits;
+    habitUi.empty.hidden=habits.length>0;habitUi.dashboard.hidden=habits.length===0;
+    if(!habits.length)return;
+    const days=new Date(habitMonth.getFullYear(),habitMonth.getMonth()+1,0).getDate(),keys=Array.from({length:days},(_,i)=>month.slice(0,8)+String(i+1).padStart(2,"0"));
+    const stats=habits.map(h=>({h,...habitStats(h,today,keys)}));
+    const previousFocus=document.activeElement?.dataset?.habitCell,cardFocus=document.activeElement?.dataset?.habitToday;
+    set(habitUi.month,new Intl.DateTimeFormat(undefined,{month:"long",year:"numeric"}).format(habitMonth));
+    habitUi.prev.disabled=month==="1900-01-01";habitUi.next.disabled=month.slice(0,7)>=today.slice(0,7);
+    habitUi.cards.replaceChildren();habitUi.milestones.replaceChildren();
+    const header=node("thead"),headRow=node("tr"),headLabel=node("th","","Habit");headLabel.scope="col";headRow.append(headLabel);
+    for(const k of keys){const th=node("th",k===today?"habit-today":"",String(Number(k.slice(-2))));th.scope="col";headRow.append(th)}
+    header.append(headRow);const body=node("tbody");
+    for(const s of stats){
+      const {h,rate,current,best,hits,completed,eligible}=s;
+      const card=node("article","habit-card"),ring=node("div","habit-ring");ring.style.setProperty("--rate",rate+"%");ring.setAttribute("role","img");ring.setAttribute("aria-label",h.name+": "+rate+" percent complete this month");
+      ring.append(node("span","",rate+"%"));const actions=node("div","habit-card-actions");
+      const check=node("button","habit-control",hits.has(today)?"✓ Today":"Check today");check.type="button";check.dataset.habitToday=h.id;check.disabled=today<h.start;check.setAttribute("aria-pressed",String(hits.has(today)));check.setAttribute("aria-label",(hits.has(today)?"Undo today for ":"Complete today for ")+h.name);check.addEventListener("click",()=>toggleHabit(h.id,today));
+      const edit=node("button","habit-control","Edit");edit.type="button";edit.setAttribute("aria-label","Edit "+h.name);edit.addEventListener("click",()=>openHabitForm(h));
+      const del=node("button","habit-control","Delete");del.type="button";del.setAttribute("aria-label","Delete "+h.name);del.addEventListener("click",()=>removeHabit(h));
+      actions.append(check,edit,del);card.append(ring,node("h3","",h.name),node("p","",completed+"/"+eligible+" days · "+current+" day streak"),actions);habitUi.cards.append(card);
+      const row=node("tr"),label=node("th","",h.name);label.scope="row";row.append(label);
+      for(const k of keys){const td=node("td"),checked=hits.has(k),cell=node("button","habit-day",checked?"✓":"");cell.type="button";cell.dataset.habitCell=h.id+"|"+k;cell.disabled=k<h.start||k>today;cell.setAttribute("aria-label",h.name+" — "+k+(cell.disabled?" (unavailable)":""));cell.setAttribute("aria-pressed",String(checked));cell.title=h.name+" · "+k;cell.addEventListener("click",()=>toggleHabit(h.id,k));td.append(cell);row.append(td)}
+      body.append(row);
+      const item=node("div","habit-milestone"),badges=node("div","habit-badges");for(const n of [7,21,66]){const b=node("span","habit-badge"+(best>=n?" earned":""),String(n));b.title=n+" day milestone"+(best>=n?" unlocked":" not yet unlocked");b.setAttribute("aria-label",b.title);badges.append(b)}
+      item.append(node("strong","",h.name),badges,node("span","habit-best","Best: "+best+"d"));habitUi.milestones.append(item);
+    }
+    habitUi.table.replaceChildren(header,body);
+    const monday=daysAgo((now.getDay()+6)%7+15*7,now);let count=0,possible=0;habitUi.heat.replaceChildren();
+    for(let i=0;i<112;i++){const date=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+i),key=dayKey(date),active=stats.filter(s=>s.h.start<=key),done=key<=today?active.filter(s=>s.hits.has(key)).length:0,cell=node("div","habit-heat-cell");
+      cell.dataset.level=key>today?"future":String(active.length?Math.ceil(4*done/active.length):0);cell.title=key>today?key+" · Future":key+" · "+done+" of "+active.length+" habits";if(key<=today){count+=done;possible+=active.length}habitUi.heat.append(cell)}
+    set(habitUi.heatTotal,count+" checks");habitUi.heat.setAttribute("aria-label","Last sixteen weeks: "+count+" completed of "+possible+" eligible habit days. Darker squares mean more completed habits.");
+    if(previousFocus)[...habitUi.table.querySelectorAll("button[data-habit-cell]")].find(b=>b.dataset.habitCell===previousFocus)?.focus({preventScroll:true});
+    if(cardFocus)[...habitUi.cards.querySelectorAll("button[data-habit-today]")].find(b=>b.dataset.habitToday===cardFocus)?.focus({preventScroll:true});
+  }
+  habitUi.new.addEventListener("click",()=>habitUi.form.hidden?openHabitForm():closeHabitForm());
+  $("habit-empty-new").addEventListener("click",()=>openHabitForm());
+  $("habit-cancel").addEventListener("click",()=>{closeHabitForm();habitUi.new.focus()});
+  habitUi.form.addEventListener("submit",e=>{
+    e.preventDefault();const name=habitUi.name.value.trim().slice(0,70),today=dayKey(new Date()),start=habitUi.start.value;
+    if(!name){habitMessage("Enter a habit name.");return}
+    if(habitEditing){if(setHabits(state.habits.map(h=>h.id===habitEditing?{...h,name}:h))){closeHabitForm();habitMessage("Habit renamed.")}return}
+    if(!habitValidDate(start)||start>today){habitMessage("Choose a start date no later than today.");return}
+    if(state.habits.length>=30){habitMessage("You can track up to 30 habits at a time.");return}
+    const id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);
+    if(setHabits([...state.habits,{id,name,start,checks:[]}])){closeHabitForm();const [y,m]=start.split("-").map(Number);habitMonth=new Date(y,m-1,1);renderHabits();habitMessage("Habit added.")}
+  });
+  habitUi.prev.addEventListener("click",()=>changeHabitMonth(-1));habitUi.next.addEventListener("click",()=>changeHabitMonth(1));$("habit-today").addEventListener("click",()=>{const now=new Date();habitMonth=new Date(now.getFullYear(),now.getMonth(),1);renderHabits()});
+
   const todoProgress={completed:$("stat-todo-completed"),total:$("stat-todo-total"),percent:$("stat-todo-percent"),days:$("todo-day-list"),empty:$("todo-progress-empty")};
   function renderTodoProgress(keys){
     const planned=state.todos.filter(t=>keys.includes(t.date)),completed=planned.filter(t=>t.done).length;
@@ -1353,10 +1538,10 @@
 
   function route(){
     if(!bootReady)return;
-    const focus=location.hash==="#focus",progress=location.hash==="#progress",todos=location.hash==="#todos",profile=location.hash==="#profile",home=!focus&&!progress&&!todos&&!profile;
-    ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;todoUi.view.hidden=!todos;profileUi.view.hidden=!profile;
-    for(const [nav,selected] of [[ui.homeNav,home],[ui.focusNav,focus],[todoUi.nav,todos],[progressUi.nav,progress],[profileUi.nav,profile]]){nav.toggleAttribute("aria-current",selected);if(selected)nav.setAttribute("aria-current","page")}
-    document.title=focus?"Shell Mode — Torto":progress?"Progress — Torto":todos?"To-dos — Torto":profile?"Profile — Torto":"Torto — Work in progress";
+    const focus=location.hash==="#focus",progress=location.hash==="#progress",todos=location.hash==="#todos",habits=location.hash==="#habits",profile=location.hash==="#profile",home=!focus&&!progress&&!todos&&!habits&&!profile;
+    ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;todoUi.view.hidden=!todos;habitUi.view.hidden=!habits;profileUi.view.hidden=!profile;
+    for(const [nav,selected] of [[ui.homeNav,home],[ui.focusNav,focus],[todoUi.nav,todos],[habitUi.nav,habits],[progressUi.nav,progress],[profileUi.nav,profile]]){nav.toggleAttribute("aria-current",selected);if(selected)nav.setAttribute("aria-current","page")}
+    document.title=focus?"Shell Mode — Torto":progress?"Progress — Torto":todos?"To-dos — Torto":habits?"Habits — Torto":profile?"Profile — Torto":"Torto — Work in progress";
     render();
   }
   addEventListener("hashchange",route);document.addEventListener("visibilitychange",render);addEventListener("pageshow",render);
@@ -1377,7 +1562,7 @@
 
   const accountUi={dialog:$("account-dialog"),button:$("account-button"),email:$("account-email"),message:$("account-message"),import:$("account-import"),login:$("google-login"),logout:$("account-logout"),conflict:$("account-conflict")};
   const accountTable=()=>authClient.from("torto_account_state");
-  const guestHasData=()=>{const g=load();return !!(g.todos.length||g.sessionHistory.length||g.pauseHistory.length||g.task||g.tracking||g.focusMinutes!==25||g.breakMinutes!==5||g.longBreakMinutes!==15||g.longBreakAfter!==4||g.profile.name||g.profile.earned||g.profile.unlocked.length>1)};
+  const guestHasData=()=>{const g=load();return !!(g.todos.length||g.habits.length||g.sessionHistory.length||g.pauseHistory.length||g.task||g.tracking||g.focusMinutes!==25||g.breakMinutes!==5||g.longBreakMinutes!==15||g.longBreakAfter!==4||g.profile.name||g.profile.earned||g.profile.unlocked.length>1)};
   function accountLabel(message,error=false){cloudLabel(message,error);if(accountUser)accountUi.message.textContent=message}
   function updateAccountUi(){
     const signed=!!accountUser;
@@ -1554,7 +1739,7 @@
   $("auth-gate-logout").addEventListener("click",signOut);
   $("auth-retry").addEventListener("click",bootstrap);
   accountUi.import.addEventListener("click",()=>{
-    if(!accountUser||accountExists||accountDirty||accountConflict||!confirm("Copy this browser's guest tasks, history and timer settings into your Google account?"))return;
+    if(!accountUser||accountExists||accountDirty||accountConflict||!confirm("Copy this browser's guest tasks, habits, history and timer settings into your account?"))return;
     state=load();ui.task.value=state.task;save();updateAccountUi();render();
   });
   $("account-use-cloud").addEventListener("click",()=>{
