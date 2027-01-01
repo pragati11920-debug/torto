@@ -242,6 +242,13 @@
     .pause-dialog-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:22px}
     .pause-dialog-actions .timer-control{min-height:43px;min-width:0;padding:10px 15px;font-size:13px}
     .pause-end-link{border:0;background:transparent;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:12px 0 0}
+    .early-end-info{border:var(--line);background:#e8e8e6;padding:11px 13px;margin-bottom:15px;font-size:13px;line-height:1.45}
+    .early-end-list{list-style:none;margin:0;padding:0;max-height:345px;overflow:auto}
+    .early-end-row{padding:12px 14px;border-bottom:1px solid #ddd;display:grid;gap:6px}.early-end-row:last-child{border-bottom:0}
+    .early-end-row strong{font-size:14px;overflow-wrap:anywhere}.early-end-reason{font-size:13px;line-height:1.4;background:#ececea;border-left:3px solid var(--ink);padding:8px 9px;margin:0;overflow-wrap:anywhere}
+    .early-end-meta{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;line-height:1.45;color:#555;overflow-wrap:anywhere}
+    .early-end-summary{display:flex;flex-wrap:wrap;gap:6px;padding:11px 14px;border-bottom:1px solid #ddd}
+    .early-end-chip{border:1px solid var(--ink);background:#eee;font-size:11px;font-weight:800;padding:6px 8px;overflow-wrap:anywhere;max-width:100%}
     @media(max-width:520px){.session-clock{font-size:clamp(63px,17vw,100px)}.session-clock.long{font-size:clamp(42px,12vw,70px)}.session-pause{margin-top:32px}.pause-body{padding:20px}}
 
   
@@ -727,6 +734,7 @@
             <section class="progress-panel" aria-labelledby="recent-title"><div class="progress-panel-title"><h2 id="recent-title">Recent sessions</h2></div><ul class="session-list" id="recent-sessions"></ul><div class="progress-empty" id="sessions-empty">No focus sessions logged yet. <a href="#focus">Start a Shell Mode session ↗</a></div></section>
             <section class="progress-panel" aria-labelledby="pauses-title"><div class="progress-panel-title"><h2 id="pauses-title">Pause breakdown</h2><span id="pause-breakdown-total">By frequency</span></div><ul class="pause-list" id="pause-reasons"></ul><div class="progress-empty" id="pauses-empty">No pauses logged in this period.</div></section>
           </div>
+          <section class="progress-panel" aria-labelledby="early-end-title"><div class="progress-panel-title"><h2 id="early-end-title">Ended early</h2><span id="early-end-total">0 sessions</span></div><div class="early-end-summary" id="early-end-summary" hidden></div><ul class="early-end-list" id="early-end-list"></ul><div id="early-end-empty" class="progress-empty">No early-ended focus timers logged in this period.</div><p class="task-audit-note">Reasons are private. Breaks and normal stopwatch stops are excluded.</p></section>
         </div>
         <div class="window-footer progress-foot"><span>Based on your saved Shell Mode history.</span><span>Latest 100 sessions and pauses</span></div>
       </section>
@@ -780,7 +788,19 @@
     </form>
   </dialog>
 
-<dialog id="task-change-dialog" class="task-change-dialog" aria-labelledby="task-change-heading">
+<dialog id="early-end-dialog" class="pause-dialog" aria-labelledby="early-end-heading">
+   <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">shell-mode / end-early.log</div><div class="window-lines"></div></div>
+   <form id="early-end-form" class="pause-body">
+     <h2 id="early-end-heading">Ending focus early?</h2><p>Your timer continues until you confirm. Your reason will be saved separately in Progress.</p>
+     <div class="early-end-info" id="early-end-preview">Focus session</div>
+     <label for="early-end-reason">What's the reason?
+       <select id="early-end-reason" required><option value="" disabled selected>Select a reason</option><option>Unexpected interruption</option><option>Task finished early</option><option>Feeling tired or unwell</option><option>Lost focus</option><option>Need to change priorities</option><option>Technical issue</option><option value="custom">+ Write a custom reason</option></select>
+     </label>
+     <label for="early-end-custom" id="early-end-custom-label" hidden>Custom reason<input id="early-end-custom" maxlength="160" placeholder="Enter your reason…" autocomplete="off"></label>
+     <div class="pause-dialog-actions"><button id="early-end-submit" class="timer-control start" type="submit" disabled>Confirm end</button><button id="early-end-cancel" class="timer-control" type="button">Keep going</button></div>
+   </form>
+ </dialog>
+ <dialog id="task-change-dialog" class="task-change-dialog" aria-labelledby="task-change-heading">
    <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / task-review.log</div><div class="window-lines"></div></div>
    <form id="task-change-form" class="task-change-body">
      <h2 id="task-change-heading">Review this change</h2><p id="task-change-intro"></p>
@@ -858,7 +878,7 @@
     if(availablePoints(profile)<avatar.cost)return "insufficient";
     profile.unlocked.push(id);profile.avatar=id;return "purchased";
   }
-  const fresh = () => ({version:1,profile:freshProfile(),focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],totalFocusMs:0,todos:[],todoChanges:[],habits:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
+  const fresh = () => ({version:1,profile:freshProfile(),focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],earlyEndHistory:[],totalFocusMs:0,todos:[],todoChanges:[],habits:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
   const isNum = n => Number.isFinite(n) && n >= 0;
   const bounded = (n,min,max,fallback) => Number.isInteger(n) && n>=min && n<=max ? n : fallback;
   const cleanTodoTime=value=>typeof value==="string"&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)?value:"";
@@ -896,6 +916,15 @@
     }
     return result;
   }
+  function restoreEarlyEnds(raw){
+    if(!Array.isArray(raw))return [];
+    const seen=new Set(),result=[];
+    for(const x of raw){
+      if(!x||typeof x.id!=="string"||seen.has(x.id)||typeof x.reason!=="string"||!x.reason.trim()||!isNum(x.endedAt)||x.endedAt>8640000000000000||!isNum(x.plannedMs)||!isNum(x.activeMs)||x.plannedMs<=0)continue;
+      seen.add(x.id);result.push({id:x.id.slice(0,120),reason:x.reason.trim().slice(0,160),task:typeof x.task==="string"?x.task.slice(0,200):"",endedAt:x.endedAt,plannedMs:x.plannedMs,activeMs:Math.min(x.activeMs,x.plannedMs)});
+    }
+    return result.slice(-200);
+  }
   function load(snapshot){
     const d=fresh();
     try{
@@ -916,6 +945,7 @@
       d.customReasons=Array.isArray(s.customReasons)?s.customReasons.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.slice(0,100)).slice(0,20):[];
       d.pauseHistory=Array.isArray(s.pauseHistory)?s.pauseHistory.filter(x=>x&&typeof x.reason==="string"&&isNum(x.startedAt)&&isNum(x.resumeAt)&&!["break","long-break"].includes(x.phase)).slice(-100):[];
       d.sessionHistory=Array.isArray(s.sessionHistory)?s.sessionHistory.filter(x=>x&&typeof x.id==="string"&&isNum(x.activeMs)&&isNum(x.endedAt)&&!(x.mode==="pomodoro"&&["break","long-break"].includes(x.phase))).slice(-100):[];
+      d.earlyEndHistory=restoreEarlyEnds(s.earlyEndHistory);
       d.totalFocusMs=Math.max(isNum(s.totalFocusMs)?s.totalFocusMs:0,totalFocusFromHistory(d.sessionHistory));
       d.profile=restoreProfile(s.profile,d.sessionHistory);
       d.todos=Array.isArray(s.todos)?s.todos.filter(t=>t&&typeof t.id==="string"&&typeof t.text==="string"&&t.text.trim()&&typeof t.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t=>({id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,time:cleanTodoTime(t.time),endTime:cleanTodoTime(t.endTime),done:t.done===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null})):[];
@@ -1120,6 +1150,7 @@
   function render(){
     if(!bootReady)return;
     const now=Date.now();checkCompletion(now);
+    if(earlyUi.dialog.open){if(!canEndFocusEarly(now)||earlySessionId!==(state.tracking?.id||null))closeEarlyEndDialog();else updateEarlyPreview()}
     const pom=state.mode==="pomodoro",p=state.pomodoro,w=state.stopwatch;
     const status=pom?p.status:w.status;
     const phaseName=p.phase==="focus"?"Focus":p.phase==="long-break"?"Long break":"Short break";
@@ -1212,16 +1243,25 @@
   miniBreak.pause.addEventListener("click",toggleBreakPause);
   miniBreak.restore.addEventListener("click",restoreBreak);
   miniBreak.end.addEventListener("click",endBreak);
-  function reset(){
+  function canEndFocusEarly(now=Date.now()){
+    const p=state.pomodoro;return state.mode==="pomodoro"&&p.phase==="focus"&&(p.status==="running"||p.status==="paused")&&remaining(now)>0;
+  }
+  function resetTimerNow(now=Date.now(),nextPhase=null){
     const t=state.mode==="pomodoro"?state.pomodoro:state.stopwatch;
-    if(t.status==="running"||t.status==="paused")recordSession("ended");
+    if(t.status==="running"||t.status==="paused")recordSession("ended",now);
     state.tracking=null;state.pause=null;
-    if(state.mode==="pomodoro")state.pomodoro=newPomodoro(state.pomodoro.phase);
+    if(state.mode==="pomodoro")state.pomodoro=newPomodoro(nextPhase||state.pomodoro.phase);
     else state.stopwatch={elapsed:0,startedAt:null,status:"idle"};
     save();render();
   }
+  function reset(){
+    const now=Date.now();checkCompletion(now);
+    if(canEndFocusEarly(now)){openEarlyEndDialog();return}
+    resetTimerNow(now);
+  }
   function selectPhase(phase){
     if(active()||state.pomodoro.phase===phase)return;
+    if(canEndFocusEarly()){openEarlyEndDialog(phase);return}
     if(state.pomodoro.status==="paused")recordSession("ended");state.tracking=null;state.pomodoro=newPomodoro(phase);save();render();
   }
   function nextPhase(){
@@ -1258,6 +1298,31 @@
     state.pauseHistory.push({...state.pause});state.pauseHistory=state.pauseHistory.slice(-100);
     if(custom&&!presets.includes(reason)&&!state.customReasons.includes(reason)){state.customReasons.unshift(reason);state.customReasons=state.customReasons.slice(0,20)}
     closePauseDialog();save();render();
+  });
+  const earlyUi={dialog:$("early-end-dialog"),form:$("early-end-form"),reason:$("early-end-reason"),custom:$("early-end-custom"),customLabel:$("early-end-custom-label"),submit:$("early-end-submit"),preview:$("early-end-preview")};
+  let earlyTarget=null,earlySessionId=null,earlyOwner=null;
+  function earlyReason(){return (earlyUi.reason.value==="custom"?earlyUi.custom.value:earlyUi.reason.value).trim().slice(0,160)}
+  function refreshEarlyControls(){
+    const custom=earlyUi.reason.value==="custom";earlyUi.customLabel.hidden=!custom;earlyUi.custom.required=custom;earlyUi.submit.disabled=!earlyReason();
+  }
+  function closeEarlyEndDialog(){if(earlyUi.dialog.open)earlyUi.dialog.close()}
+  function openEarlyEndDialog(nextPhase=null){
+    if(!canEndFocusEarly()||earlyUi.dialog.open)return;
+    closePauseDialog();earlyTarget=nextPhase;earlySessionId=state.tracking?.id||null;earlyOwner=accountUser?.id||null;earlyUi.form.reset();refreshEarlyControls();
+    updateEarlyPreview();earlyUi.dialog.showModal();earlyUi.reason.focus();
+  }
+  function updateEarlyPreview(){const p=state.pomodoro;set(earlyUi.preview,(state.tracking?.task||state.task||"Focus session")+" · "+fmt(Math.max(0,p.duration-remaining()),true)+" focused / "+fmt(p.duration,true)+" planned")}
+  earlyUi.reason.addEventListener("change",()=>{refreshEarlyControls();if(earlyUi.reason.value==="custom")earlyUi.custom.focus()});
+  earlyUi.custom.addEventListener("input",refreshEarlyControls);
+  $("early-end-cancel").addEventListener("click",closeEarlyEndDialog);
+  earlyUi.dialog.addEventListener("close",()=>{earlyTarget=null;earlySessionId=null;earlyOwner=null;earlyUi.form.reset();refreshEarlyControls()});
+  earlyUi.form.addEventListener("submit",e=>{
+    e.preventDefault();const reason=earlyReason(),now=Date.now();if(!reason)return;
+    checkCompletion(now);
+    if(!canEndFocusEarly(now)||earlySessionId!==(state.tracking?.id||null)||earlyOwner!==(accountUser?.id||null)){closeEarlyEndDialog();render();return}
+    const p=state.pomodoro,target=earlyTarget,tracking=state.tracking;
+    const log={id:tracking?.id||String(now)+"-"+Math.random().toString(36).slice(2),reason,task:tracking?.task??state.task,endedAt:now,plannedMs:p.duration,activeMs:Math.max(0,p.duration-remaining(now))};
+    state.earlyEndHistory=[...state.earlyEndHistory,log].slice(-200);closeEarlyEndDialog();resetTimerNow(now,target);
   });
   function endSession(){
     closePauseDialog();reset();
@@ -1573,17 +1638,27 @@
     }
   }
 
+  function renderEarlyEndHistory(keys){
+    const logs=state.earlyEndHistory.filter(x=>keys.includes(dayKey(new Date(x.endedAt)))).sort((a,b)=>b.endedAt-a.endedAt),list=$("early-end-list"),summary=$("early-end-summary"),groups=new Map();
+    set($("early-end-total"),logs.length+(logs.length===1?" session":" sessions"));$("early-end-empty").hidden=logs.length>0;list.replaceChildren();summary.replaceChildren();summary.hidden=logs.length===0;
+    for(const x of logs){
+      const name=x.reason.trim().replace(/\s+/g," "),key=name.toLowerCase(),entry=groups.get(key)||{reason:name,count:0};entry.count++;groups.set(key,entry);
+      const row=node("li","early-end-row"),when=new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeStyle:"short"}).format(new Date(x.endedAt));
+      row.append(node("strong","",x.task||"Untitled focus session"),node("span","early-end-meta",when+" · "+timeText(x.activeMs,true)+" focused / "+timeText(x.plannedMs)+" planned · "+timeText(Math.max(0,x.plannedMs-x.activeMs),true)+" left"),node("p","early-end-reason","Reason: "+x.reason));list.append(row);
+    }
+    for(const entry of [...groups.values()].sort((a,b)=>b.count-a.count)){summary.append(node("span","early-end-chip",entry.reason+" · "+Math.round(entry.count/logs.length*100)+"%"))}
+  }
   function renderProgress(){
     if(progressUi.view.hidden)return;
     const all=state.sessionHistory.filter(loggedFocusSession);
     const pauses=state.pauseHistory.filter(x=>x&&Number.isFinite(x.startedAt)&&typeof x.reason==="string"&&!["break","long-break"].includes(x.phase));
     const now=new Date(),today=dayKey(now);
-    const stamp=[period,today,state.sessionHistory.length,state.sessionHistory.at(-1)?.id,state.pauseHistory.length,state.pauseHistory.at(-1)?.startedAt].join("|");
+    const stamp=[period,today,state.sessionHistory.length,state.sessionHistory.at(-1)?.id,state.pauseHistory.length,state.pauseHistory.at(-1)?.startedAt,state.earlyEndHistory.length,state.earlyEndHistory.at(-1)?.id].join("|");
     if(progressStateRef===state&&progressTodosRef===state.todos&&stamp===progressStamp)return;
     progressStateRef=state;progressTodosRef=state.todos;progressStamp=stamp;
     const days=Array.from({length:period},(_,i)=>daysAgo(period-1-i,now));
     const keys=days.map(dayKey),first=keys[0];
-    renderTodoProgress(keys);renderTodoAudit();
+    renderTodoProgress(keys);renderTodoAudit();renderEarlyEndHistory(keys);
     const sessions=all.filter(s=>{const key=dayKey(new Date(s.endedAt));return key>=first&&key<=today});
     const selectedPauses=pauses.filter(p=>{const key=dayKey(new Date(p.startedAt));return key>=first&&key<=today});
     const totals=new Map(keys.map(k=>[k,0]));
@@ -1922,7 +1997,7 @@
 
   const accountUi={dialog:$("account-dialog"),button:$("account-button"),email:$("account-email"),message:$("account-message"),import:$("account-import"),login:$("google-login"),logout:$("account-logout"),conflict:$("account-conflict")};
   const accountTable=()=>authClient.from("torto_account_state");
-  const guestHasData=()=>{const g=load();return !!(g.todos.length||g.todoChanges.length||g.habits.length||g.totalFocusMs||g.sessionHistory.length||g.pauseHistory.length||g.task||g.tracking||g.focusMinutes!==25||g.breakMinutes!==5||g.longBreakMinutes!==15||g.longBreakAfter!==4||g.profile.name||g.profile.earned||g.profile.unlocked.length>1)};
+  const guestHasData=()=>{const g=load();return !!(g.todos.length||g.todoChanges.length||g.habits.length||g.totalFocusMs||g.sessionHistory.length||g.earlyEndHistory.length||g.pauseHistory.length||g.task||g.tracking||g.focusMinutes!==25||g.breakMinutes!==5||g.longBreakMinutes!==15||g.longBreakAfter!==4||g.profile.name||g.profile.earned||g.profile.unlocked.length>1)};
   function accountLabel(message,error=false){cloudLabel(message,error);if(accountUser)accountUi.message.textContent=message}
   function updateAccountUi(){
     const signed=!!accountUser;
