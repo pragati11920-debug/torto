@@ -7,6 +7,8 @@
   <meta name="description" content="Torto — your daily focus, tasks and habits in one notebook.">
   <title>The Daily Shell — Torto</title>
   <link rel="icon" type="image/png" href="/torto-logo.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <style>
     :root{--ink:#151515;--paper:#fafaf8;--chrome:#c8c8c8;--line:2px solid var(--ink);--shadow:6px 6px 0 var(--ink)}
     *{box-sizing:border-box}
@@ -605,6 +607,21 @@
       .sidebar-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;justify-items:stretch}.sidebar-links .side-link{min-height:37px}.sidebar-collapsed .sidebar-links{display:flex;flex-direction:row;gap:6px;flex-wrap:wrap}
     }
     @media(prefers-reduced-motion:reduce){.daily-meter-fill{transition:none}}
+    /* Study planning, review and private data tools */
+    .road-window{max-width:1080px}.road-content{padding:clamp(17px,3.5vw,36px);min-width:0}
+    .road-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:22px}.road-heading h1{font-size:clamp(34px,5vw,55px);letter-spacing:-.065em;line-height:1;font-weight:900;margin:0}
+    .road-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+    .road-panel-body{padding:14px;min-width:0}.road-form{display:grid;gap:10px;margin:0 0 12px}.road-inline{display:flex;align-items:end;gap:8px;flex-wrap:wrap}
+    .road-form label,.road-inline label,.study-focus-category label{display:grid;gap:5px;min-width:0;font-size:12px;font-weight:800;color:var(--ink)}
+    .road-inline>label{flex:1 1 110px}.road-inline>input{flex:1 1 125px}.road-form input:not([type=checkbox]),.road-form select,.road-inline>input,.study-focus-category select{min-width:0;width:100%;min-height:39px;padding:8px;border:var(--line);border-radius:0;background:white;font:inherit;font-size:13px}
+    .road-form .todo-time-combo{width:100%}.road-form .todo-time-combo input.todo-time-input{border:0;flex:1;width:100%;min-width:0}.road-button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 11px;border:var(--line);background:var(--chrome);font-size:12px;font-weight:800;text-decoration:none;color:var(--ink);cursor:pointer;align-self:start}.road-button:hover{background:#eee}
+    .road-weekdays{border:1px solid #aaa;padding:9px;display:flex;flex-wrap:wrap;gap:10px;min-width:0}.road-weekdays legend{font-size:12px;font-weight:800}.road-weekdays label{display:flex;align-items:center;font-weight:700;gap:4px}.road-weekdays input{accent-color:var(--ink)}
+    .road-list{list-style:none;padding:0;margin:10px 0 0}.road-list li{padding:10px 0;border-top:1px solid #ddd;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.road-list li>div{flex:1;min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}.road-list li strong{font-size:14px}.road-list li small,.road-hint,.road-empty,.road-feedback{font-size:12px;line-height:1.45;color:#555;margin:8px 0}
+    .road-feedback{font-weight:800;color:var(--ink)}.road-goal-strip{border:var(--line);background:white;box-shadow:3px 3px 0 var(--ink);padding:11px 13px;margin-bottom:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}.road-goal-strip>div:first-child{flex:1;display:grid;gap:5px}.road-goal-strip span{font:700 12px ui-monospace,monospace;color:#555}.road-goal-strip .daily-meter{flex:1 1 130px;height:14px}.road-text-link,.study-focus-category a{font-size:12px;font-weight:800;text-underline-offset:3px;white-space:nowrap}
+    .study-focus-category{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}.study-focus-category select{width:auto;flex:1;max-width:340px}.road-nav{display:flex;gap:4px}.road-nav button{border:1px solid var(--ink);background:white;font-size:12px;font-weight:700;padding:5px 9px}
+    .road-date{font:700 12px ui-monospace,monospace;color:#555;margin:0 0 12px}.road-review-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-bottom:16px}.road-metric{border:1px solid var(--ink);padding:12px;background:#f2f2ef;min-width:0}.road-metric span{display:block;font-size:12px;color:#444;font-weight:700}.road-metric strong{display:block;font:900 24px ui-monospace,monospace;margin-top:5px;overflow-wrap:anywhere}.road-panel-body h3{font-size:14px;margin:5px 0 9px}.road-bars{display:grid;gap:9px}.road-bar-row{display:grid;gap:4px}.road-bar-label{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;overflow-wrap:anywhere}.road-bar-track{height:8px;background:#eee;border:1px solid #aaa}.road-bar-track i{display:block;background:var(--ink);height:100%}.road-highlights{display:grid;gap:6px;margin:0 0 14px;font-size:13px}.road-data-actions{align-items:center}.road-data-actions .road-button{min-height:36px}
+    .road-challenge{border:1px solid var(--ink);padding:11px;margin-top:9px;display:grid;gap:8px}.road-challenge h3{margin:0;font-size:15px}.road-challenge p{margin:0;font-size:12px}.road-challenge .road-inline{justify-content:flex-start}
+    @media(max-width:720px){.road-content{padding:16px 12px}.road-panel-body{padding:11px}.road-review-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.road-two{grid-template-columns:1fr}.road-form .road-inline{align-items:end}.road-form .todo-time-combo{width:100%}}
     /* Weekly planner */
     .weekly-window{max-width:1180px}
     .weekly-content{padding:clamp(17px,3.5vw,36px);min-width:0}
@@ -702,8 +719,10 @@
       <a class="side-link" id="focus-nav" href="#focus" aria-label="Shell Mode (Focus timer)" title="Shell Mode"><span class="side-glyph" aria-hidden="true">◷</span><span class="side-text">Shell Mode</span></a>
       <a class="side-link" id="todo-nav" href="#todos" aria-label="To-dos" title="To-dos"><span class="side-glyph" aria-hidden="true">☑</span><span class="side-text">To-dos</span></a>
       <a class="side-link" id="weekly-nav" href="#weekly" aria-label="Weekly Planner" title="Weekly Planner"><span class="side-glyph" aria-hidden="true">▤</span><span class="side-text">Weekly Planner</span></a>
+      <a class="side-link" id="study-nav" href="#study" aria-label="Study plan" title="Study plan"><span class="side-glyph" aria-hidden="true">▧</span><span class="side-text">Study Plan</span></a>
       <a class="side-link" id="habit-nav" href="#habits" aria-label="Habits" title="Habits"><span class="side-glyph" aria-hidden="true">▦</span><span class="side-text">Habits</span></a>
       <a class="side-link" id="progress-nav" href="#progress" aria-label="Progress" title="Progress"><span class="side-glyph" aria-hidden="true">▥</span><span class="side-text">Progress</span></a>
+      <a class="side-link" id="review-nav" href="#review" aria-label="Review" title="Review"><span class="side-glyph" aria-hidden="true">◫</span><span class="side-text">Review</span></a>
       <a class="side-link" id="friends-nav" href="#friends" aria-label="Friends" title="Friends"><span class="side-glyph" aria-hidden="true">♧</span><span class="side-text">Friends</span></a>
       <a class="side-link" id="profile-nav" href="#profile" aria-label="Profile and avatars" title="Profile & avatars"><span class="side-glyph" aria-hidden="true">♙</span><span class="side-text">Profile</span></a>
       </div>
@@ -764,7 +783,7 @@
             <button class="utility" id="mode-toggle" type="button">Use stopwatch ↗</button>
           </div>
           <form id="settings-panel" class="settings-panel" hidden>
-            <div class="settings-fields"><label for="focus-minutes">Focus time (min)<input id="focus-minutes" type="number" min="1" max="180" step="1" required value="25"></label><label for="break-minutes">Short break (min)<input id="break-minutes" type="number" min="1" max="60" step="1" required value="5"></label><label for="long-break-minutes">Long break (min)<input id="long-break-minutes" type="number" min="1" max="180" step="1" required value="15"></label><label for="long-break-after">Long break after (sessions)<input id="long-break-after" type="number" min="1" max="20" step="1" required value="4"></label><label for="daily-focus-goal-hours">Daily focus goal (hours)<input id="daily-focus-goal-hours" type="number" min="0" max="24" step="0.25" placeholder="4" inputmode="decimal" aria-describedby="daily-focus-goal-help"><small class="daily-goal-settings-hint" id="daily-focus-goal-help">0 or blank clears the goal.</small></label></div>
+            <div class="settings-fields"><label for="focus-minutes">Focus time (min)<input id="focus-minutes" type="number" min="1" max="180" step="1" required value="25"></label><label for="break-minutes">Short break (min)<input id="break-minutes" type="number" min="1" max="60" step="1" required value="5"></label><label for="long-break-minutes">Long break (min)<input id="long-break-minutes" type="number" min="1" max="180" step="1" required value="15"></label><label for="long-break-after">Long break after (sessions)<input id="long-break-after" type="number" min="1" max="20" step="1" required value="4"></label><label for="daily-focus-goal-hours">Daily focus goal (hours)<input id="daily-focus-goal-hours" type="number" min="0" max="24" step="0.25" placeholder="4" inputmode="decimal" aria-describedby="daily-focus-goal-help"><small class="daily-goal-settings-hint" id="daily-focus-goal-help">0 or blank clears the goal.</small></label><label for="weekly-focus-goal-hours">Weekly focus goal (hours)<input id="weekly-focus-goal-hours" type="number" min="0" max="168" step="0.25" placeholder="20" inputmode="decimal"><small class="daily-goal-settings-hint">Monday to Sunday. 0 clears goal.</small></label></div>
             <div class="sound-settings">
               <label id="timer-sound-label">Timer sound</label>
               <div class="sound-row"><button type="button" id="timer-sound" aria-label="Listen to bamboo chimes"><span>Bamboo chimes</span><span aria-hidden="true">▶</span></button></div>
@@ -789,6 +808,7 @@
           </div>
           <div class="task-panel">
             <label class="task-label" for="session-task">What are you working on?</label>
+            <div class="study-focus-category"><label for="focus-subject">Subject / project</label><select id="focus-subject"><option value="">Uncategorized</option></select><a href="#study">Manage ↗</a></div>
             <div class="task-row"><input class="task-field" id="session-task" type="text" maxlength="200" placeholder="e.g. Revise DBMS unit 1" autocomplete="off"><button class="small-button" id="clear-task" type="button">Clear</button></div>
           </div>
         </div>
@@ -834,6 +854,7 @@
             <div><span>Scheduled time</span><strong id="weekly-time">0m</strong></div>
             <div class="weekly-overview-progress"><span id="weekly-percent">0% complete</span><div class="daily-meter" id="weekly-meter" role="progressbar" aria-label="Weekly task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="daily-meter-fill" id="weekly-fill"></div></div><small id="weekly-archive-count" hidden></small></div>
           </div>
+          <section class="road-goal-strip" aria-label="Weekly focus goal"><div><strong>Focus this week</strong><span id="weekly-focus-status">0m · No goal set</span></div><div class="daily-meter" id="weekly-focus-meter" role="progressbar" aria-label="Weekly focus goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div class="daily-meter-fill" id="weekly-focus-fill"></div></div><a class="road-text-link" href="#focus">Set goal in Shell Mode ↗</a></section>
           <section class="weekly-compose" aria-labelledby="weekly-compose-title">
             <div class="weekly-panel-title"><h2 id="weekly-compose-title">Plan a task</h2></div>
             <form class="todo-add weekly-add" id="weekly-form">
@@ -850,6 +871,40 @@
         <div class="window-footer"><span>Tasks sync with your daily checklist.</span><span class="cloud-status" id="weekly-cloud-status" role="status">Connecting to cloud…</span></div>
       </section>
 
+      <section class="window road-window" id="study-view" aria-labelledby="study-title" hidden>
+        <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / study-plan</div><div class="window-lines"></div></div>
+        <div class="road-content"><header class="road-heading"><h1 id="study-title">Study Plan</h1><a class="road-button" href="#weekly">Weekly planner ↗</a></header>
+          <div class="road-two">
+            <section class="progress-panel"><div class="progress-panel-title"><h2>Subjects & projects</h2></div><div class="road-panel-body">
+              <form id="subject-form" class="road-inline"><label class="sr-only" for="subject-name">Subject or project</label><input id="subject-name" maxlength="40" required placeholder="e.g. DBMS"><button class="road-button" type="submit">+ Add</button></form>
+              <ul class="road-list" id="subject-list"></ul><p class="road-empty" id="subject-empty">Add a subject to categorize your focus sessions.</p>
+            </div></section>
+            <section class="progress-panel"><div class="progress-panel-title"><h2>Exam & deadline countdown</h2></div><div class="road-panel-body">
+              <form id="deadline-form" class="road-form"><label>Title<input id="deadline-name" maxlength="100" required placeholder="e.g. DBMS exam"></label><div class="road-inline"><label>Type<select id="deadline-kind"><option value="exam">Exam</option><option value="deadline">Deadline</option></select></label><label>Date<input id="deadline-date" type="date" required min="1900-01-01" max="9999-12-31"></label></div><button class="road-button" type="submit">+ Add countdown</button></form>
+              <ul class="road-list" id="deadline-list"></ul><p class="road-empty" id="deadline-empty">No upcoming dates yet.</p>
+            </div></section>
+          </div>
+          <section class="progress-panel"><div class="progress-panel-title"><h2>Recurring tasks</h2></div><div class="road-panel-body">
+            <form id="recurrence-form" class="road-form"><label>Task<input id="recurrence-name" maxlength="160" required placeholder="e.g. Revise lecture notes"></label>
+              <fieldset class="road-weekdays"><legend>Repeat on</legend><label><input type="checkbox" value="1" name="rec-day"> Mon</label><label><input type="checkbox" value="2" name="rec-day"> Tue</label><label><input type="checkbox" value="3" name="rec-day"> Wed</label><label><input type="checkbox" value="4" name="rec-day"> Thu</label><label><input type="checkbox" value="5" name="rec-day"> Fri</label><label><input type="checkbox" value="6" name="rec-day"> Sat</label><label><input type="checkbox" value="0" name="rec-day"> Sun</label></fieldset>
+              <div class="road-inline"><label>From (optional)<input class="todo-time-input" id="recurrence-from" placeholder="1pm" maxlength="12"></label><label>To (optional)<input class="todo-time-input" id="recurrence-to" placeholder="2pm" maxlength="12"></label><button class="road-button" type="submit">+ Repeat</button></div>
+            </form><p class="road-hint">Upcoming occurrences are added to your checklist when you open Torto. Pausing a rule keeps already planned tasks.</p>
+            <ul class="road-list" id="recurrence-list"></ul><p class="road-empty" id="recurrence-empty">No recurring tasks.</p>
+          </div></section>
+          <p id="study-feedback" class="road-feedback" role="status" hidden></p>
+        </div><div class="window-footer"><span>Plans sync with your account.</span><span class="cloud-status" id="study-cloud-status">Connecting to cloud…</span></div>
+      </section>
+      <section class="window road-window" id="review-view" aria-labelledby="review-title" hidden>
+        <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / reflection</div><div class="window-lines"></div></div>
+        <div class="road-content"><header class="road-heading"><h1 id="review-title">Review</h1><a class="road-button" href="#progress">Full progress ↗</a></header>
+          <section class="progress-panel"><div class="progress-panel-title"><h2>Reality Check</h2><div class="road-nav"><button type="button" id="review-prev-week" aria-label="Previous review week">‹</button><button type="button" id="review-current-week">This week</button><button type="button" id="review-next-week" aria-label="Next review week">›</button></div></div>
+            <div class="road-panel-body"><p class="road-date" id="review-week-range"></p><div class="road-review-metrics" id="review-week-metrics"></div><div class="road-two"><div><h3>Focus by subject</h3><div id="review-subjects"></div></div><div><h3>Why sessions paused</h3><div id="review-distractions"></div></div></div></div>
+          </section>
+          <section class="progress-panel"><div class="progress-panel-title"><h2>Torto Wrapped</h2><div class="road-nav"><button type="button" id="review-prev-month" aria-label="Previous month">‹</button><button type="button" id="review-current-month">This month</button><button type="button" id="review-next-month" aria-label="Next month">›</button></div></div>
+          <div class="road-panel-body"><p class="road-date" id="review-month-label"></p><div class="road-review-metrics" id="review-month-metrics"></div><div id="review-highlights" class="road-highlights"></div><button class="road-button" id="wrapped-download" type="button">Download share card</button></div></section>
+          <p class="road-hint">Reports use retained session and activity records. Older records that were previously trimmed may not be available.</p>
+        </div><div class="window-footer"><span>Private reflection · no penalties</span></div>
+      </section>
       <section class="window habit-window" id="habit-view" aria-labelledby="habit-title" hidden>
         <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / habits.log</div><div class="window-lines"></div></div>
         <div class="habit-content">
@@ -896,6 +951,11 @@
                 </form></div></section>
               </div>
               <section class="friends-panel" aria-labelledby="friends-requests-title"><div class="progress-panel-title"><h2 id="friends-requests-title">Friend requests</h2><span id="friends-request-count">0</span></div><ul class="friends-list" id="friends-requests"></ul><div id="friends-requests-empty" class="friends-empty">No pending requests.</div></section>
+              <section class="friends-panel" aria-labelledby="challenge-title"><div class="progress-panel-title"><h2 id="challenge-title">Friend challenges</h2><button class="friends-button" id="challenge-refresh" type="button">Refresh</button></div><div class="friends-panel-body">
+                <p>Invite an accepted friend to a 7-day study goal. Each person chooses to join and shares only their challenge focus total.</p>
+                <form id="challenge-form" class="road-form"><div class="road-inline"><label>Friend<select id="challenge-friend" required><option value="">Choose a friend</option></select></label><label>Goal each (hours)<input id="challenge-hours" type="number" min="0.5" max="84" step="0.5" value="7" required></label></div><label>Challenge name<input id="challenge-name" maxlength="60" required placeholder="Study week"></label><button class="road-button" type="submit">Send challenge</button></form>
+                <p id="challenge-status" class="road-feedback" role="status" hidden></p><div id="challenge-list"></div>
+              </div></section>
               <section class="friends-panel" aria-labelledby="friends-list-title"><div class="progress-panel-title"><h2 id="friends-list-title">Your friends</h2><span id="friends-count">0 friends</span></div><ul class="friends-list" id="friends-list"></ul><div id="friends-list-empty" class="friends-empty">Add a friend using their code. Once they accept, their shared activity will appear here.</div></section>
             </div>
             <div id="friends-profile-view" hidden><div class="friends-display-title"><button id="friends-back" type="button" class="friends-button">← Back to friends</button><h2 id="friends-profile-name">Friend</h2></div><div id="friends-profile-content"></div></div>
@@ -910,6 +970,7 @@
             <div class="profile-identity"><canvas id="profile-avatar" class="profile-avatar-large" width="32" height="32" aria-label="Equipped avatar" role="img"></canvas><div class="profile-fields"><label for="profile-name">Your name</label><form id="profile-name-form" class="profile-name-form"><input id="profile-name" type="text" autocomplete="nickname" placeholder="Enter your name" maxlength="40"><button class="small-button" type="submit">Save</button></form><p class="profile-equipped" id="profile-equipped">Sproutback · Power 1</p></div></div>
             <div class="points-panel"><p class="points-label">Available points</p><p class="points-balance"><span id="profile-points">0</span> pts</p><p id="profile-earned">0 total earned</p><p>Earn 2 points per full minute of completed Pomodoro focus or stopped stopwatch study. Breaks and abandoned Pomodoros don't earn points.</p></div>
           </div>
+          <section class="progress-panel"><div class="progress-panel-title"><h2>Data & app settings</h2></div><div class="road-panel-body"><div class="road-inline road-data-actions"><button type="button" class="road-button" id="export-data">Export my data (JSON)</button><button type="button" class="road-button" id="export-backup">Download cloud backup</button><button type="button" class="road-button" id="install-app" hidden>Install Torto</button><button type="button" class="road-button" id="enable-reminders">Enable task reminders</button></div><p class="road-hint" id="data-options-hint">Install Torto from your browser's menu. Reminders work while Torto is open.</p><p id="data-feedback" class="road-feedback" role="status" hidden></p></div></section>
           <div class="avatar-shop-heading"><div><h2>Avatar shop</h2><p id="avatar-count">1 / 50 unlocked</p></div><label class="avatar-filter" for="avatar-filter">Show <select id="avatar-filter"><option value="all">All avatars</option><option value="owned">Unlocked</option><option value="Common">Common</option><option value="Rare">Rare</option><option value="Epic">Epic</option><option value="Legendary">Legendary</option><option value="Mythic">Mythic</option></select></label></div>
           <p class="profile-message" id="profile-message" role="status">Choose an avatar to equip or unlock.</p>
           <div id="avatar-grid" class="avatar-grid" aria-label="Avatar shop"></div>
@@ -1100,7 +1161,7 @@
     if(availablePoints(profile)<avatar.cost)return "insufficient";
     profile.unlocked.push(id);profile.avatar=id;return "purchased";
   }
-  const fresh = () => ({version:1,profile:freshProfile(),dailyFocusGoalMinutes:0,focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],earlyEndHistory:[],totalFocusMs:0,todos:[],todoChanges:[],habits:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
+  const fresh = () => ({version:1,profile:freshProfile(),dailyFocusGoalMinutes:0,weeklyFocusGoalMinutes:0,studyTags:[],focusTag:"",deadlines:[],recurringTasks:[],focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],earlyEndHistory:[],totalFocusMs:0,todos:[],todoChanges:[],habits:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
   const isNum = n => Number.isFinite(n) && n >= 0;
   const bounded = (n,min,max,fallback) => Number.isInteger(n) && n>=min && n<=max ? n : fallback;
   const cleanTodoTime=value=>typeof value==="string"&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)?value:"";
@@ -1153,6 +1214,11 @@
       const s=snapshot===undefined?JSON.parse(localStorage.getItem(KEY)):snapshot;
       if(!s||s.version!==1)return d;
       d.dailyFocusGoalMinutes=bounded(s.dailyFocusGoalMinutes,0,1440,0);
+      d.weeklyFocusGoalMinutes=bounded(s.weeklyFocusGoalMinutes,0,10080,0);
+      d.studyTags=[...new Set((Array.isArray(s.studyTags)?s.studyTags:[]).filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim().slice(0,40)))].slice(0,40);
+      d.focusTag=d.studyTags.includes(s.focusTag)?s.focusTag:"";
+      d.deadlines=(Array.isArray(s.deadlines)?s.deadlines:[]).filter(x=>x&&typeof x.id==="string"&&typeof x.name==="string"&&x.name.trim()&&habitValidDate(x.date)).slice(0,50).map(x=>({id:x.id.slice(0,80),name:x.name.slice(0,100),date:x.date,kind:x.kind==="exam"?"exam":"deadline"}));
+      d.recurringTasks=(Array.isArray(s.recurringTasks)?s.recurringTasks:[]).filter(x=>x&&typeof x.id==="string"&&typeof x.text==="string"&&x.text.trim()&&habitValidDate(x.start)&&Array.isArray(x.days)&&x.days.some(n=>Number.isInteger(n)&&n>=0&&n<=6)).slice(0,30).map(x=>({id:x.id.slice(0,60),text:x.text.slice(0,160),start:x.start,days:[...new Set(x.days.filter(n=>Number.isInteger(n)&&n>=0&&n<=6))],time:cleanTodoTime(x.time),endTime:cleanTodoTime(x.endTime),enabled:x.enabled!==false}));
       d.focusMinutes=bounded(s.focusMinutes,1,180,25);d.breakMinutes=bounded(s.breakMinutes,1,60,5);d.longBreakMinutes=bounded(s.longBreakMinutes,1,180,15);d.longBreakAfter=bounded(s.longBreakAfter,1,20,4);d.cycleCount=bounded(s.cycleCount,0,100000,0);
       d.mode=s.mode==="stopwatch"?"stopwatch":"pomodoro";d.task=typeof s.task==="string"?s.task.slice(0,200):"";
       const p=s.pomodoro;
@@ -1174,7 +1240,7 @@
       d.todos=Array.isArray(s.todos)?s.todos.filter(t=>t&&typeof t.id==="string"&&typeof t.text==="string"&&t.text.trim()&&typeof t.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t=>({id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,time:cleanTodoTime(t.time),endTime:cleanTodoTime(t.endTime),done:t.done===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null})):[];
       d.todoChanges=restoreTodoChanges(s.todoChanges);
       d.habits=restoreHabits(s.habits);
-      if(s.tracking&&typeof s.tracking.id==="string"&&isNum(s.tracking.startedAt)&&["pomodoro","stopwatch"].includes(s.tracking.mode)){d.tracking={id:s.tracking.id.slice(0,80),mode:s.tracking.mode,phase:["focus","break","long-break"].includes(s.tracking.phase)?s.tracking.phase:"focus",task:typeof s.tracking.task==="string"?s.tracking.task.slice(0,200):"",startedAt:s.tracking.startedAt}}
+      if(s.tracking&&typeof s.tracking.id==="string"&&isNum(s.tracking.startedAt)&&["pomodoro","stopwatch"].includes(s.tracking.mode)){d.tracking={id:s.tracking.id.slice(0,80),mode:s.tracking.mode,phase:["focus","break","long-break"].includes(s.tracking.phase)?s.tracking.phase:"focus",task:typeof s.tracking.task==="string"?s.tracking.task.slice(0,200):"",tag:typeof s.tracking.tag==="string"?s.tracking.tag.slice(0,40):"",startedAt:s.tracking.startedAt}}
       const q=s.pause;
       if(q&&q.mode===d.mode&&typeof q.reason==="string"&&isNum(q.startedAt)&&isNum(q.resumeAt)&&q.resumeAt-q.startedAt>=60000&&q.resumeAt-q.startedAt<=300000&&((q.mode==="pomodoro"&&d.pomodoro.phase==="focus"&&d.pomodoro.status==="paused")||(q.mode==="stopwatch"&&d.stopwatch.status==="paused")))d.pause={mode:q.mode,phase:"focus",reason:q.reason.slice(0,100),startedAt:q.startedAt,resumeAt:q.resumeAt};
       if(d.mode==="pomodoro"&&d.pomodoro.phase!=="focus")d.tracking=null;
@@ -1267,7 +1333,7 @@
   try{if(!/^[0-9a-f]{64}$/.test(device||"")){device=randomHex();localPut(DEVICE_KEY,device)}}catch{device=null}
   let revision=Number(localGet(REV_KEY)||0),dirty=localGet(DIRTY_KEY)==="1";
   let cloudReady=false,cloudBusy=false,cloudTimer=null,cloudRetry=0;
-  const cloudLabel=(text,error=false)=>{for(const el of [cloudStatus,$("todo-cloud-status"),$("habit-cloud-status"),$("dashboard-cloud-status"),$("weekly-cloud-status")]){if(el){el.textContent=text;el.dataset.state=error?"error":"ok"}}};
+  const cloudLabel=(text,error=false)=>{for(const el of [cloudStatus,$("todo-cloud-status"),$("habit-cloud-status"),$("dashboard-cloud-status"),$("weekly-cloud-status"),$("study-cloud-status")]){if(el){el.textContent=text;el.dataset.state=error?"error":"ok"}}};
   const setDirty=value=>{dirty=value;localPut(DIRTY_KEY,value?"1":"0")};
   const scheduleSync=(delay=800)=>{if(!device)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(syncCloud,delay)};
   async function cloudRequest(body){
@@ -1342,7 +1408,7 @@
   }
   function beginTracking(now){
     if(state.tracking&&state.tracking.mode===state.mode)return;
-    state.tracking={id:typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():String(now)+"-"+Math.random().toString(36).slice(2),mode:state.mode,phase:state.mode==="pomodoro"?state.pomodoro.phase:"focus",task:state.task,startedAt:now};
+    state.tracking={id:typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():String(now)+"-"+Math.random().toString(36).slice(2),mode:state.mode,phase:state.mode==="pomodoro"?state.pomodoro.phase:"focus",task:state.task,tag:state.focusTag,startedAt:now};
   }
   let lastReward=null;
   function recordSession(status,now=Date.now(),mode=state.mode){
@@ -1350,7 +1416,7 @@
     const activeMs=mode==="pomodoro"?Math.max(0,p.duration-remaining(now)):elapsed(now);
     if(activeMs>0){
       const tracking=state.tracking;
-      const session={id:tracking?.id||String(now)+"-"+mode,mode,phase:mode==="pomodoro"?p.phase:"focus",task:tracking?.task??state.task,startedAt:tracking?.startedAt??Math.max(0,now-activeMs),endedAt:now,activeMs:Math.round(activeMs),status};
+      const session={id:tracking?.id||String(now)+"-"+mode,mode,phase:mode==="pomodoro"?p.phase:"focus",task:tracking?.task??state.task,tag:tracking?.tag??state.focusTag,startedAt:tracking?.startedAt??Math.max(0,now-activeMs),endedAt:now,activeMs:Math.round(activeMs),status};
       session.points=awardPoints(state.profile,session);if(session.points)lastReward={points:session.points,until:Date.now()+12000};
       state.totalFocusMs=Math.max(state.totalFocusMs||0,totalFocusFromHistory(state.sessionHistory))+session.activeMs;
       state.sessionHistory.push(session);
@@ -1372,7 +1438,7 @@
   }
   function render(){
     if(!bootReady)return;
-    const now=Date.now();checkCompletion(now);
+    const now=Date.now();checkCompletion(now);ensureRecurringDates(new Date(now));
     if(earlyUi.dialog.open){if(!canEndFocusEarly(now)||earlySessionId!==(state.tracking?.id||null))closeEarlyEndDialog();else updateEarlyPreview()}
     const pom=state.mode==="pomodoro",p=state.pomodoro,w=state.stopwatch;
     const status=pom?p.status:w.status;
@@ -1402,7 +1468,7 @@
     set(ui.status,lastReward&&now<lastReward.until?msg+" +"+lastReward.points+" pts earned!":msg);ui.dot.classList.toggle("running",status==="running");ui.dot.classList.toggle("finished",status==="finished");
     ui.clear.disabled=!state.task;
     set($("focus-total-time"),focusTotalText(state.totalFocusMs));
-    renderProgress();renderTodos();renderProfile();renderHabits();renderDailyDashboard(new Date(now));renderWeeklyPlanner(new Date(now));
+    renderProgress();renderTodos();renderProfile();renderHabits();renderDailyDashboard(new Date(now));renderWeeklyPlanner(new Date(now));renderRoadmap(new Date(now));
     if(!isBreak()||p.status==="idle")breakMinimized=false;
     const breakActive=breakInProgress(),visible=active()&&!(breakActive&&breakMinimized),wasVisible=!overlay.screen.hidden;
     const miniVisible=isBreak()&&breakMinimized&&(breakActive||p.status==="finished");
@@ -1556,16 +1622,17 @@
   $("end-paused-session").addEventListener("click",endSession);
   function toggleSettings(open){
     ui.settings.hidden=!open;ui.settingsToggle.setAttribute("aria-expanded",String(open));stopSound();
-    if(open){ui.focusMinutes.value=state.focusMinutes;ui.breakMinutes.value=state.breakMinutes;ui.longBreakMinutes.value=state.longBreakMinutes;ui.longBreakAfter.value=state.longBreakAfter;ui.dailyGoal.value=state.dailyFocusGoalMinutes?String(state.dailyFocusGoalMinutes/60):"";set($("settings-note"),"Timer changes apply to the next session if one is in progress. Daily goals update immediately.");soundUi.volume.value=soundPrefs.volume;updateSoundControls();audioNote(soundHint);ui.focusMinutes.focus()}
+    if(open){ui.focusMinutes.value=state.focusMinutes;ui.breakMinutes.value=state.breakMinutes;ui.longBreakMinutes.value=state.longBreakMinutes;ui.longBreakAfter.value=state.longBreakAfter;ui.dailyGoal.value=state.dailyFocusGoalMinutes?String(state.dailyFocusGoalMinutes/60):"";$("weekly-focus-goal-hours").value=state.weeklyFocusGoalMinutes?String(state.weeklyFocusGoalMinutes/60):"";set($("settings-note"),"Timer changes apply to the next session if one is in progress. Daily goals update immediately.");soundUi.volume.value=soundPrefs.volume;updateSoundControls();audioNote(soundHint);ui.focusMinutes.focus()}
   }
   ui.settingsToggle.addEventListener("click",()=>toggleSettings(ui.settings.hidden));
   $("settings-cancel").addEventListener("click",()=>{toggleSettings(false);ui.settingsToggle.focus()});
   ui.settings.addEventListener("submit",e=>{
-    e.preventDefault();const f=Number(ui.focusMinutes.value),b=Number(ui.breakMinutes.value),l=Number(ui.longBreakMinutes.value),n=Number(ui.longBreakAfter.value),goalHours=ui.dailyGoal.value.trim()===""?0:Number(ui.dailyGoal.value),goal=goalHours*60;
+    e.preventDefault();const f=Number(ui.focusMinutes.value),b=Number(ui.breakMinutes.value),l=Number(ui.longBreakMinutes.value),n=Number(ui.longBreakAfter.value),goalHours=ui.dailyGoal.value.trim()===""?0:Number(ui.dailyGoal.value),goal=goalHours*60,weeklyHours=Number($("weekly-focus-goal-hours").value||0),weeklyGoal=weeklyHours*60;
+    if(!Number.isFinite(weeklyHours)||weeklyHours<0||weeklyHours>168||!Number.isInteger(weeklyHours*4)){set($("settings-note"),"Weekly goal must be 0–168 hours in 15-minute steps.");return}
     if(!Number.isFinite(goalHours)||goalHours<0||goalHours>24||!Number.isInteger(goalHours*4)){set($("settings-note"),"Enter a daily focus goal from 0 to 24 hours, in 15-minute steps.");return}
-    if(goal!==state.dailyFocusGoalMinutes&&new TextEncoder().encode(JSON.stringify({...state,dailyFocusGoalMinutes:goal})).length>=380000){set($("settings-note"),"Saved history is full. Goal was not changed.");return}
+    if((goal!==state.dailyFocusGoalMinutes||weeklyGoal!==state.weeklyFocusGoalMinutes)&&new TextEncoder().encode(JSON.stringify({...state,dailyFocusGoalMinutes:goal,weeklyFocusGoalMinutes:weeklyGoal})).length>=380000){set($("settings-note"),"Saved history is full. Goal was not changed.");return}
     if(!Number.isInteger(f)||f<1||f>180||!Number.isInteger(b)||b<1||b>60||!Number.isInteger(l)||l<1||l>180||!Number.isInteger(n)||n<1||n>20)return;
-    state.focusMinutes=f;state.breakMinutes=b;state.longBreakMinutes=l;state.longBreakAfter=n;state.dailyFocusGoalMinutes=goal;
+    state.focusMinutes=f;state.breakMinutes=b;state.longBreakMinutes=l;state.longBreakAfter=n;state.dailyFocusGoalMinutes=goal;state.weeklyFocusGoalMinutes=weeklyGoal;
     soundPrefs={id:DEFAULT_SOUND,volume:Number(soundUi.volume.value)};try{localStorage.setItem(SOUND_KEY,JSON.stringify(soundPrefs))}catch{}
     if(state.pomodoro.status==="idle")state.pomodoro=newPomodoro(state.pomodoro.phase);
     save();toggleSettings(false);render();ui.settingsToggle.focus();
@@ -2343,7 +2410,7 @@
     friendsPreferences=preferences;const shown=draft||preferences;friendsUi.focus.checked=shown.focus;friendsUi.todos.checked=shown.todos;friendsUi.habits.checked=shown.habits;friendsUi.habitDetails.checked=shown.habitDetails;
     friendsUi.code.value=friendCodeFormat(data.code);
     const all=Array.isArray(data.connections)?data.connections:[],requests=all.filter(c=>c.status!=="friend"),friends=all.filter(c=>c.status==="friend");
-    friendsUi.requests.replaceChildren(...requests.map(friendsRow));friendsUi.list.replaceChildren(...friends.map(friendsRow));
+    populateChallengeFriends(friends);friendsUi.requests.replaceChildren(...requests.map(friendsRow));friendsUi.list.replaceChildren(...friends.map(friendsRow));
     friendsUi.requestsEmpty.hidden=requests.length>0;friendsUi.listEmpty.hidden=friends.length>0;set(friendsUi.requestCount,String(requests.length));set(friendsUi.count,friends.length+(friends.length===1?" friend":" friends"));updateFriendsControls();
   }
   async function refreshFriends({quiet=false,keepDraft=true}={}){
@@ -2439,10 +2506,10 @@
 
   function route(){
     if(!bootReady)return;
-    const focus=location.hash==="#focus",progress=location.hash==="#progress",todos=location.hash==="#todos",weekly=location.hash==="#weekly",habits=location.hash==="#habits",friends=location.hash==="#friends",profile=location.hash==="#profile",home=!focus&&!progress&&!todos&&!weekly&&!habits&&!friends&&!profile;
-    closeTodoPicker();ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;todoUi.view.hidden=!todos;weeklyUi.view.hidden=!weekly;habitUi.view.hidden=!habits;friendsUi.view.hidden=!friends;profileUi.view.hidden=!profile;
-    for(const [nav,selected] of [[ui.homeNav,home],[ui.focusNav,focus],[todoUi.nav,todos],[weeklyUi.nav,weekly],[habitUi.nav,habits],[progressUi.nav,progress],[friendsUi.nav,friends],[profileUi.nav,profile]]){nav.toggleAttribute("aria-current",selected);if(selected)nav.setAttribute("aria-current","page")}
-    document.title=focus?"Shell Mode — Torto":progress?"Progress — Torto":todos?"To-dos — Torto":weekly?"Weekly Planner — Torto":habits?"Habits — Torto":friends?"Friends — Torto":profile?"Profile — Torto":"The Daily Shell — Torto";
+    const focus=location.hash==="#focus",progress=location.hash==="#progress",todos=location.hash==="#todos",weekly=location.hash==="#weekly",habits=location.hash==="#habits",friends=location.hash==="#friends",profile=location.hash==="#profile",study=location.hash==="#study",review=location.hash==="#review",home=!focus&&!progress&&!todos&&!weekly&&!habits&&!friends&&!profile&&!study&&!review;
+    closeTodoPicker();ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;todoUi.view.hidden=!todos;weeklyUi.view.hidden=!weekly;habitUi.view.hidden=!habits;friendsUi.view.hidden=!friends;profileUi.view.hidden=!profile;$("study-view").hidden=!study;$("review-view").hidden=!review;
+    for(const [nav,selected] of [[ui.homeNav,home],[ui.focusNav,focus],[todoUi.nav,todos],[weeklyUi.nav,weekly],[habitUi.nav,habits],[progressUi.nav,progress],[friendsUi.nav,friends],[profileUi.nav,profile],[$("study-nav"),study],[$("review-nav"),review]]){nav.toggleAttribute("aria-current",selected);if(selected)nav.setAttribute("aria-current","page")}
+    document.title=study?"Study Plan — Torto":review?"Review — Torto":focus?"Shell Mode — Torto":progress?"Progress — Torto":todos?"To-dos — Torto":weekly?"Weekly Planner — Torto":habits?"Habits — Torto":friends?"Friends — Torto":profile?"Profile — Torto":"The Daily Shell — Torto";
     render();friendsRoute(friends);
   }
   addEventListener("hashchange",route);document.addEventListener("visibilitychange",render);addEventListener("pageshow",render);
@@ -2463,7 +2530,7 @@
 
   const accountUi={dialog:$("account-dialog"),button:$("account-button"),email:$("account-email"),message:$("account-message"),import:$("account-import"),login:$("google-login"),logout:$("account-logout"),conflict:$("account-conflict")};
   const accountTable=()=>authClient.from("torto_account_state");
-  const guestHasData=()=>{const g=load();return !!(g.todos.length||g.todoChanges.length||g.habits.length||g.totalFocusMs||g.sessionHistory.length||g.earlyEndHistory.length||g.pauseHistory.length||g.task||g.tracking||g.dailyFocusGoalMinutes>0||g.focusMinutes!==25||g.breakMinutes!==5||g.longBreakMinutes!==15||g.longBreakAfter!==4||g.profile.name||g.profile.earned||g.profile.unlocked.length>1)};
+  const guestHasData=()=>{const g=load();return !!(g.todos.length||g.todoChanges.length||g.habits.length||g.totalFocusMs||g.sessionHistory.length||g.earlyEndHistory.length||g.pauseHistory.length||g.task||g.tracking||g.dailyFocusGoalMinutes>0||g.weeklyFocusGoalMinutes>0||g.studyTags.length||g.deadlines.length||g.recurringTasks.length||g.focusMinutes!==25||g.breakMinutes!==5||g.longBreakMinutes!==15||g.longBreakAfter!==4||g.profile.name||g.profile.earned||g.profile.unlocked.length>1)};
   function accountLabel(message,error=false){cloudLabel(message,error);if(accountUser)accountUi.message.textContent=message}
   function updateAccountUi(){
     const signed=!!accountUser;
@@ -2684,7 +2751,117 @@
     }catch{showGate("Couldn't load your account. Retry when connected, or sign out.",!!authClient)}
     finally{bootBusy=false}
   }
-  setInterval(render,200);bootstrap();
+
+  // Study planning, reviews and private data tools.
+  const roadId=()=>typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2);
+  const roadDayOffset=(key,n)=>{const d=dateFromKey(key);d.setDate(d.getDate()+n);return dayKey(d)};
+  const roadDiff=(a,b)=>Math.round((Date.parse(a+"T00:00:00Z")-Date.parse(b+"T00:00:00Z"))/86400000);
+  function roadFeedback(id,message){const e=$(id);set(e,message);e.hidden=!message}
+  function roadPatch(patch){if(new TextEncoder().encode(JSON.stringify({...state,...patch})).length>=380000){roadFeedback("study-feedback","Storage limit reached. Existing records are safe.");return false}Object.assign(state,patch);save();render();return true}
+  let recurrenceCache=null,studyCache=null,reviewCache=null,tagCache=null,weeklyGoalCache=null;
+  function ensureRecurringDates(now){
+    const today=dayKey(now),stamp=today+"|"+weeklyStart+"|"+selectedDate+"|"+location.hash;
+    if(recurrenceCache?.state===state&&recurrenceCache.rules===state.recurringTasks&&recurrenceCache.todos===state.todos&&recurrenceCache.changes===state.todoChanges&&recurrenceCache.stamp===stamp)return;
+    const dates=new Set(Array.from({length:14},(_,i)=>roadDayOffset(today,i)));
+    if(location.hash==="#weekly")for(const d of plannerWeekDays(weeklyStart))if(dayKey(d)>=today)dates.add(dayKey(d));
+    if(location.hash==="#todos"&&selectedDate>=today)dates.add(selectedDate);
+    const existing=new Set(tasksForProgress(state.todos,state.todoChanges).map(t=>t.id)),added=[];
+    for(const key of dates)for(const rule of state.recurringTasks){
+      const id="rec-"+rule.id+"-"+key;
+      if(!rule.enabled||key<rule.start||!rule.days.includes(dateFromKey(key).getDay())||existing.has(id))continue;
+      existing.add(id);added.push({id,text:rule.text,date:key,time:rule.time,endTime:rule.endTime,done:false,createdAt:Date.now(),completedAt:null});
+    }
+    if(added.length&&fitsTodoStorage([...state.todos,...added])){state.todos=[...state.todos,...added];save()}
+    recurrenceCache={state,rules:state.recurringTasks,todos:state.todos,changes:state.todoChanges,stamp};
+  }
+  function roadButton(text,action){const b=node("button","road-button",text);b.type="button";b.addEventListener("click",action);return b}
+  function roadItem(name,detail,button){const li=node("li"),desc=node("div");desc.append(node("strong","",name),node("small","",detail));li.append(desc);if(button)li.append(button);return li}
+  function renderStudyPlan(today){
+    if($("study-view").hidden)return;
+    if(studyCache?.state===state&&studyCache.tags===state.studyTags&&studyCache.deadlines===state.deadlines&&studyCache.rules===state.recurringTasks&&studyCache.today===today)return;
+    studyCache={state,tags:state.studyTags,deadlines:state.deadlines,rules:state.recurringTasks,today};
+    $("subject-list").replaceChildren(...state.studyTags.map(tag=>roadItem(tag,"Focus category",roadButton("Remove",()=>{if(confirm("Remove this category? Existing focus records will keep it."))roadPatch({studyTags:state.studyTags.filter(x=>x!==tag),focusTag:state.focusTag===tag?"":state.focusTag})}))));
+    $("subject-empty").hidden=!!state.studyTags.length;
+    $("deadline-list").replaceChildren(...[...state.deadlines].sort((a,b)=>a.date.localeCompare(b.date)).map(d=>{const n=roadDiff(d.date,today);return roadItem(d.name,(d.kind==="exam"?"Exam":"Deadline")+" · "+d.date+" · "+(n<0?Math.abs(n)+" days ago":n===0?"Today":n+" days left"),roadButton("Remove",()=>{if(confirm("Remove this countdown?"))roadPatch({deadlines:state.deadlines.filter(x=>x.id!==d.id)})}))}));
+    $("deadline-empty").hidden=!!state.deadlines.length;
+    $("recurrence-list").replaceChildren(...state.recurringTasks.map(r=>{const detail=r.days.map(i=>["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][i]).join(", ")+(r.time?" · "+displayTodoRange(r.time,r.endTime):"")+" · "+(r.enabled?"On":"Paused");const buttons=node("div","road-inline");buttons.append(roadButton(r.enabled?"Pause":"Resume",()=>roadPatch({recurringTasks:state.recurringTasks.map(x=>x.id===r.id?{...x,enabled:!x.enabled}:x)})),roadButton("Remove rule",()=>{if(confirm("Remove this repeat rule? Already created tasks will stay."))roadPatch({recurringTasks:state.recurringTasks.filter(x=>x.id!==r.id)})}));return roadItem(r.text,detail,buttons)}));
+    $("recurrence-empty").hidden=!!state.recurringTasks.length;
+  }
+  function renderStudyTags(){
+    const s=$("focus-subject");
+    if(tagCache!==state.studyTags){tagCache=state.studyTags;s.replaceChildren(...["",...state.studyTags].map(x=>{const o=node("option","",x||"Uncategorized");o.value=x;return o}))}
+    if(s.value!==state.focusTag)s.value=state.focusTag;
+    s.disabled=active()||!!state.tracking;
+  }
+  let reviewWeek=dayKey(mondayOf(new Date())),reviewMonth=dayKey(new Date(new Date().getFullYear(),new Date().getMonth(),1));
+  function roadReport(start,end){
+    const within=k=>k>=start&&k<end,at=t=>Number.isFinite(t)&&within(dayKey(new Date(t)));
+    const sessions=state.sessionHistory.filter(x=>loggedFocusSession(x)&&at(x.endedAt));
+    const tasks=tasksForProgress(state.todos,state.todoChanges).filter(t=>within(t.date));
+    const changes=state.todoChanges.filter(x=>at(x.at)),pauses=state.pauseHistory.filter(x=>at(x.startedAt)),early=state.earlyEndHistory.filter(x=>at(x.endedAt));
+    const focused=sessions.reduce((n,x)=>n+x.activeMs,0),planned=tasks.reduce((n,t)=>n+plannerDuration(t),0),done=tasks.filter(t=>t.done).length;
+    const subjects=new Map(),reasons=new Map(),days=new Map();
+    for(const s of sessions){const key=typeof s.tag==="string"&&s.tag?s.tag:"Uncategorized";subjects.set(key,(subjects.get(key)||0)+s.activeMs);const day=dayKey(new Date(s.endedAt));days.set(day,(days.get(day)||0)+s.activeMs)}
+    for(const p of pauses)reasons.set(p.reason,(reasons.get(p.reason)||0)+1);
+    const sorted=m=>[...m].sort((a,b)=>b[1]-a[1]);
+    const habits=state.habits.map(h=>[h.name,h.checks.filter(within).length]).sort((a,b)=>b[1]-a[1]);
+    return {focused,planned,done,tasks:tasks.length,sessions:sessions.length,pauses:pauses.length,early:early.length,edited:changes.filter(x=>x.kind==="edit").length,deleted:changes.filter(x=>x.kind==="delete").length,subjects:sorted(subjects),reasons:sorted(reasons),days:sorted(days),habits,checks:habits.reduce((n,x)=>n+x[1],0)};
+  }
+  function roadMetrics(id,values){$(id).replaceChildren(...values.map(([label,value])=>{const el=node("div","road-metric");el.append(node("span","",label),node("strong","",String(value)));return el}))}
+  function roadBars(id,entries,format){const el=$(id);el.replaceChildren();if(!entries.length){el.append(node("p","road-empty","No records for this period."));return}const total=entries.reduce((n,x)=>n+x[1],0);for(const [label,value] of entries){const row=node("div","road-bar-row"),head=node("div","road-bar-label"),bar=node("div","road-bar-track"),fill=node("i","road-bar-fill");head.append(node("span","",label),node("strong","",format(value,total)));fill.style.width=(total?Math.round(100*value/total):0)+"%";bar.append(fill);row.append(head,bar);el.append(row)}}
+  function monthEnd(key){const d=dateFromKey(key);d.setMonth(d.getMonth()+1);return dayKey(d)}
+  function renderReview(){
+    if($("review-view").hidden)return;
+    const stamp=reviewWeek+"|"+reviewMonth+"|"+state.sessionHistory.length+"|"+(state.sessionHistory.at(-1)?.id||"")+"|"+state.pauseHistory.length+"|"+(state.pauseHistory.at(-1)?.startedAt||0)+"|"+state.earlyEndHistory.length+"|"+(state.earlyEndHistory.at(-1)?.id||"");
+    if(reviewCache?.state===state&&reviewCache.stamp===stamp&&reviewCache.todos===state.todos&&reviewCache.changes===state.todoChanges&&reviewCache.habits===state.habits)return;
+    reviewCache={state,stamp,todos:state.todos,changes:state.todoChanges,habits:state.habits};
+    const w=roadReport(reviewWeek,roadDayOffset(reviewWeek,7)),m=roadReport(reviewMonth,monthEnd(reviewMonth));
+    set($("review-week-range"),reviewWeek+" — "+roadDayOffset(reviewWeek,6));
+    roadMetrics("review-week-metrics",[["Planned task time",focusTotalText(w.planned)],["Actual focus",focusTotalText(w.focused)],["Tasks complete",w.done+" / "+w.tasks],["Pauses",w.pauses],["Edited tasks",w.edited],["Deleted tasks",w.deleted],["Early ends",w.early]]);
+    roadBars("review-subjects",w.subjects,v=>focusTotalText(v));roadBars("review-distractions",w.reasons,(v,n)=>Math.round(v/n*100)+"% · "+v);
+    set($("review-month-label"),dateFromKey(reviewMonth).toLocaleDateString(undefined,{month:"long",year:"numeric"}));
+    roadMetrics("review-month-metrics",[["Focused",focusTotalText(m.focused)],["Focus sessions",m.sessions],["Tasks complete",m.done],["Habit checks",m.checks],["Focus days",m.days.length]]);
+    $("review-highlights").replaceChildren(node("p","","Top subject: "+(m.subjects[0]?.[0]||"—")),node("p","","Best focus day: "+(m.days[0]?m.days[0][0]+" · "+focusTotalText(m.days[0][1]):"—")),node("p","","Most checked habit: "+(m.habits[0]?.[1]?m.habits[0][0]+" · "+m.habits[0][1]+" checks":"—")));
+  }
+  function renderWeeklyGoal(today){if($("weekly-view").hidden)return;const key=weeklyStart+"|"+today+"|"+state.weeklyFocusGoalMinutes+"|"+state.sessionHistory.length+"|"+(state.sessionHistory.at(-1)?.id||"");if(weeklyGoalCache?.state===state&&weeklyGoalCache.key===key)return;weeklyGoalCache={state,key};const total=roadReport(weeklyStart,roadDayOffset(weeklyStart,7)).focused,g=state.weeklyFocusGoalMinutes*60000,p=g?Math.min(100,Math.round(total/g*100)):0;set($("weekly-focus-status"),focusTotalText(total)+(g?" / "+focusTotalText(g):" · No goal set"));$("weekly-focus-meter").hidden=!g;$("weekly-focus-meter").setAttribute("aria-valuenow",String(p));$("weekly-focus-fill").style.width=p+"%"}
+  function downloadRoad(blob,name){const url=URL.createObjectURL(blob),a=node("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
+  function exportRoad(data,name){downloadRoad(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),name)}
+  function wrappedCard(){const m=roadReport(reviewMonth,monthEnd(reviewMonth)),c=node("canvas");c.width=900;c.height=600;const x=c.getContext("2d");x.fillStyle="#fafaf8";x.fillRect(0,0,900,600);x.strokeStyle="#151515";x.lineWidth=8;x.strokeRect(16,16,868,568);x.fillStyle="#c8c8c8";x.fillRect(20,20,860,70);x.fillStyle="#151515";x.font="bold 32px monospace";x.fillText("TORTO / WRAPPED",42,66);x.font="bold 38px sans-serif";x.fillText(dateFromKey(reviewMonth).toLocaleDateString(undefined,{month:"long",year:"numeric"}),42,150);x.font="bold 86px monospace";x.fillText(focusTotalText(m.focused),42,260);x.font="bold 24px sans-serif";x.fillText("focused this month",45,305);x.font="bold 36px monospace";x.fillText(m.sessions+" sessions",45,400);x.fillText(m.done+" tasks done",45,455);x.fillText(m.checks+" habit checks",45,510);c.toBlob(b=>{if(b)downloadRoad(b,"torto-wrapped-"+reviewMonth.slice(0,7)+".png")},"image/png")}
+  let installPrompt=null,reminderStamp="",reminderShown=new Set();
+  function reminderKey(){return "torto.reminders."+ (accountUser?.id||"guest")}
+  function checkReminders(now){
+    const key=reminderKey(),minute=dayKey(now)+" "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+    const enabled=localGet(key)==="on";set($("enable-reminders"),enabled?"Disable task reminders":"Enable task reminders");
+    if(!enabled||reminderStamp===key+minute)return;reminderStamp=key+minute;
+    if(reminderShown.size>300)reminderShown.clear();
+    for(const t of state.todos.filter(t=>!t.done&&t.date===dayKey(now)&&t.time===minute.slice(-5))){const id=key+":"+t.id+":"+minute;if(reminderShown.has(id))continue;reminderShown.add(id);try{if("Notification" in window&&Notification.permission==="granted"){if(navigator.serviceWorker?.controller)navigator.serviceWorker.ready.then(r=>r.showNotification("Torto · scheduled task",{body:t.text,tag:t.id,icon:"/torto-logo.png"})).catch(()=>{});else new Notification("Torto · scheduled task",{body:t.text,tag:t.id,icon:"/torto-logo.png"})}else roadFeedback("data-feedback","Task due: "+t.text)}catch{}}
+  }
+  function renderRoadmap(now){const today=dayKey(now);renderStudyTags();renderStudyPlan(today);renderReview();renderWeeklyGoal(today);checkReminders(now);$("export-backup").disabled=!accountUser;refreshChallenges()}
+  function initializeRoadmap(){
+    $("subject-form").addEventListener("submit",e=>{e.preventDefault();const v=$("subject-name").value.trim();if(!v)return;if(state.studyTags.length>=40||state.studyTags.some(x=>x.toLowerCase()===v.toLowerCase()))return roadFeedback("study-feedback","Category exists or limit reached.");if(roadPatch({studyTags:[...state.studyTags,v]})){e.target.reset();roadFeedback("study-feedback","Category added.")}});
+    $("focus-subject").addEventListener("change",e=>{if(!active()&&!state.tracking){state.focusTag=e.target.value;save();render()}});
+    $("deadline-form").addEventListener("submit",e=>{e.preventDefault();const name=$("deadline-name").value.trim(),date=$("deadline-date").value;if(!name||!habitValidDate(date)||state.deadlines.length>=50)return;if(roadPatch({deadlines:[...state.deadlines,{id:roadId(),name,date,kind:$("deadline-kind").value}]})){e.target.reset();roadFeedback("study-feedback","Countdown added.")}});
+    todoTimeCombo($("recurrence-from"),"","repeat start time");todoTimeCombo($("recurrence-to"),"","repeat end time");
+    $("recurrence-form").addEventListener("submit",e=>{e.preventDefault();const name=$("recurrence-name").value.trim(),days=[...e.target.querySelectorAll('[name="rec-day"]:checked')].map(x=>Number(x.value)),time=todoInputTime($("recurrence-from")),endTime=todoInputTime($("recurrence-to"));if(!name||!days.length||state.recurringTasks.length>=30)return roadFeedback("study-feedback","Choose repeat days and a task (maximum 30 rules).");if(!validTodoRange(time,endTime,m=>roadFeedback("study-feedback",m)))return;if(roadPatch({recurringTasks:[...state.recurringTasks,{id:roadId(),text:name,days,time,endTime,start:dayKey(new Date()),enabled:true}]})){e.target.reset();roadFeedback("study-feedback","Repeat rule added. Tasks appear in your planner.")}});
+    for(const [id,change] of [["review-prev-week",()=>reviewWeek=roadDayOffset(reviewWeek,-7)],["review-next-week",()=>reviewWeek=roadDayOffset(reviewWeek,7)],["review-current-week",()=>reviewWeek=dayKey(mondayOf(new Date()))],["review-prev-month",()=>{const d=dateFromKey(reviewMonth);d.setMonth(d.getMonth()-1);reviewMonth=dayKey(d)}],["review-next-month",()=>reviewMonth=monthEnd(reviewMonth)],["review-current-month",()=>reviewMonth=dayKey(new Date(new Date().getFullYear(),new Date().getMonth(),1))]])$(id).addEventListener("click",()=>{change();renderReview()});
+    $("wrapped-download").addEventListener("click",wrappedCard);
+    $("export-data").addEventListener("click",()=>exportRoad({exportedAt:new Date().toISOString(),state},"torto-data-"+dayKey(new Date())+".json"));
+    $("export-backup").addEventListener("click",async()=>{if(!accountUser||!authClient)return;const id=accountUser.id;roadFeedback("data-feedback","Loading backup…");try{const {data,error}=await authClient.from("torto_account_backups").select("state,backup_day,created_at").eq("user_id",id).order("backup_day",{ascending:false}).limit(1).maybeSingle();if(accountUser?.id!==id)return;if(error)throw error;if(!data)return roadFeedback("data-feedback","No backup yet. A backup is saved on your first account sync of the day.");exportRoad(data,"torto-backup-"+data.backup_day+".json");roadFeedback("data-feedback","Backup downloaded.")}catch{roadFeedback("data-feedback","Backup unavailable. Try again.")}});
+    addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("install-app").hidden=false});
+    $("install-app").addEventListener("click",async()=>{if(!installPrompt)return;await installPrompt.prompt();installPrompt=null;$("install-app").hidden=true});
+    addEventListener("appinstalled",()=>{$("install-app").hidden=true});
+    if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+    $("enable-reminders").addEventListener("click",async()=>{const key=reminderKey();if(localGet(key)==="on"){localPut(key,"off");roadFeedback("data-feedback","Reminders disabled.");return}try{if(!("Notification" in window)||await Notification.requestPermission()!=="granted"){roadFeedback("data-feedback","Browser notifications are not permitted on this device.");return}localPut(key,"on");roadFeedback("data-feedback","Reminders enabled while Torto is open.")}catch{roadFeedback("data-feedback","Notifications unavailable.")}});
+    addEventListener("online",()=>{render();if(accountUser)syncAccount()});document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();if(accountUser)syncAccount()}else if(accountUser&&accountDirty)syncAccount()});
+    $("challenge-refresh").addEventListener("click",()=>refreshChallenges(true));$("challenge-form").addEventListener("submit",e=>{e.preventDefault();challengeAction("create",{peer:$("challenge-friend").value,title:$("challenge-name").value.trim(),goalMinutes:Number($("challenge-hours").value)*60},()=>{$("challenge-name").value=""})});
+  }
+  let challengeBusy=false,challengeLast=0,challengeAccount="";
+  function populateChallengeFriends(friends){const select=$("challenge-friend"),v=select.value;select.replaceChildren(...[{id:"",name:"Choose a friend"},...friends].map(f=>{const o=node("option","",f.name||"Torto friend");o.value=f.id;return o}));if([...select.options].some(o=>o.value===v))select.value=v;refreshChallenges(true)}
+  function renderChallenges(items){$("challenge-list").replaceChildren(...items.map(c=>{const card=node("div","road-challenge"),head=node("strong","",c.title),detail=node("p","road-hint",c.peerName+" · "+c.status+" · "+focusTotalText(c.goalMinutes*60000)+" per person");card.append(head,detail);if(c.status==="accepted"||c.status==="finished"){card.append(node("p","","You: "+focusTotalText(c.myMinutes*60000)+" · Friend: "+focusTotalText(c.peerMinutes*60000)),node("p","road-hint","Ends "+new Date(c.endsAt).toLocaleDateString()))}const controls=node("div","road-inline");if(c.status==="pending"&&c.direction==="received")controls.append(roadButton("Accept",()=>challengeAction("accept",{id:c.id})));if(c.status!=="finished")controls.append(roadButton(c.status==="pending"?"Decline / withdraw":"Leave",()=>challengeAction("close",{id:c.id})));card.append(controls);return card}));if(!items.length)$("challenge-list").append(node("p","road-empty","No challenges yet."))}
+  async function refreshChallenges(force=false){const id=accountUser?.id||"";if(id!==challengeAccount){challengeAccount=id;challengeLast=0;$("challenge-list").replaceChildren()}if(!id||!authClient||friendsUi.view.hidden||challengeBusy||(!force&&Date.now()-challengeLast<30000))return;challengeBusy=true;challengeLast=Date.now();try{const {data,error}=await authClient.rpc("torto_challenges",{op:"list",payload:{}});if(accountUser?.id!==id)return;if(error||data?.error)throw Error(data?.error||"Could not load challenges.");renderChallenges(Array.isArray(data?.challenges)?data.challenges:[]);roadFeedback("challenge-status","")}catch(e){if(accountUser?.id===id)roadFeedback("challenge-status",e.message)}finally{challengeBusy=false}}
+  async function challengeAction(op,payload,done){if(!accountUser||!authClient||challengeBusy)return;const id=accountUser.id;challengeBusy=true;try{const {data,error}=await authClient.rpc("torto_challenges",{op,payload});if(accountUser?.id!==id)return;if(error||data?.error)throw Error(data?.error||"Challenge action failed. Try again.");done?.();roadFeedback("challenge-status","Challenge updated.")}catch(e){roadFeedback("challenge-status",e.message);return}finally{challengeBusy=false}refreshChallenges(true)}
+
+  initializeRoadmap();setInterval(render,200);bootstrap();
 })();
 </script>
 </body>
