@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#c8c8c8">
-  <meta name="description" content="Torto is work in progress. Follow the project on GitHub.">
-  <title>Torto — Work in progress</title>
+  <meta name="description" content="Torto — your daily focus, tasks and habits in one notebook.">
+  <title>The Daily Shell — Torto</title>
   <link rel="icon" type="image/png" href="/torto-logo.png">
   <style>
     :root{--ink:#151515;--paper:#fafaf8;--chrome:#c8c8c8;--line:2px solid var(--ink);--shadow:6px 6px 0 var(--ink)}
@@ -60,6 +60,57 @@
     @media(max-width:350px){.menu{gap:11px}.menu-bar{padding:0 8px}.brand{font-size:18px}.intro h2{font-size:32px}.window-footer{font-size:10px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
   
+    /* Daily Shell dashboard */
+    .daily-shell-window{max-width:1100px}
+    .daily-shell-content{padding:clamp(18px,3.5vw,38px);min-width:0}
+    .daily-shell-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:24px}
+    .daily-shell-date{font:700 12px ui-monospace,SFMono-Regular,Consolas,monospace;color:#555;margin:0 0 7px}
+    .daily-shell-heading h1{font-size:clamp(36px,5vw,62px);font-weight:900;letter-spacing:-.07em;line-height:1;margin:0}
+    .daily-shell-greeting{font-size:14px;color:#555;margin:9px 0 0;overflow-wrap:anywhere}
+    .daily-shell-start{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 15px;min-height:44px;background:var(--ink);color:white;border:var(--line);box-shadow:3px 3px 0 #888;text-decoration:none;font-size:13px;font-weight:800}
+    .daily-shell-start:hover{background:#444}
+    .daily-shell-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px;align-items:stretch}
+    .daily-shell-stat{display:flex;flex-direction:column;gap:8px;min-width:0;border:var(--line);background:white;box-shadow:3px 3px 0 var(--ink);padding:14px}
+    .daily-shell-stat h2{font-size:12px;font-weight:800;margin:0}
+    .daily-shell-number{font:900 clamp(23px,2.7vw,35px)/1.16 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.07em;overflow-wrap:anywhere}
+    .daily-shell-focus{background:#eeeeeb}
+    .daily-shell-caption{font-size:11px;line-height:1.4;color:#555;margin:0}
+    .daily-shell-meter{border:1px solid var(--ink);height:10px;background:#e3e3e1;overflow:hidden}
+    .daily-shell-meter>div{height:100%;background:repeating-linear-gradient(135deg,var(--ink) 0 4px,#666 4px 5px);width:0}
+    .daily-shell-goal-form{margin-top:auto;display:grid;gap:4px}
+    .daily-shell-goal-form label{font-size:11px;font-weight:800}
+    .daily-shell-goal-form>div{display:flex;gap:5px}
+    .daily-shell-goal-form input{width:100%;min-width:0;flex:1;border:1px solid var(--ink);border-radius:0;background:white;padding:5px 6px;font-size:13px;height:32px}
+    .daily-shell-goal-form button{border:1px solid var(--ink);background:var(--chrome);font-size:12px;font-weight:800;padding:5px 8px}
+    .daily-shell-goal-form button:hover{background:#aaa}
+    .daily-shell-link{font-size:12px;font-weight:800;text-underline-offset:3px;margin-top:auto;align-self:flex-start}
+    .daily-shell-next{border:var(--line);background:#e7e7e5;padding:14px 16px;box-shadow:3px 3px 0 var(--ink);margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .daily-shell-next-copy{min-width:0;flex:1 1 180px;display:grid;gap:5px}
+    .daily-shell-next h2{margin:0;font:800 11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#555;text-transform:uppercase}
+    .daily-shell-next strong{font-size:19px;overflow-wrap:anywhere}
+    .daily-shell-next-copy>span{font:700 12px ui-monospace,SFMono-Regular,Consolas,monospace;color:#555}
+    .daily-shell-next-copy>span:empty{display:none}
+    .daily-shell-next-link,.daily-shell-panel-head a{font-size:12px;font-weight:800;text-underline-offset:3px;white-space:nowrap}
+    .daily-shell-lists{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:15px}
+    .daily-shell-panel{min-width:0;border:var(--line);background:white;box-shadow:3px 3px 0 var(--ink)}
+    .daily-shell-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--chrome);padding:11px 13px;border-bottom:var(--line)}
+    .daily-shell-panel-head h2{margin:0;font-size:15px;font-weight:900}
+    .daily-shell-list-meta{background:#f5f5f3;color:#555;font:700 11px ui-monospace,SFMono-Regular,Consolas,monospace;padding:9px 13px;border-bottom:1px solid #ddd}
+    .daily-shell-list{list-style:none;padding:0;margin:0}
+    .daily-shell-row{display:flex;align-items:center;gap:10px;padding:12px 13px;border-top:1px solid #ddd;min-width:0}
+    .daily-shell-row:first-child{border-top:0}
+    .daily-shell-row label{display:flex;align-items:center;gap:9px;flex:1;min-width:0;cursor:pointer}
+    .daily-shell-row input{width:19px;height:19px;flex:none;accent-color:var(--ink);margin:0;cursor:pointer}
+    .daily-shell-row label span{font-size:14px;font-weight:700;overflow-wrap:anywhere;line-height:1.35}
+    .daily-shell-row.done label span{color:#777;text-decoration:line-through}
+    .daily-shell-row time{font:700 11px ui-monospace,SFMono-Regular,Consolas,monospace;max-width:46%;color:#555;text-align:right;flex:none}
+    .daily-shell-empty,.daily-shell-more{font-size:13px;line-height:1.5;color:#555;margin:0;padding:14px 13px}
+    .daily-shell-more{border-top:1px solid #ddd;font-size:11px}
+    .daily-shell-feedback{font-size:12px;font-weight:700;margin:15px 0 0}
+    @media(max-width:1100px){.daily-shell-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){.daily-shell-lists{grid-template-columns:1fr}.daily-shell-heading{align-items:flex-start}.daily-shell-content{padding:17px 12px}.daily-shell-stat{padding:11px;gap:7px}.daily-shell-metrics{gap:10px}.daily-shell-number{font-size:26px}}
+    @media(max-width:370px){.daily-shell-number{font-size:22px}.daily-shell-row{flex-wrap:wrap}.daily-shell-row time{max-width:none;margin-left:28px}.daily-shell-heading h1{font-size:33px}}
+    
     /* Shell Mode workspace */
     [hidden]{display:none!important}
     button,input{font:inherit;color:inherit}
@@ -575,7 +626,7 @@
     <header class="menu-bar">
       <a class="brand" href="/" aria-label="Torto home"><span class="brand-icon" aria-hidden="true"><img src="/torto-logo.png" alt=""></span>torto.</a>
       <nav class="menu" aria-label="Main navigation">
-        <a href="#home">Home</a>
+        <a href="#home">Dashboard</a>
         <a href="https://github.com/pragati11920-debug/torto" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         <a href="#profile" class="profile-points-link" aria-label="Profile and avatar shop"><span id="header-points">0</span> pts</a>
         <button class="account-button" id="account-button" type="button">Sign in</button>
@@ -585,7 +636,7 @@
     <aside class="sidebar" aria-label="Workspace navigation">
       <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-expanded="true" aria-controls="sidebar-links" aria-label="Minimize sidebar" title="Minimize sidebar"><span aria-hidden="true">«</span></button>
       <div class="sidebar-links" id="sidebar-links">
-      <a class="side-link" id="home-nav" href="#home" aria-label="Home" title="Home" aria-current="page"><span class="side-glyph" aria-hidden="true">⌂</span><span class="side-text">Home</span></a>
+      <a class="side-link" id="home-nav" href="#home" aria-label="Dashboard" title="Dashboard" aria-current="page"><span class="side-glyph" aria-hidden="true">⌂</span><span class="side-text">Dashboard</span></a>
       <a class="side-link" id="focus-nav" href="#focus" aria-label="Shell Mode (Focus timer)" title="Shell Mode"><span class="side-glyph" aria-hidden="true">◷</span><span class="side-text">Shell Mode</span></a>
       <a class="side-link" id="todo-nav" href="#todos" aria-label="To-dos" title="To-dos"><span class="side-glyph" aria-hidden="true">☑</span><span class="side-text">To-dos</span></a>
       <a class="side-link" id="habit-nav" href="#habits" aria-label="Habits" title="Habits"><span class="side-glyph" aria-hidden="true">▦</span><span class="side-text">Habits</span></a>
@@ -595,22 +646,51 @@
       </div>
     </aside>
     <main class="workspace">
-      <section class="window" id="home-view" aria-labelledby="page-title">
-        <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / home</div><div class="window-lines"></div></div>
-        <div class="hero">
-          <div class="intro">
-            <h1 id="page-title">Torto.</h1>
-            <h2>Work in progress.</h2>
-            <a class="button" href="https://github.com/pragati11920-debug/torto" target="_blank" rel="noopener noreferrer">View project on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      <section class="window daily-shell-window" id="home-view" aria-labelledby="page-title">
+        <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / daily-shell</div><div class="window-lines"></div></div>
+        <div class="daily-shell-content">
+          <header class="daily-shell-heading">
+            <div><p id="dashboard-date" class="daily-shell-date"></p><h1 id="page-title">The Daily Shell.</h1><p id="dashboard-greeting" class="daily-shell-greeting" hidden></p></div>
+            <a class="daily-shell-start" href="#focus">Start focusing <span aria-hidden="true">↗</span></a>
+          </header>
+          <div class="daily-shell-metrics">
+            <section class="daily-shell-stat daily-shell-focus" aria-labelledby="dashboard-focus-title">
+              <h2 id="dashboard-focus-title">Focused today</h2><strong class="daily-shell-number" id="dashboard-focus">0h 0m</strong>
+              <div id="dashboard-goal-meter" class="daily-shell-meter" role="progressbar" aria-label="Daily focus goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div id="dashboard-goal-fill"></div></div>
+              <p id="dashboard-goal-caption" class="daily-shell-caption">No daily goal set</p>
+              <form id="dashboard-goal-form" class="daily-shell-goal-form"><label for="dashboard-goal-hours">Goal (hours)</label><div><input id="dashboard-goal-hours" type="number" min="0" max="24" step="0.25" placeholder="4" inputmode="decimal"><button type="submit">Save</button></div></form>
+            </section>
+            <section class="daily-shell-stat" aria-labelledby="dashboard-tasks-title">
+              <h2 id="dashboard-tasks-title">Tasks complete</h2><strong class="daily-shell-number" id="dashboard-tasks">0/0</strong>
+              <div class="daily-shell-meter" id="dashboard-task-meter" role="progressbar" aria-label="Today's task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="dashboard-task-fill"></div></div><p id="dashboard-task-caption" class="daily-shell-caption">No tasks planned</p>
+            </section>
+            <section class="daily-shell-stat" aria-labelledby="dashboard-habits-title">
+              <h2 id="dashboard-habits-title">Habits checked</h2><strong class="daily-shell-number" id="dashboard-habits">0/0</strong>
+              <div class="daily-shell-meter" id="dashboard-habit-meter" role="progressbar" aria-label="Today's habit completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="dashboard-habit-fill"></div></div><p id="dashboard-habit-caption" class="daily-shell-caption">No habits tracked</p>
+            </section>
+            <section class="daily-shell-stat" aria-labelledby="dashboard-streak-title">
+              <h2 id="dashboard-streak-title">Focus streak</h2><strong class="daily-shell-number" id="dashboard-streak">0 days</strong><p id="dashboard-session-caption" class="daily-shell-caption">0 focus sessions today</p><a class="daily-shell-link" href="#progress">View progress ↗</a>
+            </section>
           </div>
-          <div class="mascot-pane">
-            <div class="image-window">
-              <div class="image-title"><div class="image-title-square" aria-hidden="true"></div><span>torto-logo.png</span><span aria-hidden="true">—</span></div>
-              <div class="mascot-stage"><img src="/torto-logo.png" alt="Torto, a smiling monochrome pixel-art tortoise with a floating star"></div>
-            </div>
+          <section class="daily-shell-next" aria-labelledby="dashboard-next-title">
+            <div class="daily-shell-next-copy"><h2 id="dashboard-next-title">Next scheduled task</h2><strong id="dashboard-next-task">Nothing scheduled</strong><span id="dashboard-next-time"></span></div><a class="daily-shell-next-link" id="dashboard-schedule-link" href="#todos">Open schedule ↗</a>
+          </section>
+          <div class="daily-shell-lists">
+            <section class="daily-shell-panel" aria-labelledby="dashboard-list-title">
+              <div class="daily-shell-panel-head"><h2 id="dashboard-list-title">Today's to-dos</h2><a id="dashboard-todo-link" href="#todos">Open list ↗</a></div>
+              <div class="daily-shell-list-meta" id="dashboard-planned-time">Scheduled task time: 0m</div>
+              <ul id="dashboard-todo-list" class="daily-shell-list"></ul><p id="dashboard-todo-empty" class="daily-shell-empty">No tasks planned for today. <a id="dashboard-add-task" href="#todos">Add a task ↗</a></p>
+              <p id="dashboard-todo-more" class="daily-shell-more" hidden></p>
+            </section>
+            <section class="daily-shell-panel" aria-labelledby="dashboard-habit-list-title">
+              <div class="daily-shell-panel-head"><h2 id="dashboard-habit-list-title">Today's habits</h2><a href="#habits">Open tracker ↗</a></div>
+              <ul id="dashboard-habit-list" class="daily-shell-list"></ul><p id="dashboard-habit-empty" class="daily-shell-empty">No active habits today. <a href="#habits">Add a habit ↗</a></p>
+              <p id="dashboard-habit-more" class="daily-shell-more" hidden></p>
+            </section>
           </div>
+          <p class="daily-shell-feedback" id="dashboard-feedback" role="status" hidden></p>
         </div>
-        <div class="window-footer"><span class="status"><span class="status-dot" aria-hidden="true"></span>Under development</span><span>torto-alpha.vercel.app</span></div>
+        <div class="window-footer"><span>Today's notebook</span><span class="cloud-status" id="dashboard-cloud-status" role="status">Connecting to cloud…</span></div>
       </section>
 
       <section class="window focus-window" id="focus-view" aria-labelledby="focus-title" hidden>
@@ -932,7 +1012,7 @@
     if(availablePoints(profile)<avatar.cost)return "insufficient";
     profile.unlocked.push(id);profile.avatar=id;return "purchased";
   }
-  const fresh = () => ({version:1,profile:freshProfile(),focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],earlyEndHistory:[],totalFocusMs:0,todos:[],todoChanges:[],habits:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
+  const fresh = () => ({version:1,profile:freshProfile(),dailyFocusGoalMinutes:0,focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],earlyEndHistory:[],totalFocusMs:0,todos:[],todoChanges:[],habits:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
   const isNum = n => Number.isFinite(n) && n >= 0;
   const bounded = (n,min,max,fallback) => Number.isInteger(n) && n>=min && n<=max ? n : fallback;
   const cleanTodoTime=value=>typeof value==="string"&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)?value:"";
@@ -984,6 +1064,7 @@
     try{
       const s=snapshot===undefined?JSON.parse(localStorage.getItem(KEY)):snapshot;
       if(!s||s.version!==1)return d;
+      d.dailyFocusGoalMinutes=bounded(s.dailyFocusGoalMinutes,0,1440,0);
       d.focusMinutes=bounded(s.focusMinutes,1,180,25);d.breakMinutes=bounded(s.breakMinutes,1,60,5);d.longBreakMinutes=bounded(s.longBreakMinutes,1,180,15);d.longBreakAfter=bounded(s.longBreakAfter,1,20,4);d.cycleCount=bounded(s.cycleCount,0,100000,0);
       d.mode=s.mode==="stopwatch"?"stopwatch":"pomodoro";d.task=typeof s.task==="string"?s.task.slice(0,200):"";
       const p=s.pomodoro;
@@ -1098,7 +1179,7 @@
   try{if(!/^[0-9a-f]{64}$/.test(device||"")){device=randomHex();localPut(DEVICE_KEY,device)}}catch{device=null}
   let revision=Number(localGet(REV_KEY)||0),dirty=localGet(DIRTY_KEY)==="1";
   let cloudReady=false,cloudBusy=false,cloudTimer=null,cloudRetry=0;
-  const cloudLabel=(text,error=false)=>{for(const el of [cloudStatus,$("todo-cloud-status"),$("habit-cloud-status")]){if(el){el.textContent=text;el.dataset.state=error?"error":"ok"}}};
+  const cloudLabel=(text,error=false)=>{for(const el of [cloudStatus,$("todo-cloud-status"),$("habit-cloud-status"),$("dashboard-cloud-status")]){if(el){el.textContent=text;el.dataset.state=error?"error":"ok"}}};
   const setDirty=value=>{dirty=value;localPut(DIRTY_KEY,value?"1":"0")};
   const scheduleSync=(delay=800)=>{if(!device)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(syncCloud,delay)};
   async function cloudRequest(body){
@@ -1233,7 +1314,7 @@
     set(ui.status,lastReward&&now<lastReward.until?msg+" +"+lastReward.points+" pts earned!":msg);ui.dot.classList.toggle("running",status==="running");ui.dot.classList.toggle("finished",status==="finished");
     ui.clear.disabled=!state.task;
     set($("focus-total-time"),focusTotalText(state.totalFocusMs));
-    renderProgress();renderTodos();renderProfile();renderHabits();
+    renderProgress();renderTodos();renderProfile();renderHabits();renderDailyDashboard(new Date(now));
     if(!isBreak()||p.status==="idle")breakMinimized=false;
     const breakActive=breakInProgress(),visible=active()&&!(breakActive&&breakMinimized),wasVisible=!overlay.screen.hidden;
     const miniVisible=isBreak()&&breakMinimized&&(breakActive||p.status==="finished");
@@ -1724,6 +1805,83 @@
       }
     }
   }
+  const dashboardUi={view:$("home-view"),date:$("dashboard-date"),greeting:$("dashboard-greeting"),focus:$("dashboard-focus"),goal:$("dashboard-goal-hours"),goalForm:$("dashboard-goal-form"),goalCaption:$("dashboard-goal-caption"),taskCount:$("dashboard-tasks"),taskCaption:$("dashboard-task-caption"),habitCount:$("dashboard-habits"),habitCaption:$("dashboard-habit-caption"),streak:$("dashboard-streak"),sessions:$("dashboard-session-caption"),nextTitle:$("dashboard-next-title"),nextTask:$("dashboard-next-task"),nextTime:$("dashboard-next-time"),plannedTime:$("dashboard-planned-time"),tasks:$("dashboard-todo-list"),habits:$("dashboard-habit-list"),taskEmpty:$("dashboard-todo-empty"),habitEmpty:$("dashboard-habit-empty"),taskMore:$("dashboard-todo-more"),habitMore:$("dashboard-habit-more"),feedback:$("dashboard-feedback")};
+  let dashboardCache=null,dashboardGoalValue=null,dashboardGoalState=null;
+  function dashboardFeedback(message){set(dashboardUi.feedback,message);dashboardUi.feedback.hidden=!message}
+  function dashboardTimeMinutes(hhmm){const [hour,minute]=hhmm.split(":").map(Number);return hour*60+minute}
+  function dailyDashboardData(s,now){
+    const today=dayKey(now),clock=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+    const all=s.sessionHistory.filter(loggedFocusSession),sessions=all.filter(x=>dayKey(new Date(x.endedAt))===today),focusMs=sessions.reduce((sum,x)=>sum+x.activeMs,0);
+    const studied=new Set(all.map(x=>dayKey(new Date(x.endedAt))));let streak=0,offset=studied.has(today)?0:1;
+    while(studied.has(dayKey(daysAgo(offset+streak,now))))streak++;
+    const planned=tasksForProgress(s.todos,s.todoChanges).filter(t=>t.date===today),done=planned.filter(t=>t.done).length;
+    const tasks=s.todos.filter(t=>t.date===today).sort((a,b)=>(a.time||"99:99").localeCompare(b.time||"99:99")||(a.createdAt||0)-(b.createdAt||0));
+    const scheduledMinutes=tasks.reduce((sum,t)=>sum+(t.time&&t.endTime&&t.endTime>t.time?dashboardTimeMinutes(t.endTime)-dashboardTimeMinutes(t.time):0),0);
+    const ongoing=tasks.find(t=>!t.done&&t.time&&t.endTime&&t.time<=clock&&t.endTime>clock);
+    const next=ongoing||tasks.find(t=>!t.done&&t.time&&t.time>=clock)||null;
+    const habits=s.habits.filter(h=>h.start<=today),habitDone=habits.filter(h=>h.checks.includes(today)).length;
+    return {today,focusMs,sessions:sessions.length,streak,planned:planned.length,done,archived:planned.length-tasks.length,tasks,scheduledMinutes,next,ongoing:!!ongoing,habits,habitDone};
+  }
+  function dashboardMeter(prefix,n,total){
+    const meter=$("dashboard-"+prefix+"-meter"),fill=$("dashboard-"+prefix+"-fill"),percent=total?Math.min(100,Math.round(n/total*100)):0;
+    fill.style.width=percent+"%";meter.setAttribute("aria-valuenow",String(percent));
+  }
+  function dashboardRow(key,text,checked,range,onChange){
+    const row=node("li","daily-shell-row"+(checked?" done":"")),label=node("label"),check=node("input");
+    check.type="checkbox";check.checked=checked;check.dataset.dashboardKey=key;
+    check.addEventListener("change",()=>onChange(check));
+    label.append(check,node("span","",text));row.append(label);if(range)row.append(node("time","",range));return row;
+  }
+  function renderDailyDashboard(now=new Date()){
+    if(dashboardUi.view.hidden)return;
+    const goal=state.dailyFocusGoalMinutes||0,today=dayKey(now),stamp=[today,now.getHours(),now.getMinutes(),goal,state.profile.name,state.sessionHistory.length,state.sessionHistory.at(-1)?.id,state.totalFocusMs].join("|");
+    const old=dashboardCache;
+    if(old&&old.state===state&&old.todos===state.todos&&old.changes===state.todoChanges&&old.habits===state.habits&&old.stamp===stamp)return;
+    dashboardCache={state,todos:state.todos,changes:state.todoChanges,habits:state.habits,stamp};
+    const data=dailyDashboardData(state,now),d=dashboardUi,focusedKey=document.activeElement?.dataset.dashboardKey;
+    set(d.date,new Intl.DateTimeFormat(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"}).format(now));
+    set(d.greeting,state.profile.name?"Hello, "+state.profile.name+".":"");d.greeting.hidden=!state.profile.name;
+    set(d.focus,focusTotalText(data.focusMs));
+    $("dashboard-goal-meter").hidden=!goal;dashboardMeter("goal",data.focusMs,goal*60000);
+    set(d.goalCaption,goal?(data.focusMs>=goal*60000?"Goal reached · ":"of ")+focusTotalText(goal*60000):"Set a daily focus goal");
+    if(dashboardGoalState!==state||dashboardGoalValue!==goal){d.goal.value=goal?String(goal/60):"";dashboardGoalState=state;dashboardGoalValue=goal}
+    set(d.taskCount,data.done+"/"+data.planned);dashboardMeter("task",data.done,data.planned);
+    set(d.taskCaption,data.planned?(data.planned-data.done)+" remaining"+(data.archived?" · "+data.archived+" archived":""):"No tasks planned");
+    set(d.habitCount,data.habitDone+"/"+data.habits.length);dashboardMeter("habit",data.habitDone,data.habits.length);
+    set(d.habitCaption,data.habits.length?(data.habits.length-data.habitDone)+" remaining":"No habits tracked");
+    set(d.streak,data.streak+" "+(data.streak===1?"day":"days"));set(d.sessions,data.sessions+" focus "+(data.sessions===1?"session":"sessions")+" today");
+    set(d.nextTitle,data.ongoing?"Scheduled now":"Next scheduled task");
+    set(d.nextTask,data.next?data.next.text:data.tasks.some(t=>!t.done)?"No upcoming timed task":"No pending tasks");
+    set(d.nextTime,data.next?displayTodoRange(data.next.time,data.next.endTime):"");
+    set(d.plannedTime,"Scheduled task time: "+timeText(data.scheduledMinutes*60000));
+    d.tasks.replaceChildren();d.taskEmpty.hidden=data.tasks.length>0;d.taskMore.hidden=data.tasks.length<=6;
+    if(data.tasks.length>6)set(d.taskMore,"+"+(data.tasks.length-6)+" more in today's checklist");
+    for(const t of data.tasks.slice(0,6)){
+      d.tasks.append(dashboardRow("todo:"+t.id,t.text,t.done,t.time||t.endTime?displayTodoRange(t.time,t.endTime):"",check=>{
+        if(dayKey(new Date())!==data.today){renderDailyDashboard();return}
+        const desired=check.checked;toggleTask(t.id,desired);
+        const current=state.todos.find(x=>x.id===t.id);if(!current||current.done!==desired){check.checked=!!current?.done;dashboardFeedback("Couldn't save this task. Check the To-dos page.")}else dashboardFeedback("");
+      }));
+    }
+    d.habits.replaceChildren();d.habitEmpty.hidden=data.habits.length>0;d.habitMore.hidden=data.habits.length<=6;
+    if(data.habits.length>6)set(d.habitMore,"+"+(data.habits.length-6)+" more in your habit tracker");
+    for(const habit of data.habits.slice(0,6)){
+      d.habits.append(dashboardRow("habit:"+habit.id,habit.name,habit.checks.includes(data.today),"",check=>{
+        if(dayKey(new Date())!==data.today){renderDailyDashboard();return}
+        const desired=check.checked,current=state.habits.find(x=>x.id===habit.id);if(current&&current.checks.includes(data.today)!==desired)toggleHabit(habit.id,data.today);
+        const saved=state.habits.find(x=>x.id===habit.id);if(!saved||saved.checks.includes(data.today)!==desired){check.checked=!!saved?.checks.includes(data.today);dashboardFeedback("Couldn't save this habit. Check the Habits page.")}else dashboardFeedback("");
+      }));
+    }
+    if(focusedKey)[...d.view.querySelectorAll("[data-dashboard-key]")].find(el=>el.dataset.dashboardKey===focusedKey)?.focus({preventScroll:true});
+  }
+  dashboardUi.goalForm.addEventListener("submit",e=>{
+    e.preventDefault();const value=dashboardUi.goal.value.trim(),hours=value===""?0:Number(value),minutes=Math.round(hours*60);
+    if(!Number.isFinite(hours)||hours<0||hours>24||minutes%15!==0){dashboardFeedback("Enter a goal between 0 and 24 hours, in 15-minute steps.");return}
+    const goal=bounded(minutes,0,1440,0);
+    if(new TextEncoder().encode(JSON.stringify({...state,dailyFocusGoalMinutes:goal})).length>=380000){dashboardFeedback("Your saved history is full. Goal was not changed.");return}
+    state.dailyFocusGoalMinutes=goal;save();render();dashboardFeedback(goal?"Daily focus goal saved.":"Daily focus goal cleared.");
+  });
+  for(const id of ["dashboard-schedule-link","dashboard-todo-link","dashboard-add-task"])$(id).addEventListener("click",()=>chooseTodoDate(dayKey(new Date())));
   function renderTodoProgress(keys){
     const planned=tasksForProgress(state.todos,state.todoChanges).filter(t=>keys.includes(t.date)),completed=planned.filter(t=>t.done).length;
     set(todoProgress.completed,String(completed));set(todoProgress.total,String(planned.length));set(todoProgress.percent,(planned.length?Math.round(completed/planned.length*100):0)+"%");
@@ -2090,7 +2248,7 @@
     const focus=location.hash==="#focus",progress=location.hash==="#progress",todos=location.hash==="#todos",habits=location.hash==="#habits",friends=location.hash==="#friends",profile=location.hash==="#profile",home=!focus&&!progress&&!todos&&!habits&&!friends&&!profile;
     if(!todos)closeTodoPicker();ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;todoUi.view.hidden=!todos;habitUi.view.hidden=!habits;friendsUi.view.hidden=!friends;profileUi.view.hidden=!profile;
     for(const [nav,selected] of [[ui.homeNav,home],[ui.focusNav,focus],[todoUi.nav,todos],[habitUi.nav,habits],[progressUi.nav,progress],[friendsUi.nav,friends],[profileUi.nav,profile]]){nav.toggleAttribute("aria-current",selected);if(selected)nav.setAttribute("aria-current","page")}
-    document.title=focus?"Shell Mode — Torto":progress?"Progress — Torto":todos?"To-dos — Torto":habits?"Habits — Torto":friends?"Friends — Torto":profile?"Profile — Torto":"Torto — Work in progress";
+    document.title=focus?"Shell Mode — Torto":progress?"Progress — Torto":todos?"To-dos — Torto":habits?"Habits — Torto":friends?"Friends — Torto":profile?"Profile — Torto":"The Daily Shell — Torto";
     render();friendsRoute(friends);
   }
   addEventListener("hashchange",route);document.addEventListener("visibilitychange",render);addEventListener("pageshow",render);
@@ -2111,7 +2269,7 @@
 
   const accountUi={dialog:$("account-dialog"),button:$("account-button"),email:$("account-email"),message:$("account-message"),import:$("account-import"),login:$("google-login"),logout:$("account-logout"),conflict:$("account-conflict")};
   const accountTable=()=>authClient.from("torto_account_state");
-  const guestHasData=()=>{const g=load();return !!(g.todos.length||g.todoChanges.length||g.habits.length||g.totalFocusMs||g.sessionHistory.length||g.earlyEndHistory.length||g.pauseHistory.length||g.task||g.tracking||g.focusMinutes!==25||g.breakMinutes!==5||g.longBreakMinutes!==15||g.longBreakAfter!==4||g.profile.name||g.profile.earned||g.profile.unlocked.length>1)};
+  const guestHasData=()=>{const g=load();return !!(g.todos.length||g.todoChanges.length||g.habits.length||g.totalFocusMs||g.sessionHistory.length||g.earlyEndHistory.length||g.pauseHistory.length||g.task||g.tracking||g.dailyFocusGoalMinutes>0||g.focusMinutes!==25||g.breakMinutes!==5||g.longBreakMinutes!==15||g.longBreakAfter!==4||g.profile.name||g.profile.earned||g.profile.unlocked.length>1)};
   function accountLabel(message,error=false){cloudLabel(message,error);if(accountUser)accountUi.message.textContent=message}
   function updateAccountUi(){
     const signed=!!accountUser;
