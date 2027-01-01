@@ -622,14 +622,15 @@
     .stamp-toolbar{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.stamp-toolbar h2{font-size:23px;margin:0;letter-spacing:-.04em}.stamp-toolbar p{font-size:12px;color:#555;margin:4px 0 0}
     .stamp-filters{display:flex;border:var(--line);background:var(--chrome)}.stamp-filters button{border:0;background:transparent;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer}.stamp-filters button+button{border-left:var(--line)}.stamp-filters button[aria-pressed="true"]{background:var(--ink);color:white}
     .stamp-album{display:grid;gap:23px}.stamp-group h3{margin:0 0 10px;font-size:14px;font-weight:900;border-bottom:1px solid #aaa;padding-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}.stamp-group h3 span{font:700 11px ui-monospace,monospace;color:#555}
-    .stamp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(103px,1fr));gap:10px}
+    .stamp-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
     .stamp-card{min-width:0;padding:9px 8px 8px;border:1px solid #aaa;background:#fff;text-align:center;position:relative;display:grid;align-content:start;gap:5px}
     .stamp-card.earned{border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
     .stamp-card.next{outline:2px dashed var(--ink);outline-offset:2px}
     .stamp-art{padding:4px;background:#f5f1e8;outline:1px solid #dedbd1;box-shadow:0 1px 2px #0002;position:relative;aspect-ratio:1}
-    .stamp-art canvas{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}.stamp-card.locked canvas{filter:grayscale(.75);opacity:.60}.stamp-card.next canvas{filter:none;opacity:.9}
+    .stamp-art canvas{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}.stamp-card.locked canvas{filter:grayscale(.35);opacity:.76}.stamp-card.next canvas{filter:none;opacity:.9}
     .stamp-name{font-size:11px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}.stamp-milestone{font:700 11px ui-monospace,monospace;color:#444}.stamp-status{font-size:10px;font-weight:800;color:#666}.stamp-card.earned .stamp-status{color:var(--ink)}.stamp-empty{padding:28px;border:1px dashed #888;text-align:center;font-size:14px}
-    @media(max-width:720px){.stamp-overview{grid-template-columns:1fr 1fr}.stamp-stat:nth-child(2){border-right:0}.stamp-next{grid-column:1/-1;border-top:var(--line)}.stamp-grid{grid-template-columns:repeat(auto-fill,minmax(91px,1fr));gap:9px}.stamp-filters button{padding:8px 10px}.stamp-stat{padding:12px}.stamp-next{padding:12px}}
+    @media(max-width:720px){.stamp-overview{grid-template-columns:1fr 1fr}.stamp-stat:nth-child(2){border-right:0}.stamp-next{grid-column:1/-1;border-top:var(--line)}.stamp-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.stamp-filters button{padding:8px 10px}.stamp-stat{padding:12px}.stamp-next{padding:12px}}
+    @media(max-width:540px){.stamp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stamp-card{padding:8px}.stamp-art{max-width:150px;width:100%;margin:auto}}
     /* Study planning, review and private data tools */
     .road-window{max-width:1080px}.road-content{padding:clamp(17px,3.5vw,36px);min-width:0}
     .road-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:22px}.road-heading h1{font-size:clamp(34px,5vw,55px);letter-spacing:-.065em;line-height:1;font-weight:900;margin:0}
