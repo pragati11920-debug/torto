@@ -2,42 +2,6 @@ Torto timer audio — Freesound CC0 1.0 recordings
 License: https://creativecommons.org/publicdomain/zero/1.0/
 These public CC0 previews were trimmed, normalized, faded and re-encoded as short MP3 timer sounds.
 
-Singing bowl (singing-bowl.mp3) — s-light
-https://freesound.org/people/s-light/sounds/411486/
-CC0 1.0; source excerpt 0s to 7.5s.
-
-Soft piano (piano.mp3) — Sadiquecat
-https://freesound.org/people/Sadiquecat/sounds/794369/
-CC0 1.0; source excerpt 0s to 4s.
-
-Wind chimes (wind-chime.mp3) — _natiKatz
-https://freesound.org/people/_natiKatz/sounds/530603/
-CC0 1.0; source excerpt 0s to 6s.
-
-Wooden tap (wood-block.mp3) — hollandm
-https://freesound.org/people/hollandm/sounds/692818/
-CC0 1.0; source excerpt 0s to 0.5s.
-
-Water droplet (water-drop.mp3) — bolkmar
-https://freesound.org/people/bolkmar/sounds/451126/
-CC0 1.0; source excerpt 0s to 1.09s.
-
-Meditation gong (gong.mp3) — celldroid
-https://freesound.org/people/celldroid/sounds/692748/
-CC0 1.0; source excerpt 1.85s to 5.35s.
-
 Bamboo chimes (bamboo-chime.mp3) — Kinoton
 https://freesound.org/people/Kinoton/sounds/378430/
 CC0 1.0; source excerpt 0.85s to 6.85s.
-
-Bird chirp (bird-chirp.mp3) — burgersmoke
-https://freesound.org/people/burgersmoke/sounds/642005/
-CC0 1.0; source excerpt 16s to 22s.
-
-Crystal bell (crystal-bell.mp3) — iospyrakis
-https://freesound.org/people/iospyrakis/sounds/326368/
-CC0 1.0; source excerpt 0s to 2.5s.
-
-Temple bell (temple-bell.mp3) — tec_studio
-https://freesound.org/people/tec_studio/sounds/668646/
-CC0 1.0; source excerpt 0s to 7.5s.

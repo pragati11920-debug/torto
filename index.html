@@ -93,14 +93,9 @@
     .sound-settings{margin-top:18px;padding-top:15px;border-top:var(--line)}
     .sound-settings label{font-size:13px;font-weight:800;display:block}
     .sound-row{margin:7px 0 12px}
-    .sound-row summary{display:flex;align-items:center;justify-content:space-between;gap:8px;background:white;border:var(--line);font-size:14px;padding:10px 12px;min-height:44px;cursor:pointer;list-style:none}
-    .sound-row summary::-webkit-details-marker{display:none}
-    .sound-row summary::after{content:"▾"}
-    .sound-row[open] summary::after{content:"▴"}
-    .sound-options{border:var(--line);border-top:0;background:white;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;padding:5px}
-    .sound-choice{background:white;border:1px solid transparent;text-align:left;min-height:38px;padding:8px 10px;font:inherit;font-size:13px;cursor:pointer}
-    .sound-choice:hover{background:#e9e9e7}
-    .sound-choice[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}
+    .sound-row button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:white;border:var(--line);font-size:14px;padding:10px 12px;min-height:44px;cursor:pointer;text-align:left}
+    .sound-row button:hover{background:#e9e9e7}
+    .sound-row button:disabled{cursor:default;opacity:.65}
     .volume-row{display:flex;align-items:center;gap:12px}
     .volume-row input{flex:1;min-width:0;accent-color:#151515}
     .sound-note{font-size:12px;color:#444;margin:7px 0 0}
@@ -357,10 +352,10 @@
             <div class="settings-fields"><label for="focus-minutes">Focus time (min)<input id="focus-minutes" type="number" min="1" max="180" step="1" required value="25"></label><label for="break-minutes">Short break (min)<input id="break-minutes" type="number" min="1" max="60" step="1" required value="5"></label><label for="long-break-minutes">Long break (min)<input id="long-break-minutes" type="number" min="1" max="180" step="1" required value="15"></label><label for="long-break-after">Long break after (sessions)<input id="long-break-after" type="number" min="1" max="20" step="1" required value="4"></label></div>
             <div class="sound-settings">
               <label id="timer-sound-label">Timer sound</label>
-              <details class="sound-row" id="timer-sound"><summary id="timer-sound-summary" aria-labelledby="timer-sound-label timer-sound-name"><span id="timer-sound-name">Singing bowl</span></summary><div class="sound-options" role="group" aria-label="Choose a timer sound"><button type="button" class="sound-choice" data-sound="singing-bowl" aria-pressed="false">Singing bowl</button><button type="button" class="sound-choice" data-sound="piano" aria-pressed="false">Soft piano</button><button type="button" class="sound-choice" data-sound="wind-chime" aria-pressed="false">Wind chimes</button><button type="button" class="sound-choice" data-sound="wood-block" aria-pressed="false">Wooden tap</button><button type="button" class="sound-choice" data-sound="water-drop" aria-pressed="false">Water droplet</button><button type="button" class="sound-choice" data-sound="gong" aria-pressed="false">Meditation gong</button><button type="button" class="sound-choice" data-sound="bamboo-chime" aria-pressed="false">Bamboo chimes</button><button type="button" class="sound-choice" data-sound="bird-chirp" aria-pressed="false">Bird chirp</button><button type="button" class="sound-choice" data-sound="crystal-bell" aria-pressed="false">Crystal bell</button><button type="button" class="sound-choice" data-sound="temple-bell" aria-pressed="false">Temple bell</button><button type="button" class="sound-choice" data-sound="silent" aria-pressed="false">Silent</button></div></details>
+              <div class="sound-row"><button type="button" id="timer-sound" aria-label="Listen to bamboo chimes"><span>Bamboo chimes</span><span aria-hidden="true">▶</span></button></div>
               <label for="sound-volume">Volume <output id="sound-volume-value" for="sound-volume">65%</output></label>
               <div class="volume-row"><input id="sound-volume" type="range" min="0" max="100" step="1" value="65"></div>
-              <p class="sound-note" id="sound-note" role="status">Select a sound to listen. Plays when a focus or break timer ends. <a href="/sounds/CREDITS.txt" target="_blank" rel="noopener">Sound credits</a></p>
+              <p class="sound-note" id="sound-note" role="status">Click Bamboo chimes to listen. Plays when a focus or break timer ends. <a href="/sounds/CREDITS.txt" target="_blank" rel="noopener">Sound credits</a></p>
             </div>
             <div class="settings-actions"><button class="small-button primary" type="submit">Save settings</button><button class="small-button" id="settings-cancel" type="button">Cancel</button><p class="settings-message" id="settings-note">Changes apply to the next session if one is in progress.</p></div>
           </form>
@@ -515,14 +510,12 @@
   let state=load();
   const ui={home:$("home-view"),focus:$("focus-view"),homeNav:$("home-nav"),focusNav:$("focus-nav"),settings:$("settings-panel"),settingsToggle:$("settings-toggle"),focusMinutes:$("focus-minutes"),breakMinutes:$("break-minutes"),longBreakMinutes:$("long-break-minutes"),longBreakAfter:$("long-break-after"),cycleLabel:$("cycle-label"),modeToggle:$("mode-toggle"),phaseTabs:$("phase-tabs"),phaseFocus:$("phase-focus"),phaseBreak:$("phase-break"),phaseLongBreak:$("phase-long-break"),modeLabel:$("mode-label"),clock:$("clock"),endLabel:$("end-label"),endValue:$("end-value"),progress:$("progress-track"),fill:$("progress-fill"),start:$("start-pause"),reset:$("reset-timer"),next:$("next-phase"),task:$("session-task"),clear:$("clear-task"),status:$("shell-status"),dot:$("shell-status-dot")};
   const overlay={desktop:$("desktop-shell"),screen:$("session-screen"),clock:$("session-clock"),end:$("session-end"),pauseButton:$("session-pause"),information:$("pause-information"),reasonDisplay:$("pause-reason-display"),countdown:$("pause-countdown"),until:$("pause-until"),dialog:$("pause-dialog"),form:$("pause-form"),reason:$("pause-reason"),customLabel:$("custom-reason-label"),custom:$("custom-reason"),duration:$("pause-duration")};
-  const soundUi={menu:$("timer-sound"),summary:$("timer-sound-summary"),name:$("timer-sound-name"),volume:$("sound-volume"),value:$("sound-volume-value"),note:$("sound-note")};
-  const soundChoices=Array.from(soundUi.menu.querySelectorAll("[data-sound]"));
-  const soundIds=new Set(soundChoices.map(o=>o.dataset.sound));
-  let selectedSound="singing-bowl";
-  const soundHint="Select a sound to listen. Plays when a focus or break timer ends.";
+  const soundUi={sound:$("timer-sound"),volume:$("sound-volume"),value:$("sound-volume-value"),note:$("sound-note")};
+  const DEFAULT_SOUND="bamboo-chime";
+  const soundHint="Click Bamboo chimes to listen. Plays when a focus or break timer ends.";
   const SOUND_KEY="torto.timerAudio.v1";
-  let soundPrefs={id:"singing-bowl",volume:65};
-  try{const stored=JSON.parse(localStorage.getItem(SOUND_KEY));if(stored&&soundIds.has(stored.id)&&Number.isInteger(stored.volume)&&stored.volume>=0&&stored.volume<=100)soundPrefs=stored}catch{}
+  let soundPrefs={id:DEFAULT_SOUND,volume:65};
+  try{const stored=JSON.parse(localStorage.getItem(SOUND_KEY));if(stored&&Number.isInteger(stored.volume)&&stored.volume>=0&&stored.volume<=100)soundPrefs.volume=stored.volume}catch{}
   let audioContext=null,playingSource=null,playingGain=null,playVersion=0;
   const decodedSounds=new Map();
   const audioNote=message=>{soundUi.note.firstChild.textContent=message+" "};
@@ -562,7 +555,7 @@
       source.onended=()=>{if(playingSource===source){playingSource=null;playingGain=null}};
       source.start();
       if(preview)audioNote(soundHint);
-    }catch{if(version===playVersion){stopSound();if(preview)audioNote("Couldn't play the sound. Select it again to retry.")}}
+    }catch{if(version===playVersion){stopSound();if(preview)audioNote("Couldn't play the sound. Click Bamboo chimes again to retry.")}}
   }
   function prepareSound(){
     stopSound();
@@ -572,20 +565,12 @@
   }
   function updateSoundControls(){
     soundUi.value.value=soundUi.volume.value+"%";
-    for(const choice of soundChoices){
-      const selected=choice.dataset.sound===selectedSound;
-      choice.setAttribute("aria-pressed",String(selected));
-      if(selected)soundUi.name.textContent=choice.textContent;
-    }
+    soundUi.sound.disabled=Number(soundUi.volume.value)===0;
   }
-  soundChoices.forEach(choice=>choice.addEventListener("click",()=>{
-    selectedSound=choice.dataset.sound;
-    updateSoundControls();
-    soundUi.menu.open=false;
-    soundUi.summary.focus();
+  soundUi.sound.addEventListener("click",()=>{
     audioNote(soundHint);
-    playSound(selectedSound,Number(soundUi.volume.value),true);
-  }));
+    playSound(DEFAULT_SOUND,Number(soundUi.volume.value),true);
+  });
   soundUi.volume.addEventListener("input",()=>{updateSoundControls();if(playingGain)playingGain.gain.value=Number(soundUi.volume.value)/100;if(Number(soundUi.volume.value)===0)stopSound()});
   const presets=["Water refill","Bathroom","Stretch","Unexpected interruption"];
   const active=()=>{const t=state.mode==="pomodoro"?state.pomodoro:state.stopwatch;return t.status==="running"||!!state.pause};
@@ -819,7 +804,7 @@
   $("end-paused-session").addEventListener("click",endSession);
   function toggleSettings(open){
     ui.settings.hidden=!open;ui.settingsToggle.setAttribute("aria-expanded",String(open));stopSound();
-    if(open){ui.focusMinutes.value=state.focusMinutes;ui.breakMinutes.value=state.breakMinutes;ui.longBreakMinutes.value=state.longBreakMinutes;ui.longBreakAfter.value=state.longBreakAfter;selectedSound=soundPrefs.id;soundUi.menu.open=false;soundUi.volume.value=soundPrefs.volume;updateSoundControls();audioNote(soundHint);ui.focusMinutes.focus()}
+    if(open){ui.focusMinutes.value=state.focusMinutes;ui.breakMinutes.value=state.breakMinutes;ui.longBreakMinutes.value=state.longBreakMinutes;ui.longBreakAfter.value=state.longBreakAfter;soundUi.volume.value=soundPrefs.volume;updateSoundControls();audioNote(soundHint);ui.focusMinutes.focus()}
   }
   ui.settingsToggle.addEventListener("click",()=>toggleSettings(ui.settings.hidden));
   $("settings-cancel").addEventListener("click",()=>{toggleSettings(false);ui.settingsToggle.focus()});
@@ -827,7 +812,7 @@
     e.preventDefault();const f=Number(ui.focusMinutes.value),b=Number(ui.breakMinutes.value),l=Number(ui.longBreakMinutes.value),n=Number(ui.longBreakAfter.value);
     if(!Number.isInteger(f)||f<1||f>180||!Number.isInteger(b)||b<1||b>60||!Number.isInteger(l)||l<1||l>180||!Number.isInteger(n)||n<1||n>20)return;
     state.focusMinutes=f;state.breakMinutes=b;state.longBreakMinutes=l;state.longBreakAfter=n;
-    soundPrefs={id:selectedSound,volume:Number(soundUi.volume.value)};try{localStorage.setItem(SOUND_KEY,JSON.stringify(soundPrefs))}catch{}
+    soundPrefs={id:DEFAULT_SOUND,volume:Number(soundUi.volume.value)};try{localStorage.setItem(SOUND_KEY,JSON.stringify(soundPrefs))}catch{}
     if(state.pomodoro.status==="idle")state.pomodoro=newPomodoro(state.pomodoro.phase);
     save();toggleSettings(false);render();ui.settingsToggle.focus();
   });
