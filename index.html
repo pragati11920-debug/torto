@@ -291,6 +291,13 @@
     .phase-button{min-width:0;padding:9px 14px;white-space:nowrap}
     .cycle-label{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:#555;margin:0 0 15px;font-weight:700}
     @media(max-width:400px){.phase-button{font-size:12px;padding:9px 9px}.cycle-label{font-size:11px}}
+      .timer-sound-settings{margin-top:17px;padding-top:13px;border-top:1px solid #aaa}
+    .timer-sound-settings label{font-size:13px;font-weight:800;display:block;margin:0 0 7px}
+    .timer-sound-row{display:flex;gap:8px;align-items:stretch}
+    .timer-sound-row select{font:inherit;color:var(--ink);flex:1;min-width:0;min-height:44px;background:white;border:var(--line);border-radius:0;padding:8px 10px;font-size:14px}
+    .timer-sound-row select:focus-visible{outline:3px dashed var(--ink);outline-offset:3px}
+    .timer-sound-row button{flex:none;min-height:44px}
+    .sound-status{font-size:12px;color:#444;margin:8px 0 0}
   </style>
 </head>
 <body>
@@ -336,12 +343,13 @@
         <div class="focus-content">
           <header class="focus-heading"><div><h1 id="focus-title" tabindex="-1">Shell Mode</h1><p>Focus timer</p></div><div class="shell-mark" aria-hidden="true"><img src="/torto-logo.png" alt=""></div></header>
           <div class="timer-toolbar">
-            <button class="utility" id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-panel">⚙ Customize time</button>
+            <button class="utility" id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-panel">⚙ Customize time &amp; sound</button>
             <button class="utility" id="mode-toggle" type="button">Use stopwatch ↗</button>
           </div>
           <form id="settings-panel" class="settings-panel" hidden>
             <div class="settings-fields"><label for="focus-minutes">Focus time (min)<input id="focus-minutes" type="number" min="1" max="180" step="1" required value="25"></label><label for="break-minutes">Short break (min)<input id="break-minutes" type="number" min="1" max="60" step="1" required value="5"></label><label for="long-break-minutes">Long break (min)<input id="long-break-minutes" type="number" min="1" max="180" step="1" required value="15"></label><label for="long-break-after">Long break after (sessions)<input id="long-break-after" type="number" min="1" max="20" step="1" required value="4"></label></div>
-            <div class="settings-actions"><button class="small-button primary" type="submit">Save times</button><button class="small-button" id="settings-cancel" type="button">Cancel</button><p class="settings-message" id="settings-note">Changes apply to the next session if one is in progress.</p></div>
+            <div class="timer-sound-settings"><label for="timer-sound">Timer completion sound</label><div class="timer-sound-row"><select id="timer-sound"><option value="soft-bell">Soft bell</option><option value="classic-beep">Classic beep</option><option value="double-tap">Double tap</option><option value="pixel-ping">Pixel ping</option><option value="wood-knock">Wood knock</option><option value="glass-chime">Glass chime</option><option value="retro-alarm">Retro alarm</option><option value="low-pulse">Low pulse</option><option value="tiny-spark">Tiny spark</option><option value="clock-tick">Clock tick</option><option value="silent">Silent</option></select><button class="small-button" type="button" id="sound-preview">▶ Preview</button></div><p class="sound-status" id="sound-status" role="status" hidden></p></div>
+            <div class="settings-actions"><button class="small-button primary" type="submit">Save settings</button><button class="small-button" id="settings-cancel" type="button">Cancel</button><p class="settings-message" id="settings-note">Changes apply to the next session if one is in progress.</p></div>
           </form>
           <div class="timer-face">
             <div class="phase-tabs" id="phase-tabs" aria-label="Pomodoro phase">
@@ -461,7 +469,8 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const KEY = "torto.shell-mode.v1";
-  const fresh = () => ({version:1,focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],todos:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
+  const SOUND_IDS=["soft-bell","classic-beep","double-tap","pixel-ping","wood-knock","glass-chime","retro-alarm","low-pulse","tiny-spark","clock-tick","silent"];
+  const fresh = () => ({version:1,focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,timerSound:"soft-bell",mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],todos:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
   const isNum = n => Number.isFinite(n) && n >= 0;
   const bounded = (n,min,max,fallback) => Number.isInteger(n) && n>=min && n<=max ? n : fallback;
   function load(){
@@ -469,7 +478,7 @@
     try{
       const s=JSON.parse(localStorage.getItem(KEY));
       if(!s||s.version!==1)return d;
-      d.focusMinutes=bounded(s.focusMinutes,1,180,25);d.breakMinutes=bounded(s.breakMinutes,1,60,5);d.longBreakMinutes=bounded(s.longBreakMinutes,1,180,15);d.longBreakAfter=bounded(s.longBreakAfter,1,20,4);d.cycleCount=bounded(s.cycleCount,0,100000,0);
+      d.focusMinutes=bounded(s.focusMinutes,1,180,25);d.breakMinutes=bounded(s.breakMinutes,1,60,5);d.longBreakMinutes=bounded(s.longBreakMinutes,1,180,15);d.longBreakAfter=bounded(s.longBreakAfter,1,20,4);d.cycleCount=bounded(s.cycleCount,0,100000,0);d.timerSound=SOUND_IDS.includes(s.timerSound)?s.timerSound:"soft-bell";
       d.mode=s.mode==="stopwatch"?"stopwatch":"pomodoro";d.task=typeof s.task==="string"?s.task.slice(0,200):"";
       const p=s.pomodoro;
       if(p&&["focus","break","long-break"].includes(p.phase)&&isNum(p.duration)&&p.duration>0&&isNum(p.remaining)&&["idle","running","paused","finished"].includes(p.status)){
@@ -492,7 +501,7 @@
     }catch{return d}
   }
   let state=load();
-  const ui={home:$("home-view"),focus:$("focus-view"),homeNav:$("home-nav"),focusNav:$("focus-nav"),settings:$("settings-panel"),settingsToggle:$("settings-toggle"),focusMinutes:$("focus-minutes"),breakMinutes:$("break-minutes"),longBreakMinutes:$("long-break-minutes"),longBreakAfter:$("long-break-after"),cycleLabel:$("cycle-label"),modeToggle:$("mode-toggle"),phaseTabs:$("phase-tabs"),phaseFocus:$("phase-focus"),phaseBreak:$("phase-break"),phaseLongBreak:$("phase-long-break"),modeLabel:$("mode-label"),clock:$("clock"),endLabel:$("end-label"),endValue:$("end-value"),progress:$("progress-track"),fill:$("progress-fill"),start:$("start-pause"),reset:$("reset-timer"),next:$("next-phase"),task:$("session-task"),clear:$("clear-task"),status:$("shell-status"),dot:$("shell-status-dot")};
+  const ui={home:$("home-view"),focus:$("focus-view"),homeNav:$("home-nav"),focusNav:$("focus-nav"),settings:$("settings-panel"),settingsToggle:$("settings-toggle"),focusMinutes:$("focus-minutes"),breakMinutes:$("break-minutes"),longBreakMinutes:$("long-break-minutes"),longBreakAfter:$("long-break-after"),cycleLabel:$("cycle-label"),timerSound:$("timer-sound"),soundPreview:$("sound-preview"),soundStatus:$("sound-status"),modeToggle:$("mode-toggle"),phaseTabs:$("phase-tabs"),phaseFocus:$("phase-focus"),phaseBreak:$("phase-break"),phaseLongBreak:$("phase-long-break"),modeLabel:$("mode-label"),clock:$("clock"),endLabel:$("end-label"),endValue:$("end-value"),progress:$("progress-track"),fill:$("progress-fill"),start:$("start-pause"),reset:$("reset-timer"),next:$("next-phase"),task:$("session-task"),clear:$("clear-task"),status:$("shell-status"),dot:$("shell-status-dot")};
   const overlay={desktop:$("desktop-shell"),screen:$("session-screen"),clock:$("session-clock"),end:$("session-end"),pauseButton:$("session-pause"),information:$("pause-information"),reasonDisplay:$("pause-reason-display"),countdown:$("pause-countdown"),until:$("pause-until"),dialog:$("pause-dialog"),form:$("pause-form"),reason:$("pause-reason"),customLabel:$("custom-reason-label"),custom:$("custom-reason"),duration:$("pause-duration")};
   const presets=["Water refill","Bathroom","Stretch","Unexpected interruption"];
   const active=()=>{const t=state.mode==="pomodoro"?state.pomodoro:state.stopwatch;return t.status==="running"||!!state.pause};
@@ -590,6 +599,58 @@
     }
     state.tracking=null;
   }
+
+  // Short original notification sound effects generated locally, without music files.
+  const SOUND_PATTERNS={
+    "soft-bell":[[0,660,.7,"sine",.13,660],[0,1320,.27,"sine",.045,1320]],
+    "classic-beep":[[0,880,.2,"square",.065,880],[.32,880,.2,"square",.065,880]],
+    "double-tap":[[0,480,.10,"triangle",.15,260],[.17,480,.10,"triangle",.15,260]],
+    "pixel-ping":[[0,1000,.16,"square",.055,650],[.17,1450,.22,"square",.045,850]],
+    "wood-knock":[[0,240,.14,"triangle",.19,95],[.19,240,.14,"triangle",.17,95]],
+    "glass-chime":[[0,1360,.65,"sine",.095,1360],[.025,2710,.25,"sine",.035,2720],[.21,1360,.34,"sine",.05,1360]],
+    "retro-alarm":[[0,760,.13,"square",.06,760],[.21,760,.13,"square",.06,760],[.42,760,.13,"square",.06,760],[.63,760,.25,"square",.06,760]],
+    "low-pulse":[[0,170,.36,"triangle",.2,150],[.46,170,.36,"triangle",.2,150]],
+    "tiny-spark":[[0,1800,.15,"sine",.085,3200],[.1,2700,.20,"sine",.055,3500]],
+    "clock-tick":[[0,950,.055,"triangle",.12,230],[.22,950,.055,"triangle",.12,230],[.44,950,.055,"triangle",.12,230]]
+  };
+  let audioContext=null,alertNodes=[],audioRequest=0;
+  function soundMessage(message){set(ui.soundStatus,message);ui.soundStatus.hidden=!message}
+  function unlockAudio(){
+    try{
+      const Audio=window.AudioContext||window.webkitAudioContext;
+      if(!Audio)return Promise.resolve(null);
+      if(!audioContext||audioContext.state==="closed")audioContext=new Audio();
+      return audioContext.state==="running"?Promise.resolve(audioContext):audioContext.resume().then(()=>audioContext.state==="running"?audioContext:null).catch(()=>null);
+    }catch{return Promise.resolve(null)}
+  }
+  function stopAlert(){
+    ++audioRequest;
+    for(const entry of alertNodes){try{entry.osc.stop();entry.osc.disconnect();entry.gain.disconnect()}catch{}}
+    alertNodes=[];
+  }
+  async function playAlert(name,preview=false){
+    stopAlert();
+    if(name==="silent")return;
+    const request=audioRequest,pattern=SOUND_PATTERNS[name]||SOUND_PATTERNS["soft-bell"];
+    const ctx=preview?await unlockAudio():audioContext;
+    if(request!==audioRequest)return;
+    if(!ctx||ctx.state!=="running"){if(preview)soundMessage("Audio is unavailable. Check your browser sound settings.");return}
+    const start=ctx.currentTime+.035;
+    try{
+      for(const [offset,freq,length,type,level,endFreq] of pattern){
+        const osc=ctx.createOscillator(),gain=ctx.createGain(),t=start+offset,end=t+length;
+        osc.type=type;osc.frequency.setValueAtTime(freq,t);osc.frequency.exponentialRampToValueAtTime(Math.max(20,endFreq),end);
+        gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(level,t+Math.min(.012,length/4));gain.gain.exponentialRampToValueAtTime(.0001,end);
+        osc.connect(gain);gain.connect(ctx.destination);const entry={osc,gain};alertNodes.push(entry);
+        osc.onended=()=>{try{osc.disconnect();gain.disconnect()}catch{}alertNodes=alertNodes.filter(x=>x!==entry)};
+        osc.start(t);osc.stop(end+.015);
+      }
+      if(preview)soundMessage("");
+    }catch{if(preview)soundMessage("Couldn't play this sound. Try again.")}
+  }
+  ui.soundPreview.addEventListener("click",()=>playAlert(ui.timerSound.value,true));
+  ui.timerSound.addEventListener("change",()=>{stopAlert();ui.soundPreview.disabled=ui.timerSound.value==="silent";soundMessage("")});
+
   function checkCompletion(now=Date.now()){
     if(state.pause&&now>=state.pause.resumeAt){
       const q=state.pause;state.pause=null;
@@ -599,7 +660,7 @@
     }
     const p=state.pomodoro;
     if(p.status==="running"&&p.deadline<=now){
-      recordSession("completed",p.deadline,"pomodoro");if(p.phase==="focus")state.cycleCount=Math.min(100000,state.cycleCount+1);else if(p.phase==="long-break")state.cycleCount=0;p.remaining=0;p.deadline=null;p.status="finished";save();
+      recordSession("completed",p.deadline,"pomodoro");if(p.phase==="focus")state.cycleCount=Math.min(100000,state.cycleCount+1);else if(p.phase==="long-break")state.cycleCount=0;p.remaining=0;p.deadline=null;p.status="finished";save();playAlert(state.timerSound);
     }
   }
   function render(){
@@ -658,6 +719,7 @@
     }
   }
   function startPause(){
+    if(state.timerSound!=="silent")unlockAudio();
     checkCompletion();if(state.pause)return;const now=Date.now();
     if(state.mode==="pomodoro"){
       if(state.pomodoro.status==="running"){openPauseDialog();return}
@@ -726,16 +788,16 @@
   $("end-paused-session").addEventListener("click",endSession);
   function toggleSettings(open){
     ui.settings.hidden=!open;ui.settingsToggle.setAttribute("aria-expanded",String(open));
-    if(open){ui.focusMinutes.value=state.focusMinutes;ui.breakMinutes.value=state.breakMinutes;ui.longBreakMinutes.value=state.longBreakMinutes;ui.longBreakAfter.value=state.longBreakAfter;ui.focusMinutes.focus()}
+    if(open){ui.focusMinutes.value=state.focusMinutes;ui.breakMinutes.value=state.breakMinutes;ui.longBreakMinutes.value=state.longBreakMinutes;ui.longBreakAfter.value=state.longBreakAfter;ui.timerSound.value=state.timerSound;ui.soundPreview.disabled=state.timerSound==="silent";soundMessage("");ui.focusMinutes.focus()}
   }
   ui.settingsToggle.addEventListener("click",()=>toggleSettings(ui.settings.hidden));
   $("settings-cancel").addEventListener("click",()=>{toggleSettings(false);ui.settingsToggle.focus()});
   ui.settings.addEventListener("submit",e=>{
     e.preventDefault();const f=Number(ui.focusMinutes.value),b=Number(ui.breakMinutes.value),l=Number(ui.longBreakMinutes.value),n=Number(ui.longBreakAfter.value);
     if(!Number.isInteger(f)||f<1||f>180||!Number.isInteger(b)||b<1||b>60||!Number.isInteger(l)||l<1||l>180||!Number.isInteger(n)||n<1||n>20)return;
-    state.focusMinutes=f;state.breakMinutes=b;state.longBreakMinutes=l;state.longBreakAfter=n;
+    state.focusMinutes=f;state.breakMinutes=b;state.longBreakMinutes=l;state.longBreakAfter=n;state.timerSound=SOUND_IDS.includes(ui.timerSound.value)?ui.timerSound.value:"soft-bell";
     if(state.pomodoro.status==="idle")state.pomodoro=newPomodoro(state.pomodoro.phase);
-    save();toggleSettings(false);render();ui.settingsToggle.focus();
+    stopAlert();save();toggleSettings(false);render();ui.settingsToggle.focus();
   });
   ui.start.addEventListener("click",startPause);ui.reset.addEventListener("click",reset);ui.next.addEventListener("click",nextPhase);
   ui.phaseFocus.addEventListener("click",()=>selectPhase("focus"));ui.phaseBreak.addEventListener("click",()=>selectPhase("break"));ui.phaseLongBreak.addEventListener("click",()=>selectPhase("long-break"));ui.modeToggle.addEventListener("click",toggleMode);
