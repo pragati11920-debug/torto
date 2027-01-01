@@ -25,3 +25,17 @@ Torto is a **vibe-coded productivity web app** for students and anyone who wants
 ## About
 
 Torto is a personal project built through **vibe coding**: an iterative, AI-assisted creative development process guided by real use, feedback and continuous improvements.
+
+## What I learned from vibe coding Torto
+
+Building Torto from a simple landing page into a working productivity app helped me learn how a software project evolves beyond the initial idea.
+
+- **Frontend development:** I learned how HTML, CSS and JavaScript work together to create interactive interfaces, and why responsive design matters.
+- **Product design:** I learned to turn ideas into usable features, rethink layouts based on real usage, and prioritize simplicity over adding unnecessary features.
+- **State and data management:** I gained a better understanding of how tasks, timers, habits and user settings are stored, updated and synced without losing existing data.
+- **Authentication and databases:** Working with Supabase introduced me to Google OAuth, email authentication, account-specific data and the importance of privacy and access controls.
+- **Version control and deployment:** I learned how GitHub commits, Vercel deployments and a continuous development workflow connect.
+- **Testing and debugging:** I learned to identify issues, communicate what isn't working, test changes and refine the app incrementally.
+- **Working with AI:** Vibe coding taught me how to give specific instructions, break larger problems into smaller changes, evaluate AI-generated code and functionality, and iterate rather than blindly accept the first result.
+
+The biggest takeaway for me is that vibe coding is not just about asking AI to generate an app. It is about knowing what I want to build, making thoughtful product decisions, understanding how the pieces fit together, and taking responsibility for testing and improving the result.
