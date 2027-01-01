@@ -99,7 +99,7 @@
     .side-link:hover{background:#f0f0ee;border-color:var(--ink)}
     .side-link[aria-current="page"]{background:var(--ink);color:white;border-color:var(--ink);box-shadow:3px 3px 0 #888}
     .side-glyph{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:19px;line-height:1;text-align:center;width:24px;flex:none}
-    .workspace{min-width:0;align-content:center;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px)}
+    .workspace{min-width:0;grid-template-columns:minmax(0,1fr);align-content:center;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px)}
     .focus-window{max-width:850px}
     .focus-content{padding:clamp(21px,4vw,45px)}
     .focus-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:24px}
@@ -329,17 +329,25 @@
     .progress-panel-title{background:var(--chrome);border-bottom:var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:11px 14px}
     .progress-panel-title h2{font-size:15px;font-weight:900;margin:0}
     .progress-panel-title span{font-size:11px;color:#444;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-    .chart-body{padding:18px 15px 12px}
-    .chart-scroll{overflow-x:auto;padding:3px 0 4px}
-    .activity-chart{height:185px;display:grid;align-items:stretch;gap:5px;border-bottom:var(--line);padding:0 0 8px}
-    .activity-chart.dense{min-width:660px}
-    .day-bar{display:grid;grid-template-rows:20px minmax(0,1fr) 24px;gap:6px;min-width:0;justify-items:center}
-    .bar-duration{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;height:20px;align-self:end;white-space:nowrap;color:#333}
-    .bar-track{width:min(100%,48px);height:100%;align-self:end;display:flex;align-items:flex-end;position:relative;background:repeating-linear-gradient(to top,#e3e3e1 0,#e3e3e1 1px,transparent 1px,transparent 25%);overflow:hidden}
+    .chart-body{padding:18px 15px 12px;min-width:0}
+    .chart-scroll{display:grid;grid-template-columns:44px minmax(0,1fr);gap:7px;width:100%;min-width:0;padding:6px 0 4px;overflow:hidden}
+    .chart-axis{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;min-width:0;padding:0 4px 30px 0;border-right:1px solid #aaa;font:700 10px ui-monospace,SFMono-Regular,Consolas,monospace;color:#555}
+    .chart-axis span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1}
+    .activity-chart{height:185px;display:grid;grid-template-rows:minmax(0,1fr);align-items:stretch;gap:5px;width:100%;min-width:0;max-width:100%;border-bottom:var(--line);padding:0 0 6px;overflow:hidden}
+    .activity-chart.dense{gap:2px}
+    .day-bar{min-width:0;height:100%}
+    .activity-day{display:grid;grid-template-rows:minmax(0,1fr) 22px;gap:5px;align-items:stretch;justify-items:center;min-width:0;width:100%;height:100%;border:0;padding:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    .activity-day:focus-visible{outline:2px dashed var(--ink);outline-offset:-2px}
+    .activity-day[aria-pressed="true"] .bar-track{box-shadow:inset 0 0 0 1px #999}
+    .activity-day[aria-pressed="true"] .day-label{text-decoration:underline;text-underline-offset:3px}
+    .bar-track{width:min(100%,48px);height:100%;min-width:0;align-self:end;display:flex;align-items:flex-end;position:relative;background:repeating-linear-gradient(to top,#e3e3e1 0,#e3e3e1 1px,transparent 1px,transparent 25%);overflow:hidden}
     .bar-fill{width:100%;min-height:0;background:repeating-linear-gradient(135deg,#202020 0,#202020 4px,#7c7c7c 4px,#7c7c7c 5px);border:1px solid #151515}
     .bar-fill.zero{border:0;background:#c8c8c8;height:2px!important}
-    .day-label{font-size:11px;font-weight:700;text-align:center;line-height:1.1;white-space:nowrap}
-    .dense .bar-duration{font-size:9px}.dense .day-label{font-size:10px}
+    .day-label{width:100%;min-width:0;font-size:11px;font-weight:700;text-align:center;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:clip}
+    .dense .day-label{font-size:9px}
+    .chart-readout{min-height:20px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 8px;font:700 12px ui-monospace,SFMono-Regular,Consolas,monospace}
+    .chart-readout strong{font-size:14px;overflow-wrap:anywhere;text-align:right}
+    @media(max-width:480px){.chart-scroll{grid-template-columns:35px minmax(0,1fr);gap:5px}.chart-axis{font-size:9px;padding-right:3px}.activity-chart.dense{gap:1px}.dense .day-label{font-size:8px}}
     .chart-note{font-size:12px;margin:12px 0 0;color:#555;line-height:1.4}
     .progress-split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
     .session-list,.pause-list{list-style:none;margin:0;padding:0}
@@ -357,7 +365,7 @@
     .progress-foot{font-size:11px;line-height:1.4}
     @media(max-width:1020px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.progress-split{grid-template-columns:1fr}}
     @media(max-width:720px){
-      .progress-content{padding:19px 13px}.progress-heading{gap:10px;margin-bottom:18px}.stats-grid{gap:9px;margin-bottom:18px}.stat-card{padding:13px 10px}.stat-value{font-size:25px}.chart-body{padding:13px 9px 9px}.activity-chart{gap:3px;height:155px}.bar-duration{font-size:9px}.day-label{font-size:10px}.progress-panel{margin-bottom:17px}.sidebar-links{gap:4px}.side-link{font-size:12px;gap:5px;padding-left:4px;padding-right:4px}.side-glyph{width:19px}.sidebar-collapsed .side-link{width:39px}
+      .progress-content{padding:19px 13px}.progress-heading{gap:10px;margin-bottom:18px}.stats-grid{gap:9px;margin-bottom:18px}.stat-card{padding:13px 10px}.stat-value{font-size:25px}.chart-body{padding:13px 9px 9px}.activity-chart{gap:3px;height:155px}.day-label{font-size:10px}.progress-panel{margin-bottom:17px}.sidebar-links{gap:4px}.side-link{font-size:12px;gap:5px;padding-left:4px;padding-right:4px}.side-glyph{width:19px}.sidebar-collapsed .side-link{width:39px}
     }
     @media(max-width:360px){.sidebar .side-link{font-size:11px}.sidebar .side-glyph{font-size:16px;width:16px}.sidebar-toggle{width:27px}.stat-value{font-size:21px}}
 
@@ -443,8 +451,8 @@
     .friends-empty{padding:16px;color:#555;font-size:13px;line-height:1.5}.friends-status{font-size:13px;font-weight:800;margin:0 0 16px;overflow-wrap:anywhere}
     .friends-display-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 20px}.friends-display-title h2{font-size:clamp(25px,4vw,40px);letter-spacing:-.045em;margin:0;overflow-wrap:anywhere}
     .friends-profile-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}.friends-profile-summary>div{border:var(--line);background:#f3f3f1;padding:12px}.friends-profile-summary span{display:block;font-size:12px;font-weight:700;color:#555}.friends-profile-summary strong{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:27px;display:block;margin-top:5px}
-    .friends-focus-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:155px;gap:7px;border-bottom:var(--line)}
-    .friends-focus-day{display:grid;grid-template-rows:20px minmax(0,1fr) 24px;gap:4px;min-width:0;text-align:center;font-size:10px;font-weight:800}
+    .friends-focus-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:155px;gap:7px;border-bottom:var(--line);min-width:0;width:100%;max-width:100%;overflow:hidden}
+    .friends-focus-day{display:grid;grid-template-rows:20px minmax(0,1fr) 24px;gap:4px;min-width:0;text-align:center;font-size:10px;font-weight:800}.friends-focus-day>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .friends-focus-track{display:flex;align-items:flex-end;background:#eee}.friends-focus-fill{width:100%;background:repeating-linear-gradient(135deg,#151515 0 4px,#777 4px 5px);min-height:2px}
     .friends-task-row{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #ddd;font-size:14px}.friends-task-row:last-child{border-bottom:0}
     .friends-task-row strong{font-size:14px;flex:1;min-width:0;overflow-wrap:anywhere}.friends-task-row small{color:#555;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px}
@@ -971,7 +979,7 @@
           </div>
           <section class="progress-panel" aria-labelledby="activity-title">
             <div class="progress-panel-title"><h2 id="activity-title">Daily focus time</h2><span id="activity-range"></span></div>
-            <div class="chart-body"><div class="chart-scroll"><div class="activity-chart" id="activity-chart" role="list" aria-label="Focus duration by day"></div></div><p class="chart-note" id="activity-note">Break time is excluded.</p></div>
+            <div class="chart-body"><div class="chart-readout" aria-live="polite"><span id="activity-selected-day">Today</span><strong id="activity-selected-duration">0m</strong></div><div class="chart-scroll"><div class="chart-axis" id="activity-axis" aria-hidden="true"></div><div class="activity-chart" id="activity-chart" role="list" aria-label="Daily focus duration; select a day to see the exact time"></div></div><p class="chart-note" id="activity-note">Break time is excluded.</p></div>
           </section>
 
           <section class="progress-panel" aria-labelledby="todo-progress-title"><div class="progress-panel-title"><h2 id="todo-progress-title">To-do progress</h2><a href="#todos" style="font-size:12px;font-weight:800;text-underline-offset:3px">Open daily list ↗</a></div>
@@ -2182,6 +2190,14 @@
     }
     for(const entry of [...groups.values()].sort((a,b)=>b.count-a.count)){summary.append(node("span","early-end-chip",entry.reason+" · "+Math.round(entry.count/logs.length*100)+"%"))}
   }
+  // Keep the chart footprint constant. A readable time axis grows, not the chart width.
+  function focusChartScale(values){
+    const peak=Math.max(0,...values.filter(v=>Number.isFinite(v)&&v>=0))/60000;
+    const steps=[15,30,60,120,180,240,360,480,720,1440],step=steps.find(n=>n*4>=peak)||Math.max(1440,Math.ceil(peak/240)*60);
+    return {maxMs:step*4*60000,ticks:[4,3,2,1,0].map(n=>n*step)};
+  }
+  function focusAxisLabel(minutes){return minutes===0?"0":minutes<60?minutes+"m":minutes%60===0?minutes/60+"h":Math.floor(minutes/60)+"h "+minutes%60+"m"}
+  let focusChartSelectedDay="";
   function renderProgress(){
     if(progressUi.view.hidden||$("progress-overview").hidden)return;
     const all=state.sessionHistory.filter(loggedFocusSession);
@@ -2203,19 +2219,28 @@
     set(progressUi.time,timeText(sessions.reduce((sum,x)=>sum+x.activeMs,0)));
     set(progressUi.sessions,String(sessions.length));set(progressUi.streak,streak+" "+(streak===1?"day":"days"));set(progressUi.pauses,String(selectedPauses.length));
     set(progressUi.range,period===1?"Today · "+shortDate(now):shortDate(days[0])+" – "+shortDate(days[days.length-1]));
-    const max=Math.max(...totals.values(),60000);
+    const scale=focusChartScale([...totals.values()]);
     progressUi.chart.style.gridTemplateColumns="repeat("+period+",minmax(0,1fr))";progressUi.chart.classList.toggle("dense",period===30);
+    $("activity-axis").replaceChildren(...scale.ticks.map(minutes=>{const tick=node("span","",focusAxisLabel(minutes));tick.title=focusAxisLabel(minutes);return tick}));
     progressUi.chart.replaceChildren();
+    if(!totals.has(focusChartSelectedDay))focusChartSelectedDay=today;
+    function selectChartDay(key){
+      focusChartSelectedDay=key;
+      set($("activity-selected-day"),new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric"}).format(dateFromKey(key)));
+      set($("activity-selected-duration"),timeText(totals.get(key)||0,true));
+      for(const btn of progressUi.chart.querySelectorAll(".activity-day"))btn.setAttribute("aria-pressed",String(btn.dataset.day===key));
+    }
     days.forEach((date,i)=>{
-      const ms=totals.get(keys[i])||0,duration=timeText(ms),label=shortDate(date);
-      const col=node("div","day-bar");col.setAttribute("role","listitem");col.setAttribute("aria-label",label+": "+duration);col.title=label+": "+duration;
-      const amount=node("div","bar-duration",period<=7&&ms>0?duration:"");
-      const track=node("div","bar-track");const fill=node("div","bar-fill"+(ms===0?" zero":""));fill.style.height=ms===0?"2px":Math.max(.8,ms/max*100)+"%";track.append(fill);
+      const key=keys[i],ms=totals.get(key)||0,duration=timeText(ms,true),label=shortDate(date);
+      const col=node("div","day-bar");col.setAttribute("role","listitem");
+      const button=node("button","activity-day");button.type="button";button.dataset.day=key;button.setAttribute("aria-label",label+": "+duration);button.title=label+": "+duration;
+      const track=node("div","bar-track"),fill=node("div","bar-fill"+(ms===0?" zero":""));fill.style.height=ms===0?"2px":Math.max(.8,Math.min(100,ms/scale.maxMs*100))+"%";track.append(fill);
       const showLabel=period===7||i===0||i===period-1||i%5===4;
-      const dayLabel=node("div","day-label",showLabel?(period===1?"Today":period===7?new Intl.DateTimeFormat(undefined,{weekday:"short"}).format(date):String(date.getDate())):"");
-      col.append(amount,track,dayLabel);progressUi.chart.append(col);
+      const dayLabel=node("span","day-label",showLabel?(period===1?"Today":period===7?new Intl.DateTimeFormat(undefined,{weekday:"short"}).format(date):String(date.getDate())):"");
+      button.append(track,dayLabel);button.addEventListener("click",()=>selectChartDay(key));col.append(button);progressUi.chart.append(col);
     });
-    set(progressUi.note,sessions.length?"Breaks are excluded. Sessions count toward the day they finish.":"No focus time recorded in this period yet.");
+    selectChartDay(focusChartSelectedDay);
+    set(progressUi.note,sessions.length?"Select any bar for its exact focus time. Breaks are excluded.":"No focus time recorded in this period yet.");
     progressUi.recent.replaceChildren();progressUi.recentEmpty.hidden=sessions.length>0;
     [...sessions].sort((a,b)=>b.endedAt-a.endedAt).slice(0,12).forEach(s=>{
       const row=node("li","session-row"),left=node("div"),task=node("p","session-task-name",s.task?.trim()||"Untitled session");
