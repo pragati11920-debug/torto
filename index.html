@@ -448,6 +448,29 @@
     .todo-edit{flex:1;min-width:0;border:var(--line);background:white;padding:8px;font-size:15px}
     .todo-empty{padding:24px 14px;color:#555;font-size:14px;line-height:1.5}
     .todo-error{margin:0 0 12px;font-size:13px;color:#333;font-weight:800}
+    .task-change-dialog{width:min(480px,calc(100% - 32px));max-height:calc(100dvh - 40px);padding:0;border:var(--line);background:var(--paper);color:var(--ink);box-shadow:6px 6px 0 var(--ink);overflow:auto}
+    .task-change-dialog::backdrop{background:#15151599}
+    .task-change-body{padding:21px}.task-change-body h2{font-size:26px;letter-spacing:-.055em;margin:0 0 8px;font-weight:900}
+    .task-change-body>p{font-size:13px;color:#555;line-height:1.45;margin:0 0 14px}
+    .task-change-preview{border:var(--line);background:#eee;padding:12px;margin-bottom:16px;display:grid;gap:9px}
+    .task-change-preview p{font-size:13px;line-height:1.4;margin:0;overflow-wrap:anywhere}.task-change-preview b{display:block;font-size:10px;color:#555;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+    .task-change-body label{font-weight:800;font-size:13px;display:block}
+    .task-change-body textarea{display:block;width:100%;min-height:92px;resize:vertical;margin-top:7px;padding:9px;border:var(--line);border-radius:0;background:white;font:inherit;font-size:14px;color:var(--ink)}
+    .task-change-body textarea:focus-visible{outline:3px dashed var(--ink);outline-offset:3px}
+    .task-change-count{font-size:11px;color:#555;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;text-align:right;margin:4px 0 12px}
+    .task-change-body .task-change-confirm-label{display:flex;align-items:flex-start;gap:9px;font-size:12px;font-weight:700;line-height:1.4;padding:12px 0;border-top:1px solid #ccc}
+    .task-change-confirm-label input{appearance:none;border:var(--line);width:18px;height:18px;flex:none;margin:0;background:white;display:grid;place-items:center}.task-change-confirm-label input:checked{background:var(--ink);color:white}.task-change-confirm-label input:checked:after{content:"✓";font-size:13px;font-weight:900}
+    .task-change-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.task-change-actions .timer-control{min-width:0;padding:9px 13px;font-size:13px}
+    .task-change-error{font-size:12px;font-weight:800;margin:5px 0 0;color:#333}
+    .task-audit-list{list-style:none;margin:0;padding:0;max-height:380px;overflow:auto}
+    .task-audit-row{padding:13px 14px;border-bottom:1px solid #d0d0ce;display:grid;gap:6px}
+    .task-audit-row:last-child{border-bottom:0}.task-audit-row strong{font-size:14px;overflow-wrap:anywhere}
+    .task-audit-meta{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;line-height:1.45;color:#555;overflow-wrap:anywhere}
+    .task-audit-reason{font-size:13px;line-height:1.45;background:#eee;border-left:3px solid var(--ink);margin:0;padding:8px 9px;overflow-wrap:anywhere}
+    .task-audit-before{font-size:12px;color:#555;text-decoration:line-through;overflow-wrap:anywhere}
+    .task-audit-note{font-size:11px;color:#555;padding:10px 14px;margin:0;border-top:1px solid #ddd}
+    .task-audit-count{font-weight:800;white-space:nowrap}
+    @media(max-width:520px){.task-change-body{padding:16px}.task-audit-row{padding:11px 10px}}
     .todo-progress-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px 14px}
     .todo-progress-metric{border:1px solid #aaa;padding:10px;background:#f5f5f3}
     .todo-progress-metric .stat-label{margin-bottom:5px}
@@ -681,6 +704,10 @@
             <ul class="todo-day-list" id="todo-day-list"></ul><div class="progress-empty todo-progress-empty" id="todo-progress-empty">No tasks planned in this period yet.</div>
           </section>
           <div class="progress-split">
+            <section class="progress-panel" aria-labelledby="deleted-tasks-title"><div class="progress-panel-title"><h2 id="deleted-tasks-title">Deleted tasks</h2><span id="deleted-task-count" class="task-audit-count">0 archived</span></div><ul id="deleted-task-list" class="task-audit-list"></ul><div id="deleted-task-empty" class="progress-empty">No tasks archived yet.</div><p class="task-audit-note">All-time archive · deleted tasks still count in their original day's planned progress.</p></section>
+            <section class="progress-panel" aria-labelledby="edited-tasks-title"><div class="progress-panel-title"><h2 id="edited-tasks-title">Edited tasks</h2><span id="edited-task-count" class="task-audit-count">0 changes</span></div><ul id="edited-task-list" class="task-audit-list"></ul><div id="edited-task-empty" class="progress-empty">No task edits logged yet.</div><p class="task-audit-note">All-time history · previous versions and reasons are kept privately.</p></section>
+          </div>
+          <div class="progress-split">
             <section class="progress-panel" aria-labelledby="recent-title"><div class="progress-panel-title"><h2 id="recent-title">Recent sessions</h2></div><ul class="session-list" id="recent-sessions"></ul><div class="progress-empty" id="sessions-empty">No focus sessions logged yet. <a href="#focus">Start a Shell Mode session ↗</a></div></section>
             <section class="progress-panel" aria-labelledby="pauses-title"><div class="progress-panel-title"><h2 id="pauses-title">Pause breakdown</h2><span id="pause-breakdown-total">By frequency</span></div><ul class="pause-list" id="pause-reasons"></ul><div class="progress-empty" id="pauses-empty">No pauses logged in this period.</div></section>
           </div>
@@ -737,7 +764,19 @@
     </form>
   </dialog>
 
-<dialog id="account-dialog" aria-labelledby="account-title">
+<dialog id="task-change-dialog" class="task-change-dialog" aria-labelledby="task-change-heading">
+   <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / task-review.log</div><div class="window-lines"></div></div>
+   <form id="task-change-form" class="task-change-body">
+     <h2 id="task-change-heading">Review this change</h2><p id="task-change-intro"></p>
+     <div class="task-change-preview"><p><b>Original task</b><span id="task-change-before"></span></p><p id="task-change-after-row" hidden><b>New version</b><span id="task-change-after"></span></p></div>
+     <label for="task-change-reason">Why are you making this change?<textarea id="task-change-reason" required minlength="12" maxlength="400" placeholder="Write a specific reason (at least 12 characters)…"></textarea></label>
+     <div id="task-change-count" class="task-change-count">0 / 12 minimum</div>
+     <label class="task-change-confirm-label"><input type="checkbox" id="task-change-ack" required><span id="task-change-ack-text">I understand this change and its reason will be recorded in Progress.</span></label>
+     <p id="task-change-error" class="task-change-error" role="alert" hidden></p>
+     <div class="task-change-actions"><button class="timer-control start" id="task-change-submit" type="submit" disabled>Confirm change</button><button class="timer-control" id="task-change-cancel" type="button">Cancel review</button></div>
+   </form>
+ </dialog>
+ <dialog id="account-dialog" aria-labelledby="account-title">
   <h2 id="account-title">Your account</h2>
   <p id="account-email" class="account-email" hidden></p>
   <p id="account-message" role="status">Sign in or create an account to sync your focus history, to-dos, avatars and points across devices.</p>
@@ -803,7 +842,7 @@
     if(availablePoints(profile)<avatar.cost)return "insufficient";
     profile.unlocked.push(id);profile.avatar=id;return "purchased";
   }
-  const fresh = () => ({version:1,profile:freshProfile(),focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],totalFocusMs:0,todos:[],habits:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
+  const fresh = () => ({version:1,profile:freshProfile(),focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],totalFocusMs:0,todos:[],todoChanges:[],habits:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
   const isNum = n => Number.isFinite(n) && n >= 0;
   const bounded = (n,min,max,fallback) => Number.isInteger(n) && n>=min && n<=max ? n : fallback;
   const cleanTodoTime=value=>typeof value==="string"&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)?value:"";
@@ -823,6 +862,21 @@
       ids.add(x.id);
       const checks=Array.isArray(x.checks)?[...new Set(x.checks.filter(k=>habitValidDate(k)&&k>=x.start))].sort():[];
       result.push({id:x.id,name:x.name.trim().slice(0,70),start:x.start,checks});
+    }
+    return result;
+  }
+  function restoreTodoRecord(t){
+    if(!t||typeof t.id!=="string"||typeof t.text!=="string"||!t.text.trim()||!habitValidDate(t.date))return null;
+    return {id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,time:cleanTodoTime(t.time),endTime:cleanTodoTime(t.endTime),done:t.done===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null};
+  }
+  function restoreTodoChanges(raw){
+    if(!Array.isArray(raw))return [];
+    const seen=new Set(),result=[];
+    for(const c of raw){
+      if(!c||typeof c.id!=="string"||seen.has(c.id)||!["edit","delete"].includes(c.kind)||!isNum(c.at)||c.at>8640000000000000||typeof c.reason!=="string"||!c.reason.trim())continue;
+      const before=restoreTodoRecord(c.before),after=c.kind==="edit"?restoreTodoRecord(c.after):null;
+      if(!before||(c.kind==="edit"&&(!after||after.id!==before.id)))continue;
+      seen.add(c.id);result.push({id:c.id,kind:c.kind,at:c.at,reason:c.reason.trim().slice(0,400),before,after});
     }
     return result;
   }
@@ -849,6 +903,7 @@
       d.totalFocusMs=Math.max(isNum(s.totalFocusMs)?s.totalFocusMs:0,totalFocusFromHistory(d.sessionHistory));
       d.profile=restoreProfile(s.profile,d.sessionHistory);
       d.todos=Array.isArray(s.todos)?s.todos.filter(t=>t&&typeof t.id==="string"&&typeof t.text==="string"&&t.text.trim()&&typeof t.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t=>({id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,time:cleanTodoTime(t.time),endTime:cleanTodoTime(t.endTime),done:t.done===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null})):[];
+      d.todoChanges=restoreTodoChanges(s.todoChanges);
       d.habits=restoreHabits(s.habits);
       if(s.tracking&&typeof s.tracking.id==="string"&&isNum(s.tracking.startedAt)&&["pomodoro","stopwatch"].includes(s.tracking.mode)){d.tracking={id:s.tracking.id.slice(0,80),mode:s.tracking.mode,phase:["focus","break","long-break"].includes(s.tracking.phase)?s.tracking.phase:"focus",task:typeof s.tracking.task==="string"?s.tracking.task.slice(0,200):"",startedAt:s.tracking.startedAt}}
       const q=s.pause;
@@ -1238,17 +1293,15 @@
     selectedDate=key;editingId=null;todoUi.date.value=key;todoError("");renderTodos();
   }
   function shiftTodoDate(amount){const d=dateFromKey(selectedDate);d.setDate(d.getDate()+amount);chooseTodoDate(dayKey(d))}
-  function fitsTodoStorage(todos){
-    try{return new TextEncoder().encode(JSON.stringify({...state,todos})).length<380000}catch{return false}
+  function fitsTodoStorage(todos,todoChanges=state.todoChanges){
+    try{return new TextEncoder().encode(JSON.stringify({...state,todos,todoChanges})).length<380000}catch{return false}
   }
-  function setTodos(todos){
-    if(!fitsTodoStorage(todos)){todoError("Your saved history is full. Delete an old task before adding more.");return false}
-    state.todos=todos;todoError("");save();render();return true;
+  function setTodos(todos,todoChanges=state.todoChanges){
+    if(!fitsTodoStorage(todos,todoChanges)){todoError("Saved history is full. Your existing tasks and archive have been kept.");return false}
+    state.todos=todos;state.todoChanges=todoChanges;todoError("");save();render();return true;
   }
   function removeTask(id){
-    const t=state.todos.find(t=>t.id===id);if(!t)return;
-    if(!confirm("Delete this task?"))return;
-    editingId=null;setTodos(state.todos.filter(t=>t.id!==id));
+    const t=state.todos.find(t=>t.id===id);if(t)reviewTaskChange("delete",t,null);
   }
   function toggleTask(id,done){setTodos(state.todos.map(t=>t.id===id?{...t,done,completedAt:done?Date.now():null}:t))}
   function displayTodoTime(value){
@@ -1288,6 +1341,38 @@
     if(start&&end&&end<=start){todoError("End time must be later than the start time.");return false}
     return true;
   }
+  const taskChangeUi={dialog:$("task-change-dialog"),form:$("task-change-form"),heading:$("task-change-heading"),intro:$("task-change-intro"),before:$("task-change-before"),afterRow:$("task-change-after-row"),after:$("task-change-after"),reason:$("task-change-reason"),count:$("task-change-count"),ack:$("task-change-ack"),ackText:$("task-change-ack-text"),submit:$("task-change-submit"),error:$("task-change-error")};
+  let pendingTaskChange=null;
+  function taskSnapshotText(t){return t.text+" · "+(t.time||t.endTime?displayTodoRange(t.time,t.endTime):"Unscheduled")+" · "+t.date}
+  function taskChangeReasonValid(value){return typeof value==="string"&&value.trim().length>=12&&value.trim().length<=400}
+  function taskChangeError(message){set(taskChangeUi.error,message);taskChangeUi.error.hidden=!message}
+  function updateTaskChangeControls(){const length=taskChangeUi.reason.value.trim().length;set(taskChangeUi.count,length+(length<12?" / 12 minimum":" / 400"));taskChangeUi.submit.disabled=!pendingTaskChange||!taskChangeReasonValid(taskChangeUi.reason.value)||!taskChangeUi.ack.checked}
+  function reviewTaskChange(kind,before,after){
+    if(taskChangeUi.dialog.open)return;
+    pendingTaskChange={kind,before:{...before},after:after?{...after}:null,owner:accountUser?.id||null};
+    const deleting=kind==="delete";taskChangeUi.form.reset();taskChangeError("");
+    set(taskChangeUi.heading,deleting?"Delete this task?":"Review your edit");
+    set(taskChangeUi.intro,deleting?"This task will leave your to-do list, but the original task and your reason will remain in Progress.":"The original and revised task will both be saved in your edit history.");
+    set(taskChangeUi.before,taskSnapshotText(before));taskChangeUi.afterRow.hidden=deleting;if(after)set(taskChangeUi.after,taskSnapshotText(after));
+    set(taskChangeUi.ackText,deleting?"I understand this task will be archived and remain in my planned progress.":"I understand the original task and my reason will stay in my edit history.");
+    set(taskChangeUi.submit,deleting?"Confirm & archive":"Confirm edit");set($("task-change-cancel"),deleting?"Keep task":"Cancel review");updateTaskChangeControls();
+    taskChangeUi.dialog.showModal();taskChangeUi.reason.focus();
+  }
+  function closeTaskChange(){taskChangeUi.dialog.close()}
+  taskChangeUi.reason.addEventListener("input",updateTaskChangeControls);taskChangeUi.ack.addEventListener("change",updateTaskChangeControls);
+  $("task-change-cancel").addEventListener("click",closeTaskChange);
+  taskChangeUi.dialog.addEventListener("close",()=>{pendingTaskChange=null;taskChangeUi.form.reset();taskChangeError("");updateTaskChangeControls()});
+  taskChangeUi.form.addEventListener("submit",e=>{
+    e.preventDefault();const p=pendingTaskChange,reason=taskChangeUi.reason.value.trim();
+    if(!p||!taskChangeReasonValid(reason)||!taskChangeUi.ack.checked){taskChangeError("Write a specific reason and acknowledge the saved record.");return}
+    const current=state.todos.find(t=>t.id===p.before.id);
+    if((accountUser?.id||null)!==p.owner||!current||JSON.stringify(current)!==JSON.stringify(p.before)){taskChangeError("This task changed on another device. Close this review and try again.");return}
+    const id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);
+    const log={id,kind:p.kind,at:Date.now(),reason,before:{...current},after:p.after?{...p.after}:null};
+    const todos=p.kind==="delete"?state.todos.filter(t=>t.id!==current.id):state.todos.map(t=>t.id===current.id?p.after:t),changes=[...state.todoChanges,log];
+    if(!fitsTodoStorage(todos,changes)){taskChangeError("Saved history is full. No task was changed or removed.");return}
+    editingId=null;if(setTodos(todos,changes)){pendingTaskChange=null;closeTaskChange();todoUi.input.focus()}
+  });
   function renderTodos(){
     if(todoUi.view.hidden)return;
     const stamp=selectedDate+"|"+(editingId||"")+"|"+dayKey(new Date());
@@ -1308,8 +1393,8 @@
         const time=node("input","todo-time-input");configureTodoTime(time,task.time);time.setAttribute("aria-label","Edit task start time");
         const end=node("input","todo-time-input");configureTodoTime(end,task.endTime);end.setAttribute("aria-label","Edit task end time");
         const fromLabel=node("label","","From"),toLabel=node("label","","To"),range=node("div","todo-range-edit");fromLabel.append(time);toLabel.append(end);range.append(fromLabel,toLabel);
-        const saveButton=node("button","todo-action","Save");saveButton.type="button";const cancel=node("button","todo-action","Cancel");cancel.type="button";
-        const finish=()=>{const value=input.value.trim();if(!value){todoError("Enter a task description.");return}const startValue=todoInputTime(time),endValue=todoInputTime(end);if(!validTodoRange(startValue,endValue))return;const updated=state.todos.map(t=>t.id===task.id?{...t,text:value,time:startValue,endTime:endValue}:t);if(!fitsTodoStorage(updated)){todoError("Your saved history is full.");return}editingId=null;setTodos(updated)};
+        const saveButton=node("button","todo-action","Review");saveButton.type="button";const cancel=node("button","todo-action","Cancel");cancel.type="button";
+        const finish=()=>{const value=input.value.trim();if(!value){todoError("Enter a task description.");return}const startValue=todoInputTime(time),endValue=todoInputTime(end);if(!validTodoRange(startValue,endValue))return;const after={...task,text:value,time:startValue,endTime:endValue};if(after.text===task.text&&after.time===task.time&&after.endTime===task.endTime){editingId=null;todoError("");renderTodos();return}reviewTaskChange("edit",task,after)};
         saveButton.addEventListener("click",finish);cancel.addEventListener("click",()=>{editingId=null;todoError("");renderTodos()});
         for(const field of [input,time,end])field.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();finish()}else if(e.key==="Escape"){editingId=null;todoError("");renderTodos()}});
         fields.append(input,range);row.append(saveButton,cancel);
@@ -1417,8 +1502,26 @@
   habitUi.prev.addEventListener("click",()=>changeHabitMonth(-1));habitUi.next.addEventListener("click",()=>changeHabitMonth(1));$("habit-today").addEventListener("click",()=>{const now=new Date();habitMonth=new Date(now.getFullYear(),now.getMonth(),1);renderHabits()});
 
   const todoProgress={completed:$("stat-todo-completed"),total:$("stat-todo-total"),percent:$("stat-todo-percent"),days:$("todo-day-list"),empty:$("todo-progress-empty")};
+  function tasksForProgress(todos,changes){
+    const records=new Map(todos.map(t=>[t.id,t]));
+    for(const c of changes){if(c.kind==="delete"&&!records.has(c.before.id))records.set(c.before.id,c.before)}
+    return [...records.values()];
+  }
+  function renderTodoAudit(){
+    for(const [kind,prefix] of [["delete","deleted"],["edit","edited"]]){
+      const items=state.todoChanges.filter(c=>c.kind===kind).sort((a,b)=>b.at-a.at),list=$(prefix+"-task-list");
+      set($(prefix+"-task-count"),items.length+(kind==="delete"?" archived":" changes"));$(prefix+"-task-empty").hidden=items.length>0;list.replaceChildren();
+      for(const c of items){
+        const row=node("li","task-audit-row"),task=c.kind==="edit"?c.after:c.before;
+        row.append(node("strong","",task.text));if(c.kind==="edit")row.append(node("span","task-audit-before",taskSnapshotText(c.before)));
+        const at=new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeStyle:"short"}).format(new Date(c.at));
+        row.append(node("span","task-audit-meta","Planned: "+task.date+(task.time||task.endTime?" · "+displayTodoRange(task.time,task.endTime):"")+" · "+(c.kind==="delete"?(task.done?"Completed":"Incomplete")+" · Archived ":"Edited ")+at),
+        node("p","task-audit-reason","Reason: "+c.reason));list.append(row);
+      }
+    }
+  }
   function renderTodoProgress(keys){
-    const planned=state.todos.filter(t=>keys.includes(t.date)),completed=planned.filter(t=>t.done).length;
+    const planned=tasksForProgress(state.todos,state.todoChanges).filter(t=>keys.includes(t.date)),completed=planned.filter(t=>t.done).length;
     set(todoProgress.completed,String(completed));set(todoProgress.total,String(planned.length));set(todoProgress.percent,(planned.length?Math.round(completed/planned.length*100):0)+"%");
     todoProgress.days.replaceChildren();todoProgress.empty.hidden=planned.length>0;
     const grouped=new Map();
@@ -1441,7 +1544,7 @@
     progressStateRef=state;progressTodosRef=state.todos;progressStamp=stamp;
     const days=Array.from({length:period},(_,i)=>daysAgo(period-1-i,now));
     const keys=days.map(dayKey),first=keys[0];
-    renderTodoProgress(keys);
+    renderTodoProgress(keys);renderTodoAudit();
     const sessions=all.filter(s=>{const key=dayKey(new Date(s.endedAt));return key>=first&&key<=today});
     const selectedPauses=pauses.filter(p=>{const key=dayKey(new Date(p.startedAt));return key>=first&&key<=today});
     const totals=new Map(keys.map(k=>[k,0]));
@@ -1780,7 +1883,7 @@
 
   const accountUi={dialog:$("account-dialog"),button:$("account-button"),email:$("account-email"),message:$("account-message"),import:$("account-import"),login:$("google-login"),logout:$("account-logout"),conflict:$("account-conflict")};
   const accountTable=()=>authClient.from("torto_account_state");
-  const guestHasData=()=>{const g=load();return !!(g.todos.length||g.habits.length||g.totalFocusMs||g.sessionHistory.length||g.pauseHistory.length||g.task||g.tracking||g.focusMinutes!==25||g.breakMinutes!==5||g.longBreakMinutes!==15||g.longBreakAfter!==4||g.profile.name||g.profile.earned||g.profile.unlocked.length>1)};
+  const guestHasData=()=>{const g=load();return !!(g.todos.length||g.todoChanges.length||g.habits.length||g.totalFocusMs||g.sessionHistory.length||g.pauseHistory.length||g.task||g.tracking||g.focusMinutes!==25||g.breakMinutes!==5||g.longBreakMinutes!==15||g.longBreakAfter!==4||g.profile.name||g.profile.earned||g.profile.unlocked.length>1)};
   function accountLabel(message,error=false){cloudLabel(message,error);if(accountUser)accountUi.message.textContent=message}
   function updateAccountUi(){
     const signed=!!accountUser;
