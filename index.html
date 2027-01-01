@@ -210,6 +210,18 @@
     .session-end{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(13px,2vw,19px);margin:22px 0 0;color:#454545}
     .session-pause{margin-top:42px;font-size:14px;font-weight:800;padding:10px 24px;background:#fafaf8;border:2px solid #151515;box-shadow:3px 3px 0 #151515}
     .session-pause:hover{background:#dededc}
+    .session-kind{font:800 15px ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;letter-spacing:.13em;margin:0 0 18px;color:#555}
+    .break-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0 0}
+    .break-actions button{min-height:40px}
+    .mini-break{position:fixed;z-index:8;bottom:24px;right:24px;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 48px);padding:10px 12px;border:var(--line);background:var(--paper);box-shadow:4px 4px 0 var(--ink)}
+    .mini-break-info{min-width:100px}
+    .mini-break-label{font-size:11px;font-weight:800;color:#555;display:block;margin-bottom:3px}
+    .mini-break-clock{font:900 24px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.06em;white-space:nowrap}
+    .mini-break button{border:var(--line);background:#e5e5e2;min-width:40px;min-height:38px;font-size:12px;font-weight:800;padding:6px 9px}
+    .mini-break button:hover{background:#151515;color:white}
+    .auth-pending .mini-break{display:none!important}
+    @media(max-width:520px){.mini-break{bottom:15px;right:15px;left:15px;max-width:none;gap:7px;padding:8px;flex-wrap:wrap}.mini-break-info{flex:1;min-width:85px}.mini-break-clock{font-size:21px}.mini-break button{padding:6px 8px}}
+
     .pause-information{margin-top:28px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
     .pause-information p{font-size:14px;margin:0 0 8px;color:#555;overflow-wrap:anywhere}
     .pause-information strong{font-size:28px;font-variant-numeric:tabular-nums}
@@ -523,9 +535,11 @@
 
   <section id="session-screen" class="session-screen" aria-label="Distraction-free timer" hidden>
     <div class="session-inner">
+      <p id="session-kind" class="session-kind" hidden>Short break</p>
       <div id="session-clock" class="session-clock" role="timer">25:00</div>
       <p id="session-end" class="session-end"></p>
       <button id="session-pause" class="session-pause" type="button">Pause</button>
+      <div id="break-actions" class="break-actions" hidden><button class="small-button" id="break-minimize" type="button">— Minimize break</button><button class="small-button" id="break-end" type="button">End break &amp; return</button></div>
       <div id="pause-information" class="pause-information" hidden>
         <p id="pause-reason-display"></p>
         <p>Resuming in</p><strong id="pause-countdown" role="timer">01:00</strong>
@@ -534,6 +548,12 @@
       </div>
     </div>
   </section>
+  <aside class="mini-break" id="mini-break" aria-label="Minimized break timer" hidden>
+    <div class="mini-break-info"><span class="mini-break-label" id="mini-break-label">Short break</span><strong id="mini-break-clock" class="mini-break-clock" role="timer">05:00</strong></div>
+    <button type="button" id="mini-break-pause">Pause</button>
+    <button type="button" id="mini-break-restore">Expand ↗</button>
+    <button type="button" id="mini-break-end">End break</button>
+  </aside>
   <dialog class="pause-dialog" id="pause-dialog" aria-labelledby="pause-heading">
     <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">shell-mode / pause</div><div class="window-lines"></div></div>
     <form class="pause-body" id="pause-form">
@@ -645,13 +665,14 @@
         if(d.stopwatch.status==="running"&&d.stopwatch.startedAt===null)d.stopwatch.status="paused";
       }
       d.customReasons=Array.isArray(s.customReasons)?s.customReasons.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.slice(0,100)).slice(0,20):[];
-      d.pauseHistory=Array.isArray(s.pauseHistory)?s.pauseHistory.filter(x=>x&&typeof x.reason==="string"&&isNum(x.startedAt)&&isNum(x.resumeAt)).slice(-100):[];
-      d.sessionHistory=Array.isArray(s.sessionHistory)?s.sessionHistory.filter(x=>x&&typeof x.id==="string"&&isNum(x.activeMs)&&isNum(x.endedAt)).slice(-100):[];
+      d.pauseHistory=Array.isArray(s.pauseHistory)?s.pauseHistory.filter(x=>x&&typeof x.reason==="string"&&isNum(x.startedAt)&&isNum(x.resumeAt)&&!["break","long-break"].includes(x.phase)).slice(-100):[];
+      d.sessionHistory=Array.isArray(s.sessionHistory)?s.sessionHistory.filter(x=>x&&typeof x.id==="string"&&isNum(x.activeMs)&&isNum(x.endedAt)&&!(x.mode==="pomodoro"&&["break","long-break"].includes(x.phase))).slice(-100):[];
       d.profile=restoreProfile(s.profile,d.sessionHistory);
       d.todos=Array.isArray(s.todos)?s.todos.filter(t=>t&&typeof t.id==="string"&&typeof t.text==="string"&&t.text.trim()&&typeof t.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t=>({id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,done:t.done===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null})):[];
       if(s.tracking&&typeof s.tracking.id==="string"&&isNum(s.tracking.startedAt)&&["pomodoro","stopwatch"].includes(s.tracking.mode)){d.tracking={id:s.tracking.id.slice(0,80),mode:s.tracking.mode,phase:["focus","break","long-break"].includes(s.tracking.phase)?s.tracking.phase:"focus",task:typeof s.tracking.task==="string"?s.tracking.task.slice(0,200):"",startedAt:s.tracking.startedAt}}
       const q=s.pause;
-      if(q&&q.mode===d.mode&&typeof q.reason==="string"&&isNum(q.startedAt)&&isNum(q.resumeAt)&&q.resumeAt-q.startedAt>=60000&&q.resumeAt-q.startedAt<=300000&&((q.mode==="pomodoro"&&d.pomodoro.status==="paused")||(q.mode==="stopwatch"&&d.stopwatch.status==="paused")))d.pause={mode:q.mode,reason:q.reason.slice(0,100),startedAt:q.startedAt,resumeAt:q.resumeAt};
+      if(q&&q.mode===d.mode&&typeof q.reason==="string"&&isNum(q.startedAt)&&isNum(q.resumeAt)&&q.resumeAt-q.startedAt>=60000&&q.resumeAt-q.startedAt<=300000&&((q.mode==="pomodoro"&&d.pomodoro.phase==="focus"&&d.pomodoro.status==="paused")||(q.mode==="stopwatch"&&d.stopwatch.status==="paused")))d.pause={mode:q.mode,phase:"focus",reason:q.reason.slice(0,100),startedAt:q.startedAt,resumeAt:q.resumeAt};
+      if(d.mode==="pomodoro"&&d.pomodoro.phase!=="focus")d.tracking=null;
       return d;
     }catch{return d}
   }
@@ -721,7 +742,11 @@
   });
   soundUi.volume.addEventListener("input",()=>{updateSoundControls();if(playingGain)playingGain.gain.value=Number(soundUi.volume.value)/100;if(Number(soundUi.volume.value)===0)stopSound()});
   const presets=["Water refill","Bathroom","Stretch","Unexpected interruption"];
-  const active=()=>{const t=state.mode==="pomodoro"?state.pomodoro:state.stopwatch;return t.status==="running"||!!state.pause};
+  const isBreak=()=>state.mode==="pomodoro"&&state.pomodoro.phase!=="focus";
+  const breakInProgress=()=>isBreak()&&["running","paused"].includes(state.pomodoro.status);
+  let breakMinimized=false;
+  const miniBreak={box:$("mini-break"),label:$("mini-break-label"),clock:$("mini-break-clock"),pause:$("mini-break-pause"),restore:$("mini-break-restore"),end:$("mini-break-end")};
+  const active=()=>{const t=state.mode==="pomodoro"?state.pomodoro:state.stopwatch;return t.status==="running"||!!state.pause||breakInProgress()};
 
   // Browser-specific guest credential, never included in the saved state.
   const SUPABASE_URL="https://wrsfbuktmujrsbljavqx.supabase.co";
@@ -816,7 +841,8 @@
   }
   let lastReward=null;
   function recordSession(status,now=Date.now(),mode=state.mode){
-    const p=state.pomodoro,activeMs=mode==="pomodoro"?Math.max(0,p.duration-remaining(now)):elapsed(now);
+    const p=state.pomodoro;if(mode==="pomodoro"&&p.phase!=="focus"){state.tracking=null;return}
+    const activeMs=mode==="pomodoro"?Math.max(0,p.duration-remaining(now)):elapsed(now);
     if(activeMs>0){
       const tracking=state.tracking;
       const session={id:tracking?.id||String(now)+"-"+mode,mode,phase:mode==="pomodoro"?p.phase:"focus",task:tracking?.task??state.task,startedAt:tracking?.startedAt??Math.max(0,now-activeMs),endedAt:now,activeMs:Math.round(activeMs),status};
@@ -848,7 +874,7 @@
     set(ui.clock,value);ui.clock.classList.toggle("long",value.length>5);
     ui.clock.setAttribute("aria-label",value+(pom?" remaining":" elapsed"));
     ui.phaseTabs.hidden=!pom;ui.phaseFocus.setAttribute("aria-pressed",String(p.phase==="focus"));ui.phaseBreak.setAttribute("aria-pressed",String(p.phase==="break"));ui.phaseLongBreak.setAttribute("aria-pressed",String(p.phase==="long-break"));
-    ui.phaseFocus.disabled=p.status==="running";ui.phaseBreak.disabled=p.status==="running";ui.phaseLongBreak.disabled=p.status==="running";ui.cycleLabel.hidden=!pom;set(ui.cycleLabel,Math.min(state.cycleCount,state.longBreakAfter)+" / "+state.longBreakAfter+" focus sessions"+(state.cycleCount>=state.longBreakAfter?" · Long break due":""));
+    ui.phaseFocus.disabled=active();ui.phaseBreak.disabled=active();ui.phaseLongBreak.disabled=active();ui.modeToggle.disabled=active();ui.cycleLabel.hidden=!pom;set(ui.cycleLabel,Math.min(state.cycleCount,state.longBreakAfter)+" / "+state.longBreakAfter+" focus sessions"+(state.cycleCount>=state.longBreakAfter?" · Long break due":""));
     set(ui.modeLabel,pom?phaseName+" session":"Stopwatch");
     set(ui.modeToggle,pom?"Use stopwatch ↗":"Use Pomodoro ↗");
     set(ui.start,status==="running"?"Pause":status==="paused"?"Resume":status==="finished"?"Restart":"Start");
@@ -869,21 +895,27 @@
     set(ui.status,lastReward&&now<lastReward.until?msg+" +"+lastReward.points+" pts earned!":msg);ui.dot.classList.toggle("running",status==="running");ui.dot.classList.toggle("finished",status==="finished");
     ui.clear.disabled=!state.task;
     renderProgress();renderTodos();renderProfile();
-    const visible=active(),wasVisible=!overlay.screen.hidden;
+    if(!isBreak()||p.status==="idle")breakMinimized=false;
+    const breakActive=breakInProgress(),visible=active()&&!(breakActive&&breakMinimized),wasVisible=!overlay.screen.hidden;
+    const miniVisible=isBreak()&&breakMinimized&&(breakActive||p.status==="finished");
+    miniBreak.box.hidden=!miniVisible;
+    if(miniVisible){const done=p.status==="finished";set(miniBreak.label,done?"Break complete":phaseName+" · "+(p.status==="paused"?"Paused":"Running"));set(miniBreak.clock,done?"00:00":value);miniBreak.pause.hidden=done;set(miniBreak.pause,p.status==="paused"?"Resume":"Pause");miniBreak.restore.hidden=done;set(miniBreak.end,done?"Back to focus":"End break")}
     overlay.screen.hidden=!visible;overlay.desktop.hidden=visible;
     if(visible){
       set(overlay.clock,value);overlay.clock.classList.toggle("long",value.length>5);
       overlay.clock.setAttribute("aria-label",value+(pom?" remaining":" elapsed"));
       const q=state.pause,wasPaused=overlay.pauseButton.hidden;
       overlay.pauseButton.hidden=!!q;overlay.information.hidden=!q;
+      $("session-kind").hidden=!breakActive;set($("session-kind"),phaseName);$("break-actions").hidden=!breakActive;
+      set(overlay.pauseButton,breakActive&&p.status==="paused"?"Resume":"Pause");
       if(!wasVisible||wasPaused!==!!q){if(q)$("end-paused-session").focus();else overlay.pauseButton.focus();}
       overlay.end.hidden=!pom||!!q;
-      if(pom&&!q)set(overlay.end,"Ends at "+endTime(p.deadline));
+      if(pom&&!q)set(overlay.end,p.status==="paused"?"Paused · Resume whenever you’re ready":"Ends at "+endTime(p.deadline));
       if(q){set(overlay.reasonDisplay,q.reason);set(overlay.countdown,fmt(q.resumeAt-now,true));set(overlay.until,"Automatically resumes at "+endTime(q.resumeAt))}
     }else if(wasVisible){
       if(overlay.dialog.open)overlay.dialog.close();
-      if(location.hash!=="#focus")location.hash="#focus";
-      ui.start.focus();
+      if(miniVisible){miniBreak.restore.focus()}
+      else{if(location.hash!=="#focus")location.hash="#focus";ui.start.focus()}
     }
   }
   function pauseActive(){
@@ -897,10 +929,11 @@
   function startPause(){
     checkCompletion();if(state.pause)return;const now=Date.now();
     if(state.mode==="pomodoro"){
+      if(breakInProgress()){toggleBreakPause();return}
       if(state.pomodoro.status==="running"){openPauseDialog();return}
       else{
         if(state.pomodoro.status==="finished")state.pomodoro=newPomodoro(state.pomodoro.phase);
-        const p=state.pomodoro;prepareSound();beginTracking(now);p.deadline=now+p.remaining;p.status="running";
+        const p=state.pomodoro;prepareSound();if(p.phase==="focus")beginTracking(now);else{state.tracking=null;breakMinimized=false}p.deadline=now+p.remaining;p.status="running";
       }
     }else{
       const w=state.stopwatch;if(w.status==="running"){openPauseDialog();return}
@@ -908,6 +941,23 @@
     }
     save();render();
   }
+  function toggleBreakPause(){
+    checkCompletion();if(!breakInProgress())return;
+    const p=state.pomodoro,now=Date.now();
+    if(p.status==="running"){p.remaining=remaining(now);p.deadline=null;p.status="paused"}
+    else{prepareSound();p.deadline=now+p.remaining;p.status="running"}
+    state.pause=null;state.tracking=null;save();render();
+  }
+  function minimizeBreak(){if(!breakInProgress())return;breakMinimized=true;render()}
+  function restoreBreak(){if(!breakInProgress())return;breakMinimized=false;render()}
+  function endBreak(){
+    if(!isBreak())return;closePauseDialog();breakMinimized=false;state.pause=null;state.tracking=null;state.pomodoro=newPomodoro("focus");save();if(location.hash!=="#focus")location.hash="#focus";render();
+  }
+  $("break-minimize").addEventListener("click",minimizeBreak);
+  $("break-end").addEventListener("click",endBreak);
+  miniBreak.pause.addEventListener("click",toggleBreakPause);
+  miniBreak.restore.addEventListener("click",restoreBreak);
+  miniBreak.end.addEventListener("click",endBreak);
   function reset(){
     const t=state.mode==="pomodoro"?state.pomodoro:state.stopwatch;
     if(t.status==="running"||t.status==="paused")recordSession("ended");
@@ -917,7 +967,7 @@
     save();render();
   }
   function selectPhase(phase){
-    if(state.pomodoro.status==="running"||state.pomodoro.phase===phase)return;
+    if(active()||state.pomodoro.phase===phase)return;
     if(state.pomodoro.status==="paused")recordSession("ended");state.tracking=null;state.pomodoro=newPomodoro(phase);save();render();
   }
   function nextPhase(){
@@ -929,6 +979,7 @@
   }
   function openPauseDialog(){
     checkCompletion();
+    if(breakInProgress()){toggleBreakPause();return}
     if(!active()||state.pause||overlay.dialog.open){render();return}
     for(const option of Array.from(overlay.reason.querySelectorAll("option[data-custom]")))option.remove();
     for(const reason of state.customReasons){
@@ -943,13 +994,13 @@
   overlay.reason.addEventListener("change",()=>{const custom=overlay.reason.value==="custom";overlay.customLabel.hidden=!custom;overlay.custom.required=custom;if(custom)overlay.custom.focus()});
   overlay.form.addEventListener("submit",e=>{
     e.preventDefault();checkCompletion();
-    if(!active()||state.pause){closePauseDialog();render();return}
+    if(!active()||state.pause||isBreak()){closePauseDialog();render();return}
     const custom=overlay.reason.value==="custom",reason=(custom?overlay.custom.value:overlay.reason.value).trim();
     const mins=Number(overlay.duration.value);
     if(!reason||!Number.isInteger(mins)||mins<1||mins>5)return;
     pauseActive();const now=Date.now(),t=state.mode==="pomodoro"?state.pomodoro:state.stopwatch;
     if(t.status!=="paused"){closePauseDialog();render();return}
-    state.pause={mode:state.mode,reason,startedAt:now,resumeAt:now+mins*60000};
+    state.pause={mode:state.mode,phase:"focus",reason,startedAt:now,resumeAt:now+mins*60000};
     state.pauseHistory.push({...state.pause});state.pauseHistory=state.pauseHistory.slice(-100);
     if(custom&&!presets.includes(reason)&&!state.customReasons.includes(reason)){state.customReasons.unshift(reason);state.customReasons=state.customReasons.slice(0,20)}
     closePauseDialog();save();render();
@@ -957,7 +1008,7 @@
   function endSession(){
     closePauseDialog();reset();
   }
-  overlay.pauseButton.addEventListener("click",openPauseDialog);
+  overlay.pauseButton.addEventListener("click",()=>{if(breakInProgress())toggleBreakPause();else openPauseDialog()});
   $("cancel-pause").addEventListener("click",closePauseDialog);
   $("end-running-session").addEventListener("click",endSession);
   $("end-paused-session").addEventListener("click",endSession);
@@ -1068,7 +1119,7 @@
   function renderProgress(){
     if(progressUi.view.hidden)return;
     const all=state.sessionHistory.filter(x=>x&&Number.isFinite(x.activeMs)&&x.activeMs>0&&Number.isFinite(x.endedAt)&&(x.mode==="stopwatch"||(x.mode==="pomodoro"&&x.phase==="focus")));
-    const pauses=state.pauseHistory.filter(x=>x&&Number.isFinite(x.startedAt)&&typeof x.reason==="string");
+    const pauses=state.pauseHistory.filter(x=>x&&Number.isFinite(x.startedAt)&&typeof x.reason==="string"&&!["break","long-break"].includes(x.phase));
     const now=new Date(),today=dayKey(now);
     const stamp=[period,today,state.sessionHistory.length,state.sessionHistory.at(-1)?.id,state.pauseHistory.length,state.pauseHistory.at(-1)?.startedAt].join("|");
     if(progressStateRef===state&&progressTodosRef===state.todos&&stamp===progressStamp)return;
