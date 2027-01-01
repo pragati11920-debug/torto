@@ -417,8 +417,24 @@
     .todo-add #todo-input{flex:1 1 180px}
     .todo-time-field{display:flex;flex-direction:column;gap:4px;flex:0 0 auto;min-width:0}
     .todo-time-field label{font-size:11px;font-weight:800;color:#444}
-    .todo-time-mode{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 10px;font-size:11px;color:#555}
-    .todo-time-mode button{border:1.5px solid var(--ink);background:var(--chrome);font-size:11px;font-weight:800;padding:6px 9px;min-height:29px}
+    .todo-time-hint{margin:0 0 10px;font-size:11px;color:#555}
+    .todo-time-combo{display:flex;position:relative;width:142px;min-width:0;align-items:stretch;border:var(--line);background:white}
+    .todo-add .todo-time-combo .todo-time-input,.todo-task-fields .todo-time-combo .todo-time-input{border:0;width:100%;min-width:0;flex:1;padding:8px 6px;height:41px;box-shadow:none}
+    .todo-task-fields .todo-time-combo{width:100%}
+    .todo-task-fields .todo-time-combo .todo-time-input{height:32px;padding:6px;font-size:12px}
+    .todo-time-combo .todo-time-picker-toggle,.todo-add .todo-time-combo .todo-time-picker-toggle{border:0;border-left:1px solid var(--ink);background:var(--chrome);color:var(--ink);font-size:21px;line-height:1;display:grid;place-items:center;width:30px;min-width:30px;flex:none;padding:0;align-self:stretch}
+    .todo-time-combo .todo-time-picker-toggle:hover{background:#aaa}
+    .todo-time-combo .todo-time-picker-toggle[aria-expanded=true]{background:var(--ink);color:white}
+    .todo-clock-popup{position:absolute;top:calc(100% + 6px);right:0;z-index:15;width:214px;max-width:calc(100vw - 40px);border:var(--line);box-shadow:3px 3px 0 var(--ink);background:var(--paper);padding:10px}
+    .todo-clock-popup p{font-size:11px;font-weight:800;margin:0 0 8px;color:#555}
+    .todo-clock-selects{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+    .todo-clock-selects select{min-width:0;border:var(--line);border-radius:0;background:white;color:var(--ink);font:inherit;font-size:13px;font-weight:800;padding:7px 2px}
+    .todo-clock-actions{display:flex;gap:6px;margin-top:9px;justify-content:flex-end}
+    .todo-clock-actions button,.todo-add .todo-clock-actions button{min-width:0;border:var(--line);background:var(--chrome);font-size:11px;font-weight:800;padding:6px 9px;min-height:32px;align-self:auto}
+    .todo-clock-actions button.primary{background:var(--ink);color:white}
+    .todo-range-part{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px;font-size:10px;font-weight:800;color:#555}
+    @media(max-width:720px){.todo-add .todo-time-combo{width:100%}.todo-time-field:nth-of-type(1) .todo-clock-popup,.todo-range-part:first-child .todo-clock-popup{left:0;right:auto}}
+    @media(max-width:370px){.todo-time-combo .todo-time-picker-toggle,.todo-add .todo-time-combo .todo-time-picker-toggle{width:26px;min-width:26px}.todo-add .todo-time-combo .todo-time-input{font-size:12px;padding:8px 4px}}
     .todo-time-input[type=text]{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
     .todo-add .todo-time-input,.todo-time-input{width:126px;min-width:0;flex:none;height:45px;border:var(--line);background:white;padding:8px;border-radius:0;font-family:inherit;font-size:13px;font-weight:700}
     .todo-time-badge{min-height:31px;flex:none;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-weight:800;border:1px solid #aaa;background:#f5f5f3;color:var(--ink);padding:6px 8px}
@@ -605,7 +621,7 @@
             <button class="today-button" id="todo-today" type="button">Today</button>
           </div></div>
           <div class="daily-summary"><strong id="daily-date-label">Today's tasks</strong><span id="daily-count">0 of 0 complete</span><div id="daily-meter" class="daily-meter" role="progressbar" aria-label="Daily task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="daily-meter-fill" id="daily-fill"></div></div></div>
-          <div class="todo-time-mode"><span id="todo-time-hint">Type times like 1pm, 2:30pm or 14:30.</span><button id="todo-time-toggle" type="button" aria-pressed="true">Use time picker ↗</button></div>
+          <p class="todo-time-hint">Type a time (e.g. 1pm) or use the clock icon.</p>
           <form id="todo-form" class="todo-add"><label class="sr-only" for="todo-input">New task</label><input id="todo-input" maxlength="160" required placeholder="Add a task…" autocomplete="off"><div class="todo-time-field"><label for="todo-time">From (optional)</label><input class="todo-time-input" id="todo-time" type="text" placeholder="1pm" maxlength="12" autocomplete="off"></div><div class="todo-time-field"><label for="todo-end-time">To (optional)</label><input class="todo-time-input" id="todo-end-time" type="text" placeholder="2pm" maxlength="12" autocomplete="off"></div><button class="timer-control start" type="submit">+ Add</button></form>
           <p class="todo-error" id="todo-error" role="status" hidden></p>
           <div class="todo-list-window"><div class="todo-list-title"><span>Checklist</span><span id="todo-pending">0 remaining</span></div>
@@ -1313,7 +1329,7 @@
     const a=displayTodoTime(start),b=displayTodoTime(end);
     return a?a+" – "+(b||"…"):b?"… – "+b:"Set time";
   }
-  let todoKeyboard=true;
+  let activeTodoPicker=null;
   function parseTypedTodoTime(value){
     const raw=String(value||"").trim().toLowerCase().replace(/\s+/g,"").replace(/\./g,"");
     if(!raw)return "";
@@ -1323,18 +1339,40 @@
     if(m&&Number(m[1])<24)return String(Number(m[1])).padStart(2,"0")+":"+(m[2]||"00");
     return null;
   }
-  function todoInputTime(input){return input.type==="time"?(input.value?cleanTodoTime(input.value)||null:""):parseTypedTodoTime(input.value)}
-  function configureTodoTime(input,value){
-    input.type=todoKeyboard?"text":"time";input.step="60";input.maxLength=12;input.autocomplete="off";input.placeholder="e.g. 1pm";
-    input.value=todoKeyboard?displayTodoTime(value):cleanTodoTime(value);
+  function todoInputTime(input){return parseTypedTodoTime(input.value)}
+  function closeTodoPicker(returnFocus=false){
+    if(!activeTodoPicker)return;const picker=activeTodoPicker;activeTodoPicker=null;
+    picker.popup.hidden=true;picker.button.setAttribute("aria-expanded","false");if(returnFocus)picker.button.focus();
   }
-  $("todo-time-toggle").addEventListener("click",()=>{
-    const inputs=[todoUi.time,todoUi.endTime,...todoUi.list.querySelectorAll(".todo-time-input")],values=inputs.map(todoInputTime);
-    if(values.includes(null)){todoError("Enter a valid time before switching input modes.");return}
-    todoKeyboard=!todoKeyboard;inputs.forEach((input,i)=>configureTodoTime(input,values[i]));
-    set($("todo-time-toggle"),todoKeyboard?"Use time picker ↗":"Type times with keyboard ↗");$("todo-time-toggle").setAttribute("aria-pressed",String(todoKeyboard));
-    set($("todo-time-hint"),todoKeyboard?"Type times like 1pm, 2:30pm or 14:30.":"Choose a start and end time using the picker.");todoError("");
-  });
+  function todoTimeCombo(input,value,accessibleName){
+    input.type="text";input.maxLength=12;input.autocomplete="off";if(!input.placeholder)input.placeholder="e.g. 1pm";
+    input.value=displayTodoTime(value);
+    const wrap=node("div","todo-time-combo"),button=node("button","todo-time-picker-toggle","◷");button.type="button";button.title="Choose "+accessibleName;button.setAttribute("aria-label","Choose "+accessibleName);button.setAttribute("aria-expanded","false");button.setAttribute("aria-haspopup","dialog");
+    const popup=node("div","todo-clock-popup");popup.hidden=true;popup.setAttribute("role","dialog");popup.setAttribute("aria-label","Pick "+accessibleName);
+    const selects=node("div","todo-clock-selects"),hour=node("select"),minute=node("select"),period=node("select");
+    hour.setAttribute("aria-label","Hour");minute.setAttribute("aria-label","Minute");period.setAttribute("aria-label","AM or PM");
+    for(let n=1;n<=12;n++){const option=node("option","",String(n));option.value=String(n);hour.append(option)}
+    for(let n=0;n<60;n++){const value=String(n).padStart(2,"0"),option=node("option","",value);option.value=value;minute.append(option)}
+    for(const value of ["AM","PM"]){const option=node("option","",value);option.value=value;period.append(option)}
+    selects.append(hour,minute,period);
+    const actions=node("div","todo-clock-actions"),cancel=node("button","","Cancel"),apply=node("button","primary","Set time");cancel.type=apply.type="button";actions.append(cancel,apply);
+    popup.append(node("p","","Choose time"),selects,actions);
+    const parent=input.parentNode;if(parent)parent.insertBefore(wrap,input);
+    wrap.append(input,button,popup);
+    button.addEventListener("click",()=>{
+      if(activeTodoPicker?.wrap===wrap){closeTodoPicker();return}
+      closeTodoPicker();const v=todoInputTime(input),now=new Date(),[h,m]=v?v.split(":").map(Number):[now.getHours(),now.getMinutes()];
+      hour.value=String(h%12||12);minute.value=String(m).padStart(2,"0");period.value=h<12?"AM":"PM";popup.hidden=false;button.setAttribute("aria-expanded","true");
+      activeTodoPicker={wrap,popup,button};hour.focus();
+    });
+    input.addEventListener("focus",()=>{if(activeTodoPicker?.wrap===wrap)closeTodoPicker()});
+    cancel.addEventListener("click",()=>closeTodoPicker(true));
+    apply.addEventListener("click",()=>{const h=Number(hour.value)%12+(period.value==="PM"?12:0),v=String(h).padStart(2,"0")+":"+minute.value;input.value=displayTodoTime(v);input.dispatchEvent(new Event("input",{bubbles:true}));closeTodoPicker();input.focus()});
+    return wrap;
+  }
+  todoTimeCombo(todoUi.time,"","start time");todoTimeCombo(todoUi.endTime,"","end time");
+  document.addEventListener("pointerdown",e=>{if(activeTodoPicker&&!activeTodoPicker.wrap.contains(e.target))closeTodoPicker()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&activeTodoPicker){e.preventDefault();closeTodoPicker(true)}});
   function validTodoRange(start,end){
     if(start===null||end===null){todoError("Enter a valid time, e.g. 1pm or 13:30.");return false}
     if(end&&!start){todoError("Choose a start time first.");return false}
@@ -1382,6 +1420,7 @@
     const done=list.filter(t=>t.done).length,percent=list.length?Math.round(done/list.length*100):0;
     set(todoUi.label,selectedDate===dayKey(new Date())?"Today's tasks":new Intl.DateTimeFormat(undefined,{weekday:"long",month:"short",day:"numeric",year:"numeric"}).format(dateFromKey(selectedDate)));
     set(todoUi.count,done+" of "+list.length+" complete");set(todoUi.pending,(list.length-done)+" remaining");todoUi.fill.style.width=percent+"%";todoUi.meter.setAttribute("aria-valuenow",String(percent));
+    if(activeTodoPicker&&todoUi.list.contains(activeTodoPicker.wrap))closeTodoPicker();
     todoUi.list.replaceChildren();todoUi.empty.hidden=list.length>0;
     for(const task of list){
       const row=node("li","todo-item"+(task.done?" done":""));
@@ -1390,9 +1429,9 @@
       if(editingId===task.id){
         row.classList.add("editing");
         const input=node("input","todo-edit");input.value=task.text;input.maxLength=160;input.setAttribute("aria-label","Edit task");
-        const time=node("input","todo-time-input");configureTodoTime(time,task.time);time.setAttribute("aria-label","Edit task start time");
-        const end=node("input","todo-time-input");configureTodoTime(end,task.endTime);end.setAttribute("aria-label","Edit task end time");
-        const fromLabel=node("label","","From"),toLabel=node("label","","To"),range=node("div","todo-range-edit");fromLabel.append(time);toLabel.append(end);range.append(fromLabel,toLabel);
+        const time=node("input","todo-time-input");time.setAttribute("aria-label","Edit task start time");
+        const end=node("input","todo-time-input");end.setAttribute("aria-label","Edit task end time");
+        const fromLabel=node("div","todo-range-part"),toLabel=node("div","todo-range-part"),range=node("div","todo-range-edit");fromLabel.append(node("span","","From"),todoTimeCombo(time,task.time,"task start time"));toLabel.append(node("span","","To"),todoTimeCombo(end,task.endTime,"task end time"));range.append(fromLabel,toLabel);
         const saveButton=node("button","todo-action","Review");saveButton.type="button";const cancel=node("button","todo-action","Cancel");cancel.type="button";
         const finish=()=>{const value=input.value.trim();if(!value){todoError("Enter a task description.");return}const startValue=todoInputTime(time),endValue=todoInputTime(end);if(!validTodoRange(startValue,endValue))return;const after={...task,text:value,time:startValue,endTime:endValue};if(after.text===task.text&&after.time===task.time&&after.endTime===task.endTime){editingId=null;todoError("");renderTodos();return}reviewTaskChange("edit",task,after)};
         saveButton.addEventListener("click",finish);cancel.addEventListener("click",()=>{editingId=null;todoError("");renderTodos()});
@@ -1408,7 +1447,7 @@
       todoUi.list.append(row);
     }
   }
-  todoUi.form.addEventListener("submit",e=>{e.preventDefault();const text=todoUi.input.value.trim();if(!text){todoError("Enter a task first.");return}const startValue=todoInputTime(todoUi.time),endValue=todoInputTime(todoUi.endTime);if(!validTodoRange(startValue,endValue))return;const id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);if(setTodos([...state.todos,{id,text:text.slice(0,160),date:selectedDate,time:startValue,endTime:endValue,done:false,createdAt:Date.now(),completedAt:null}])){todoUi.input.value="";todoUi.time.value="";todoUi.endTime.value="";todoUi.input.focus()}});
+  todoUi.form.addEventListener("submit",e=>{e.preventDefault();const text=todoUi.input.value.trim();if(!text){todoError("Enter a task first.");return}const startValue=todoInputTime(todoUi.time),endValue=todoInputTime(todoUi.endTime);if(!validTodoRange(startValue,endValue))return;const id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);if(setTodos([...state.todos,{id,text:text.slice(0,160),date:selectedDate,time:startValue,endTime:endValue,done:false,createdAt:Date.now(),completedAt:null}])){todoUi.input.value="";todoUi.time.value="";todoUi.endTime.value="";closeTodoPicker();todoUi.input.focus()}});
   todoUi.date.addEventListener("change",()=>chooseTodoDate(todoUi.date.value));
   todoUi.prev.addEventListener("click",()=>shiftTodoDate(-1));todoUi.next.addEventListener("click",()=>shiftTodoDate(1));todoUi.today.addEventListener("click",()=>chooseTodoDate(dayKey(new Date())));
   const habitUi={view:$("habit-view"),nav:$("habit-nav"),form:$("habit-form"),name:$("habit-name"),start:$("habit-start"),startLabel:$("habit-start-label"),submit:$("habit-submit"),new:$("habit-new"),message:$("habit-message"),empty:$("habit-empty"),dashboard:$("habit-dashboard"),cards:$("habit-cards"),month:$("habit-month"),prev:$("habit-prev"),next:$("habit-next"),table:$("habit-table"),milestones:$("habit-milestones"),heat:$("habit-heatmap"),heatTotal:$("habit-heat-total")};
@@ -1860,7 +1899,7 @@
   function route(){
     if(!bootReady)return;
     const focus=location.hash==="#focus",progress=location.hash==="#progress",todos=location.hash==="#todos",habits=location.hash==="#habits",friends=location.hash==="#friends",profile=location.hash==="#profile",home=!focus&&!progress&&!todos&&!habits&&!friends&&!profile;
-    ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;todoUi.view.hidden=!todos;habitUi.view.hidden=!habits;friendsUi.view.hidden=!friends;profileUi.view.hidden=!profile;
+    if(!todos)closeTodoPicker();ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;todoUi.view.hidden=!todos;habitUi.view.hidden=!habits;friendsUi.view.hidden=!friends;profileUi.view.hidden=!profile;
     for(const [nav,selected] of [[ui.homeNav,home],[ui.focusNav,focus],[todoUi.nav,todos],[habitUi.nav,habits],[progressUi.nav,progress],[friendsUi.nav,friends],[profileUi.nav,profile]]){nav.toggleAttribute("aria-current",selected);if(selected)nav.setAttribute("aria-current","page")}
     document.title=focus?"Shell Mode — Torto":progress?"Progress — Torto":todos?"To-dos — Torto":habits?"Habits — Torto":friends?"Friends — Torto":profile?"Profile — Torto":"Torto — Work in progress";
     render();friendsRoute(friends);
