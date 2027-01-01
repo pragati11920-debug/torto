@@ -31,36 +31,16 @@
     .window-dots span{width:12px;height:12px;border:var(--line);border-radius:50%;background:var(--paper)}
     .titlebar-title{font-size:12px;letter-spacing:.035em;text-align:center;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700}
     .window-lines{height:16px;background:repeating-linear-gradient(to bottom,var(--ink) 0 1px,transparent 1px 4px)}
-    .hero{display:grid;grid-template-columns:1fr 1fr;min-height:434px;align-items:stretch}
-    .intro{padding:clamp(32px,5vw,68px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-    .intro h1{font-size:clamp(72px,9vw,136px);line-height:.83;margin:0 0 27px;letter-spacing:-.09em;font-weight:900}
-    .intro h2{font-size:clamp(28px,3.4vw,48px);letter-spacing:-.055em;line-height:1.03;margin:0 0 29px;font-weight:800}
-    .intro p{font-size:16px;line-height:1.55;max-width:290px;margin:0 0 29px;color:#333}
-    .button{background:var(--chrome);border:var(--line);box-shadow:3px 3px 0 var(--ink);display:inline-flex;align-items:center;gap:20px;padding:14px 17px;min-height:48px;text-decoration:none;font-size:14px;font-weight:800;transition:transform .12s,box-shadow .12s}
-    .button:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);background:#dededc}
-    .button:active{transform:translate(3px,3px);box-shadow:none}
-    .arrow{font-family:Arial,sans-serif;font-size:19px;line-height:1}
-    .mascot-pane{background:#e8e8e6;border-left:var(--line);display:flex;align-items:center;justify-content:center;padding:clamp(24px,4vw,53px);position:relative}
-    .image-window{width:100%;max-width:410px;background:var(--paper);border:var(--line);box-shadow:5px 5px 0 var(--ink);transform:rotate(-2deg)}
-    .image-title{background:var(--chrome);border-bottom:var(--line);height:32px;padding:0 11px;display:flex;align-items:center;justify-content:space-between;font-size:11px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700}
-    .image-title-square{width:11px;height:11px;border:1.5px solid var(--ink);background:var(--paper)}
-    .mascot-stage{aspect-ratio:1.27;display:grid;place-items:center;overflow:hidden;background:#fff;position:relative}
-    .mascot-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ddd 1px,transparent 1px),linear-gradient(#ddd 1px,transparent 1px);background-size:22px 22px;opacity:.3}
-    .mascot-stage img{display:block;width:115%;max-width:470px;position:absolute;top:50%;left:50%;image-rendering:pixelated;transform:translate(-50%,-53%);filter:drop-shadow(3px 5px 0 #00000012)}
     .window-footer{min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;border-top:var(--line);background:var(--paper);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;font-weight:600}
     .status{display:flex;align-items:center;gap:8px}
     .status-dot{width:9px;height:9px;background:#777;border:1px solid var(--ink)}
-    .footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 22px;border-top:var(--line);background:var(--paper);font-size:12px;font-weight:600}
-    .footer a{text-underline-offset:3px}
     @media(max-width:720px){
       body{padding:6px}.desktop{min-height:calc(100dvh - 12px)}.menu-bar{padding:0 13px;gap:12px;height:52px}.menu{gap:16px;font-size:13px}
-      .workspace{padding:22px 13px 30px}.window{box-shadow:4px 4px 0 var(--ink)}.hero{grid-template-columns:1fr;min-height:auto}.intro{padding:32px 23px 35px}
-      .intro h1{font-size:clamp(78px,17vw,110px);margin-bottom:20px}.intro h2{font-size:38px;margin-bottom:23px}
-      .intro p{margin-bottom:24px}.mascot-pane{border-left:none;border-top:var(--line);padding:30px 28px 33px}.image-window{max-width:340px}
-      .window-footer{font-size:11px;padding:12px 10px;flex-wrap:wrap}.footer{padding:12px}.titlebar{grid-template-columns:44px 1fr 44px;padding:0 9px}
+      .workspace{padding:22px 13px 30px}.window{box-shadow:4px 4px 0 var(--ink)}
+      .window-footer{font-size:11px;padding:12px 10px;flex-wrap:wrap}.titlebar{grid-template-columns:44px 1fr 44px;padding:0 9px}
     }
-    @media(max-width:350px){.menu{gap:11px}.menu-bar{padding:0 8px}.brand{font-size:18px}.intro h2{font-size:32px}.window-footer{font-size:10px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+    @media(max-width:350px){.menu{gap:11px}.menu-bar{padding:0 8px}.brand{font-size:18px}.window-footer{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   
     /* Daily Shell dashboard */
     .daily-shell-window{max-width:1100px}
@@ -119,8 +99,6 @@
     .side-link:hover{background:#f0f0ee;border-color:var(--ink)}
     .side-link[aria-current="page"]{background:var(--ink);color:white;border-color:var(--ink);box-shadow:3px 3px 0 #888}
     .side-glyph{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:19px;line-height:1;text-align:center;width:24px;flex:none}
-    .side-mascot{height:24px;width:27px;display:grid;place-items:center;overflow:hidden;flex:none}
-    .side-mascot img{width:39px;height:39px;transform:translate(-5px,-7px);image-rendering:pixelated}
     .workspace{min-width:0;align-content:center;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px)}
     .focus-window{max-width:850px}
     .focus-content{padding:clamp(21px,4vw,45px)}
@@ -131,8 +109,6 @@
     .focus-total-stamp span{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:9px;font-weight:800;letter-spacing:.06em}
     .focus-total-stamp strong{display:block;margin-top:4px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(15px,2.2vw,22px);font-weight:900;line-height:1.15;overflow-wrap:anywhere}
     @media(max-width:420px){.focus-heading{gap:10px}.focus-heading h1{font-size:32px}.focus-total-stamp{min-width:90px;padding:9px}.focus-total-stamp span{font-size:8px}}
-    .shell-mark{height:56px;width:78px;overflow:hidden;display:grid;place-items:center;flex:none}
-    .shell-mark img{width:106px;height:106px;transform:translate(-14px,-23px);image-rendering:pixelated}
     .timer-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:17px}
     .utility{border:var(--line);background:var(--chrome);padding:11px 14px;font-weight:800;min-height:44px;text-align:center;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
     .utility:hover{background:#e5e5e3}
@@ -249,8 +225,8 @@
     .focus-foot .status-dot.running{background:#80af52}
     .focus-foot .status-dot.finished{background:#eac35b}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    @media(max-width:1020px){.app-shell{grid-template-columns:166px minmax(0,1fr)}.sidebar{padding:17px 8px}.side-link{padding:9px 8px}.hero{grid-template-columns:1fr}.mascot-pane{border-left:0;border-top:var(--line)}.intro{padding:40px}.mascot-pane{padding:28px}.intro h1{font-size:clamp(78px,12vw,116px)}}
-    @media(max-width:720px){.app-shell{display:flex;flex-direction:column}.sidebar{flex-direction:row;border-right:0;border-bottom:var(--line);padding:7px 10px;gap:8px}.side-link{flex:1;justify-content:center;min-height:41px;padding:7px 8px}.workspace{padding:18px 12px 24px;align-content:start}.focus-content{padding:17px 13px}.focus-heading{margin-bottom:18px}.focus-heading h1{font-size:37px}.clock{font-size:clamp(53px,15vw,88px)}.clock.long{font-size:clamp(38px,11vw,70px)}.focus-heading p{font-size:11px}.timer-face{padding:23px 12px}.timer-toolbar{gap:8px}.utility{padding:9px;font-size:12px}.end-time{font-size:12px}.timer-control{min-width:90px;padding:10px 17px}.timer-control.start{min-width:120px}.task-panel{margin-top:22px}.settings-fields{gap:10px}.intro{padding:32px 23px 35px}.shell-mark{width:60px}.shell-mark img{transform:translate(-23px,-23px)}}
+    @media(max-width:1020px){.app-shell{grid-template-columns:166px minmax(0,1fr)}.sidebar{padding:17px 8px}.side-link{padding:9px 8px}}
+    @media(max-width:720px){.app-shell{display:flex;flex-direction:column}.sidebar{flex-direction:row;border-right:0;border-bottom:var(--line);padding:7px 10px;gap:8px}.side-link{flex:1;justify-content:center;min-height:41px;padding:7px 8px}.workspace{padding:18px 12px 24px;align-content:start}.focus-content{padding:17px 13px}.focus-heading{margin-bottom:18px}.focus-heading h1{font-size:37px}.clock{font-size:clamp(53px,15vw,88px)}.clock.long{font-size:clamp(38px,11vw,70px)}.focus-heading p{font-size:11px}.timer-face{padding:23px 12px}.timer-toolbar{gap:8px}.utility{padding:9px;font-size:12px}.end-time{font-size:12px}.timer-control{min-width:90px;padding:10px 17px}.timer-control.start{min-width:120px}.task-panel{margin-top:22px}.settings-fields{gap:10px}}
     @media(prefers-reduced-motion:reduce){.progress-fill{transition:none}}
 
   
@@ -333,7 +309,6 @@
     .progress-detail-heading label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800}
     .progress-detail-heading select{border:var(--line);background:var(--paper);font:inherit;padding:7px;max-width:100%}
     .progress-archive-heading{margin:24px 0 12px}.progress-archive-heading small{font-size:11px;font-weight:700;color:#555;letter-spacing:0;margin-left:5px}
-    .progress-report-note{margin:15px 0 0}
     @media(max-width:480px){.progress-tabs{margin-bottom:18px}.progress-tabs a{min-height:44px;padding:8px 4px}.progress-detail-heading{align-items:flex-start}.progress-period-row{justify-content:flex-start}}
     .progress-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px}
     .progress-heading h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.065em;line-height:1;font-weight:900;margin:0}
@@ -528,7 +503,6 @@
     .todo-time-input[type=text]{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
     .todo-add .todo-time-input,.todo-time-input{width:126px;min-width:0;flex:none;height:45px;border:var(--line);background:white;padding:8px;border-radius:0;font-family:inherit;font-size:13px;font-weight:700}
     .todo-time-badge{display:inline-flex;align-items:center;min-height:31px;flex:none;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-weight:800;border:1px solid #aaa;background:#f5f5f3;color:var(--ink);padding:6px 8px}
-    .todo-time-badge.unscheduled{color:#666;border-style:dashed}
     .todo-task-fields{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
     .todo-task-fields .todo-time-input{height:36px;width:100%}
     .todo-range-edit{display:flex;gap:6px;flex:0 1 246px;min-width:0}
@@ -632,7 +606,7 @@
     .road-list{list-style:none;padding:0;margin:10px 0 0}.road-list li{padding:10px 0;border-top:1px solid #ddd;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.road-list li>div{flex:1;min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}.road-list li strong{font-size:14px}.road-list li small,.road-hint,.road-empty,.road-feedback{font-size:12px;line-height:1.45;color:#555;margin:8px 0}
     .road-feedback{font-weight:800;color:var(--ink)}.road-goal-strip{border:var(--line);background:white;box-shadow:3px 3px 0 var(--ink);padding:11px 13px;margin-bottom:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}.road-goal-strip>div:first-child{flex:1;display:grid;gap:5px}.road-goal-strip span{font:700 12px ui-monospace,monospace;color:#555}.road-goal-strip .daily-meter{flex:1 1 130px;height:14px}.road-text-link,.study-focus-category a{font-size:12px;font-weight:800;text-underline-offset:3px;white-space:nowrap}
     .study-focus-category{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}.study-focus-category select{width:auto;flex:1;max-width:340px}.road-nav{display:flex;gap:4px}.road-nav button{border:1px solid var(--ink);background:white;font-size:12px;font-weight:700;padding:5px 9px}
-    .road-date{font:700 12px ui-monospace,monospace;color:#555;margin:0 0 12px}.road-review-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-bottom:16px}.road-metric{border:1px solid var(--ink);padding:12px;background:#f2f2ef;min-width:0}.road-metric span{display:block;font-size:12px;color:#444;font-weight:700}.road-metric strong{display:block;font:900 24px ui-monospace,monospace;margin-top:5px;overflow-wrap:anywhere}.road-panel-body h3{font-size:14px;margin:5px 0 9px}.road-bars{display:grid;gap:9px}.road-bar-row{display:grid;gap:4px}.road-bar-label{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;overflow-wrap:anywhere}.road-bar-track{height:8px;background:#eee;border:1px solid #aaa}.road-bar-track i{display:block;background:var(--ink);height:100%}.road-highlights{display:grid;gap:6px;margin:0 0 14px;font-size:13px}.road-data-actions{align-items:center}.road-data-actions .road-button{min-height:36px}
+    .road-date{font:700 12px ui-monospace,monospace;color:#555;margin:0 0 12px}.road-review-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-bottom:16px}.road-metric{border:1px solid var(--ink);padding:12px;background:#f2f2ef;min-width:0}.road-metric span{display:block;font-size:12px;color:#444;font-weight:700}.road-metric strong{display:block;font:900 24px ui-monospace,monospace;margin-top:5px;overflow-wrap:anywhere}.road-panel-body h3{font-size:14px;margin:5px 0 9px}.road-bar-row{display:grid;gap:4px}.road-bar-label{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;overflow-wrap:anywhere}.road-bar-track{height:8px;background:#eee;border:1px solid #aaa}.road-bar-track i{display:block;background:var(--ink);height:100%}.road-highlights{display:grid;gap:6px;margin:0 0 14px;font-size:13px}.road-data-actions{align-items:center}.road-data-actions .road-button{min-height:36px}
     .road-challenge{border:1px solid var(--ink);padding:11px;margin-top:9px;display:grid;gap:8px}.road-challenge h3{margin:0;font-size:15px}.road-challenge p{margin:0;font-size:12px}.road-challenge .road-inline{justify-content:flex-start}
     @media(max-width:720px){.road-content{padding:16px 12px}.road-panel-body{padding:11px}.road-review-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.road-two{grid-template-columns:1fr}.road-form .road-inline{align-items:end}.road-form .todo-time-combo{width:100%}}
     /* Weekly planner */
@@ -718,8 +692,6 @@
     <header class="menu-bar">
       <a class="brand" href="/" aria-label="Torto home"><span class="brand-icon" aria-hidden="true"><img src="/torto-logo.png" alt=""></span>torto.</a>
       <nav class="menu" aria-label="Main navigation">
-        <a href="#home">Dashboard</a>
-        <a href="https://github.com/pragati11920-debug/torto" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         <a href="#profile" class="profile-points-link" aria-label="Profile and avatar shop"><span id="header-points">0</span> pts</a>
         <button class="account-button" id="account-button" type="button">Sign in</button>
       </nav>
@@ -866,7 +838,7 @@
             <div><span>Scheduled time</span><strong id="weekly-time">0m</strong></div>
             <div class="weekly-overview-progress"><span id="weekly-percent">0% complete</span><div class="daily-meter" id="weekly-meter" role="progressbar" aria-label="Weekly task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="daily-meter-fill" id="weekly-fill"></div></div><small id="weekly-archive-count" hidden></small></div>
           </div>
-          <section class="road-goal-strip" aria-label="Weekly focus goal"><div><strong>Focus this week</strong><span id="weekly-focus-status">0m · No goal set</span></div><div class="daily-meter" id="weekly-focus-meter" role="progressbar" aria-label="Weekly focus goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div class="daily-meter-fill" id="weekly-focus-fill"></div></div><a class="road-text-link" href="#focus">Set goal in Shell Mode ↗</a></section>
+          <section class="road-goal-strip" aria-label="Weekly focus goal"><div><strong id="weekly-focus-label">Focus this week</strong><span id="weekly-focus-status">0m · No goal set</span></div><div class="daily-meter" id="weekly-focus-meter" role="progressbar" aria-label="Weekly focus goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div class="daily-meter-fill" id="weekly-focus-fill"></div></div><a class="road-text-link" href="#focus-goals">Change weekly focus goal ↗</a></section>
           <section class="weekly-compose" aria-labelledby="weekly-compose-title">
             <div class="weekly-panel-title"><h2 id="weekly-compose-title">Plan a task</h2></div>
             <form class="todo-add weekly-add" id="weekly-form">
@@ -976,7 +948,7 @@
           <p class="profile-message" id="profile-message" role="status">Choose an avatar to equip or unlock.</p>
           <div id="avatar-grid" class="avatar-grid" aria-label="Avatar shop"></div>
         </div>
-        <div class="window-footer"><span>Avatars are cosmetic.</span><span>Study to unlock more.</span></div>
+        <div class="window-footer"><span>Avatars are cosmetic.</span><a href="https://github.com/pragati11920-debug/torto" target="_blank" rel="noopener noreferrer">Project on GitHub ↗</a></div>
       </section>
       <section class="window progress-window" id="progress-view" aria-labelledby="progress-title" hidden>
         <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / progress.log</div><div class="window-lines"></div></div>
@@ -1023,9 +995,9 @@
           <section class="progress-panel"><div class="progress-panel-title"><h2>Torto Wrapped</h2><div class="road-nav"><button type="button" id="review-prev-month" aria-label="Previous month">‹</button><button type="button" id="review-current-month">This month</button><button type="button" id="review-next-month" aria-label="Next month">›</button></div></div>
           <div class="road-panel-body"><p class="road-date" id="review-month-label"></p><div class="road-review-metrics" id="review-month-metrics"></div><div id="review-highlights" class="road-highlights"></div><button class="road-button" id="wrapped-download" type="button">Download share card</button></div></section>
           </div>
-          <p class="road-hint progress-report-note">Reports use retained session and activity records. Older records that were previously trimmed may not be available.</p>
+          
         </div>
-        <div class="window-footer progress-foot"><span>Based on your saved Shell Mode history.</span><span>Latest 100 sessions and pauses</span></div>
+        <div class="window-footer progress-foot"><span>Private saved activity · older trimmed records are unavailable.</span><span>Latest 100 sessions and pauses</span></div>
       </section>
     </main>
     </div>
@@ -1295,7 +1267,7 @@
   }
   async function playSound(id,volume,preview=false){
     stopSound();
-    if(id==="silent"||volume===0)return;
+    if(volume===0)return;
     const version=playVersion;
     if(preview)audioNote(soundHint);
     try{
@@ -1314,7 +1286,7 @@
   }
   function prepareSound(){
     stopSound();
-    if(soundPrefs.id==="silent"||soundPrefs.volume===0)return;
+    if(soundPrefs.volume===0)return;
     unlockAudio().catch(()=>{});
     if(audioContext)loadSound(soundPrefs.id).catch(()=>{});
   }
@@ -1400,7 +1372,7 @@
     revision=Math.max(Date.now(),revision+1,Number(localGet(REV_KEY)||0)+1);
     localPut(REV_KEY,String(revision));setDirty(true);scheduleSync();
   };
-  addEventListener("online",()=>{if(accountUser){accountReady?syncAccount():bootstrap()}else if(bootReady){cloudReady?syncCloud():initCloud()}});
+  addEventListener("online",()=>{render();if(accountUser){accountReady?syncAccount():bootstrap()}else if(bootReady){cloudReady?syncCloud():initCloud()}});
   addEventListener("storage",e=>{if(!accountUser&&bootReady&&e.key===KEY&&e.newValue){const incoming=Number(localGet(REV_KEY)||0);if(incoming>=revision){revision=incoming;dirty=localGet(DIRTY_KEY)==="1";state=load();ui.task.value=state.task;render();if(dirty)scheduleSync()}}});
 
   const duration=phase=>(phase==="focus"?state.focusMinutes:phase==="long-break"?state.longBreakMinutes:state.breakMinutes)*60000;
@@ -1637,7 +1609,7 @@
   $("end-paused-session").addEventListener("click",endSession);
   function toggleSettings(open){
     ui.settings.hidden=!open;ui.settingsToggle.setAttribute("aria-expanded",String(open));stopSound();
-    if(open){ui.focusMinutes.value=state.focusMinutes;ui.breakMinutes.value=state.breakMinutes;ui.longBreakMinutes.value=state.longBreakMinutes;ui.longBreakAfter.value=state.longBreakAfter;ui.dailyGoal.value=state.dailyFocusGoalMinutes?String(state.dailyFocusGoalMinutes/60):"";$("weekly-focus-goal-hours").value=state.weeklyFocusGoalMinutes?String(state.weeklyFocusGoalMinutes/60):"";set($("settings-note"),"Timer changes apply to the next session if one is in progress. Daily goals update immediately.");soundUi.volume.value=soundPrefs.volume;updateSoundControls();audioNote(soundHint);ui.focusMinutes.focus()}
+    if(open){ui.focusMinutes.value=state.focusMinutes;ui.breakMinutes.value=state.breakMinutes;ui.longBreakMinutes.value=state.longBreakMinutes;ui.longBreakAfter.value=state.longBreakAfter;ui.dailyGoal.value=state.dailyFocusGoalMinutes?String(state.dailyFocusGoalMinutes/60):"";$("weekly-focus-goal-hours").value=state.weeklyFocusGoalMinutes?String(state.weeklyFocusGoalMinutes/60):"";set($("settings-note"),"Timer changes apply to the next session if one is in progress. Focus goals update immediately.");soundUi.volume.value=soundPrefs.volume;updateSoundControls();audioNote(soundHint);ui.focusMinutes.focus()}
   }
   ui.settingsToggle.addEventListener("click",()=>toggleSettings(ui.settings.hidden));
   $("settings-cancel").addEventListener("click",()=>{toggleSettings(false);ui.settingsToggle.focus()});
@@ -2530,13 +2502,14 @@
   }
   function route(){
     if(!bootReady)return;
-    const focus=location.hash==="#focus",progress=["#progress","#progress-reality","#progress-wrapped","#review"].includes(location.hash),todos=location.hash==="#todos",weekly=location.hash==="#weekly",habits=location.hash==="#habits",friends=location.hash==="#friends",profile=location.hash==="#profile",study=location.hash==="#study",home=!focus&&!progress&&!todos&&!weekly&&!habits&&!friends&&!profile&&!study;
+    const openGoalSettings=location.hash==="#focus-goals",focus=location.hash==="#focus"||openGoalSettings,progress=["#progress","#progress-reality","#progress-wrapped","#review"].includes(location.hash),todos=location.hash==="#todos",weekly=location.hash==="#weekly",habits=location.hash==="#habits",friends=location.hash==="#friends",profile=location.hash==="#profile",study=location.hash==="#study",home=!focus&&!progress&&!todos&&!weekly&&!habits&&!friends&&!profile&&!study;
     closeTodoPicker();ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;todoUi.view.hidden=!todos;weeklyUi.view.hidden=!weekly;habitUi.view.hidden=!habits;friendsUi.view.hidden=!friends;profileUi.view.hidden=!profile;$("study-view").hidden=!study;if(progress)showProgressTab(location.hash==="#progress-wrapped"?"wrapped":["#progress-reality","#review"].includes(location.hash)?"reality":"overview");
     for(const [nav,selected] of [[ui.homeNav,home],[ui.focusNav,focus],[todoUi.nav,todos],[weeklyUi.nav,weekly],[habitUi.nav,habits],[progressUi.nav,progress],[friendsUi.nav,friends],[profileUi.nav,profile],[$("study-nav"),study]]){nav.toggleAttribute("aria-current",selected);if(selected)nav.setAttribute("aria-current","page")}
     document.title=study?"Study Plan — Torto":focus?"Shell Mode — Torto":progress?"Progress — Torto":todos?"To-dos — Torto":weekly?"Weekly Planner — Torto":habits?"Habits — Torto":friends?"Friends — Torto":profile?"Profile — Torto":"The Daily Shell — Torto";
     render();friendsRoute(friends);
+    if(openGoalSettings){history.replaceState(null,"","#focus");toggleSettings(true);$("weekly-focus-goal-hours").focus()}
   }
-  addEventListener("hashchange",route);document.addEventListener("visibilitychange",render);addEventListener("pageshow",render);
+  addEventListener("hashchange",route);addEventListener("pageshow",render);
 
   const shell=$("app-shell"),sidebarToggle=$("sidebar-toggle");
   let sidebarCollapsed=false;
@@ -2743,7 +2716,7 @@
     accountExists=!!accountConflict.row;accountRevision=Number(accountConflict.row?.revision||0);accountConflict=null;accountDirty=true;accountChange++;updateAccountUi();scheduleAccount(0);
   });
   addEventListener("beforeunload",e=>{if(accountUser&&accountDirty){e.preventDefault();e.returnValue=""}});
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&accountUser&&accountReady)syncAccount()});
+  document.addEventListener("visibilitychange",()=>{render();if(accountUser&&accountReady&&(!document.hidden||accountDirty))syncAccount()});
   setInterval(()=>{if(accountUser&&accountReady&&!document.hidden)syncAccount()},20000);
   let bootBusy=false,authListener=false;
   async function bootstrap(){
@@ -2824,23 +2797,23 @@
     const tasks=tasksForProgress(state.todos,state.todoChanges).filter(t=>within(t.date));
     const changes=state.todoChanges.filter(x=>at(x.at)),pauses=state.pauseHistory.filter(x=>at(x.startedAt)),early=state.earlyEndHistory.filter(x=>at(x.endedAt));
     const focused=sessions.reduce((n,x)=>n+x.activeMs,0),planned=tasks.reduce((n,t)=>n+plannerDuration(t),0),done=tasks.filter(t=>t.done).length;
-    const subjects=new Map(),reasons=new Map(),days=new Map();
+    const subjects=new Map(),days=new Map();
     for(const s of sessions){const key=typeof s.tag==="string"&&s.tag?s.tag:"Uncategorized";subjects.set(key,(subjects.get(key)||0)+s.activeMs);const day=dayKey(new Date(s.endedAt));days.set(day,(days.get(day)||0)+s.activeMs)}
-    for(const p of pauses)reasons.set(p.reason,(reasons.get(p.reason)||0)+1);
     const sorted=m=>[...m].sort((a,b)=>b[1]-a[1]);
     const habits=state.habits.map(h=>[h.name,h.checks.filter(within).length]).sort((a,b)=>b[1]-a[1]);
-    return {focused,planned,done,tasks:tasks.length,sessions:sessions.length,pauses:pauses.length,early:early.length,edited:changes.filter(x=>x.kind==="edit").length,deleted:changes.filter(x=>x.kind==="delete").length,subjects:sorted(subjects),reasons:sorted(reasons),days:sorted(days),habits,checks:habits.reduce((n,x)=>n+x[1],0)};
+    return {focused,planned,done,tasks:tasks.length,sessions:sessions.length,pauses:pauses.length,early:early.length,edited:changes.filter(x=>x.kind==="edit").length,deleted:changes.filter(x=>x.kind==="delete").length,subjects:sorted(subjects),days:sorted(days),habits,checks:habits.reduce((n,x)=>n+x[1],0)};
   }
   function roadMetrics(id,values){$(id).replaceChildren(...values.map(([label,value])=>{const el=node("div","road-metric");el.append(node("span","",label),node("strong","",String(value)));return el}))}
   function roadBars(id,entries,format){const el=$(id);el.replaceChildren();if(!entries.length){el.append(node("p","road-empty","No records for this period."));return}const total=entries.reduce((n,x)=>n+x[1],0);for(const [label,value] of entries){const row=node("div","road-bar-row"),head=node("div","road-bar-label"),bar=node("div","road-bar-track"),fill=node("i","road-bar-fill");head.append(node("span","",label),node("strong","",format(value,total)));fill.style.width=(total?Math.round(100*value/total):0)+"%";bar.append(fill);row.append(head,bar);el.append(row)}}
   function monthEnd(key){const d=dateFromKey(key);d.setMonth(d.getMonth()+1);return dayKey(d)}
   function renderReview(){
     if(progressUi.view.hidden||($("progress-reality").hidden&&$("progress-wrapped").hidden))return;
-    const detailPeriod=$("reality-detail-range").value,today=dayKey(new Date());
-    const stamp=reviewWeek+"|"+reviewMonth+"|"+detailPeriod+"|"+today+"|"+state.sessionHistory.length+"|"+(state.sessionHistory.at(-1)?.id||"")+"|"+state.pauseHistory.length+"|"+(state.pauseHistory.at(-1)?.startedAt||0)+"|"+state.earlyEndHistory.length+"|"+(state.earlyEndHistory.at(-1)?.id||"");
+    const reality=!$("progress-reality").hidden,detailPeriod=$("reality-detail-range").value,today=dayKey(new Date());
+    const stamp=(reality?reviewWeek+"|"+detailPeriod:reviewMonth)+"|"+(reality?"reality":"wrapped")+"|"+today+"|"+state.sessionHistory.length+"|"+(state.sessionHistory.at(-1)?.id||"")+"|"+state.pauseHistory.length+"|"+(state.pauseHistory.at(-1)?.startedAt||0)+"|"+state.earlyEndHistory.length+"|"+(state.earlyEndHistory.at(-1)?.id||"");
     if(reviewCache?.state===state&&reviewCache.stamp===stamp&&reviewCache.todos===state.todos&&reviewCache.changes===state.todoChanges&&reviewCache.habits===state.habits)return;
     reviewCache={state,stamp,todos:state.todos,changes:state.todoChanges,habits:state.habits};
-    const w=roadReport(reviewWeek,roadDayOffset(reviewWeek,7)),m=roadReport(reviewMonth,monthEnd(reviewMonth));
+    if(reality){
+    const w=roadReport(reviewWeek,roadDayOffset(reviewWeek,7));
     set($("review-week-range"),reviewWeek+" — "+roadDayOffset(reviewWeek,6));
     roadMetrics("review-week-metrics",[["Planned task time",focusTotalText(w.planned)],["Actual focus",focusTotalText(w.focused)],["Tasks complete",w.done+" / "+w.tasks],["Pauses",w.pauses],["Edited tasks",w.edited],["Deleted tasks",w.deleted],["Early ends",w.early]]);
     roadBars("review-subjects",w.subjects,v=>focusTotalText(v));
@@ -2848,11 +2821,14 @@
     const detailSet=new Set(detailKeys);
     renderPauseBreakdown(state.pauseHistory.filter(p=>p&&Number.isFinite(p.startedAt)&&typeof p.reason==="string"&&!["break","long-break"].includes(p.phase)&&detailSet.has(dayKey(new Date(p.startedAt)))));
     renderEarlyEndHistory(detailKeys);renderTodoAudit();
+    }else{
+    const m=roadReport(reviewMonth,monthEnd(reviewMonth));
     set($("review-month-label"),dateFromKey(reviewMonth).toLocaleDateString(undefined,{month:"long",year:"numeric"}));
     roadMetrics("review-month-metrics",[["Focused",focusTotalText(m.focused)],["Focus sessions",m.sessions],["Tasks complete",m.done],["Habit checks",m.checks],["Focus days",m.days.length]]);
     $("review-highlights").replaceChildren(node("p","","Top subject: "+(m.subjects[0]?.[0]||"—")),node("p","","Best focus day: "+(m.days[0]?m.days[0][0]+" · "+focusTotalText(m.days[0][1]):"—")),node("p","","Most checked habit: "+(m.habits[0]?.[1]?m.habits[0][0]+" · "+m.habits[0][1]+" checks":"—")));
+    }
   }
-  function renderWeeklyGoal(today){if($("weekly-view").hidden)return;const key=weeklyStart+"|"+today+"|"+state.weeklyFocusGoalMinutes+"|"+state.sessionHistory.length+"|"+(state.sessionHistory.at(-1)?.id||"");if(weeklyGoalCache?.state===state&&weeklyGoalCache.key===key)return;weeklyGoalCache={state,key};const total=roadReport(weeklyStart,roadDayOffset(weeklyStart,7)).focused,g=state.weeklyFocusGoalMinutes*60000,p=g?Math.min(100,Math.round(total/g*100)):0;set($("weekly-focus-status"),focusTotalText(total)+(g?" / "+focusTotalText(g):" · No goal set"));$("weekly-focus-meter").hidden=!g;$("weekly-focus-meter").setAttribute("aria-valuenow",String(p));$("weekly-focus-fill").style.width=p+"%"}
+  function renderWeeklyGoal(today){if($("weekly-view").hidden)return;const key=weeklyStart+"|"+today+"|"+state.weeklyFocusGoalMinutes+"|"+state.sessionHistory.length+"|"+(state.sessionHistory.at(-1)?.id||"");if(weeklyGoalCache?.state===state&&weeklyGoalCache.key===key)return;weeklyGoalCache={state,key};const end=roadDayOffset(weeklyStart,7),total=state.sessionHistory.filter(s=>loggedFocusSession(s)&&dayKey(new Date(s.endedAt))>=weeklyStart&&dayKey(new Date(s.endedAt))<end).reduce((sum,s)=>sum+s.activeMs,0),g=state.weeklyFocusGoalMinutes*60000,p=g?Math.min(100,Math.round(total/g*100)):0;set($("weekly-focus-label"),weeklyStart===dayKey(mondayOf(dateFromKey(today)))?"Focus this week":"Focus in selected week");set($("weekly-focus-status"),focusTotalText(total)+(g?" / "+focusTotalText(g):" · No goal set"));$("weekly-focus-meter").hidden=!g;$("weekly-focus-meter").setAttribute("aria-valuenow",String(p));$("weekly-focus-fill").style.width=p+"%"}
   function downloadRoad(blob,name){const url=URL.createObjectURL(blob),a=node("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
   function exportRoad(data,name){downloadRoad(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),name)}
   function wrappedCard(){const m=roadReport(reviewMonth,monthEnd(reviewMonth)),c=node("canvas");c.width=900;c.height=600;const x=c.getContext("2d");x.fillStyle="#fafaf8";x.fillRect(0,0,900,600);x.strokeStyle="#151515";x.lineWidth=8;x.strokeRect(16,16,868,568);x.fillStyle="#c8c8c8";x.fillRect(20,20,860,70);x.fillStyle="#151515";x.font="bold 32px monospace";x.fillText("TORTO / WRAPPED",42,66);x.font="bold 38px sans-serif";x.fillText(dateFromKey(reviewMonth).toLocaleDateString(undefined,{month:"long",year:"numeric"}),42,150);x.font="bold 86px monospace";x.fillText(focusTotalText(m.focused),42,260);x.font="bold 24px sans-serif";x.fillText("focused this month",45,305);x.font="bold 36px monospace";x.fillText(m.sessions+" sessions",45,400);x.fillText(m.done+" tasks done",45,455);x.fillText(m.checks+" habit checks",45,510);c.toBlob(b=>{if(b)downloadRoad(b,"torto-wrapped-"+reviewMonth.slice(0,7)+".png")},"image/png")}
@@ -2881,7 +2857,6 @@
     addEventListener("appinstalled",()=>{$("install-app").hidden=true});
     if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
     $("enable-reminders").addEventListener("click",async()=>{const key=reminderKey();if(localGet(key)==="on"){localPut(key,"off");roadFeedback("data-feedback","Reminders disabled.");return}try{if(!("Notification" in window)||await Notification.requestPermission()!=="granted"){roadFeedback("data-feedback","Browser notifications are not permitted on this device.");return}localPut(key,"on");roadFeedback("data-feedback","Reminders enabled while Torto is open.")}catch{roadFeedback("data-feedback","Notifications unavailable.")}});
-    addEventListener("online",()=>{render();if(accountUser)syncAccount()});document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();if(accountUser)syncAccount()}else if(accountUser&&accountDirty)syncAccount()});
     $("challenge-refresh").addEventListener("click",()=>refreshChallenges(true));$("challenge-form").addEventListener("submit",e=>{e.preventDefault();challengeAction("create",{peer:$("challenge-friend").value,title:$("challenge-name").value.trim(),goalMinutes:Number($("challenge-hours").value)*60},()=>{$("challenge-name").value=""})});
   }
   let challengeBusy=false,challengeLast=0,challengeAccount="";
