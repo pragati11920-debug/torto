@@ -10,10 +10,12 @@ Torto is a **vibe-coded productivity web app** for students and anyone who wants
 - **Shell Mode:** Customizable Pomodoro sessions, short and long breaks, stopwatch, distraction-free timer and bamboo chimes.
 - **Daily to-dos:** Schedule tasks with start and end times, check them off and track completion. Edits and deletions require a reason and are recorded in the task history.
 - **Habit tracker:** Daily check-ins, streaks, milestones and a 16-week activity graph.
-- **Progress:** Review study time, task completion, pause reasons and early-ended focus sessions.
+- **Weekly planner & study plan:** Plan tasks across the week, track focus targets, organize subjects, count down to deadlines and schedule recurring tasks.
+- **Progress:** Overview, Reality Check and Torto Wrapped organize study time, task history, pause reasons, early-ended sessions and monthly achievements in one place.
 - **Avatars:** Earn points through focus sessions and unlock 50 original pixel-art avatars.
-- **Friends:** Connect using unique friend codes, view equipped avatars and opt in to sharing study progress, daily tasks and habits.
-- **Account sync:** Sign in with Google or email to keep personal productivity data synced across devices.
+- **Friends:** Connect using unique friend codes, view equipped avatars, opt in to sharing study progress, daily tasks and habits, and accept seven-day focus challenges.
+- **Account sync:** Sign in with Google or email to keep personal productivity data synced across devices. Signed-in accounts get daily cloud backups on sync, with a 14-day retention window.
+- **App tools:** Install the web app, export your data and opt into task reminders while Torto is open.
 
 ## Built with
 
