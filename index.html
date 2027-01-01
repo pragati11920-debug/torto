@@ -322,6 +322,19 @@
   
     .progress-window{max-width:1000px}
     .progress-content{padding:clamp(20px,3.5vw,40px);min-width:0}
+    .progress-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:var(--line);background:var(--chrome);margin:0 0 24px;box-shadow:3px 3px 0 var(--ink)}
+    .progress-tabs a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:10px 6px;font-size:clamp(12px,1.5vw,15px);font-weight:800;text-decoration:none;line-height:1.2}
+    .progress-tabs a+a{border-left:var(--line)}
+    .progress-tabs a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+    .progress-tabs a:not([aria-current]):hover{background:#eee}
+    .progress-period-row{display:flex;justify-content:flex-end;margin-bottom:16px}
+    .progress-detail-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 12px}
+    .progress-detail-heading h2,.progress-archive-heading{font-size:clamp(18px,2.2vw,23px);margin:0;font-weight:900;letter-spacing:-.035em}
+    .progress-detail-heading label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800}
+    .progress-detail-heading select{border:var(--line);background:var(--paper);font:inherit;padding:7px;max-width:100%}
+    .progress-archive-heading{margin:24px 0 12px}.progress-archive-heading small{font-size:11px;font-weight:700;color:#555;letter-spacing:0;margin-left:5px}
+    .progress-report-note{margin:15px 0 0}
+    @media(max-width:480px){.progress-tabs{margin-bottom:18px}.progress-tabs a{min-height:44px;padding:8px 4px}.progress-detail-heading{align-items:flex-start}.progress-period-row{justify-content:flex-start}}
     .progress-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px}
     .progress-heading h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.065em;line-height:1;font-weight:900;margin:0}
     .period-switch{display:flex;border:var(--line);background:var(--chrome)}
@@ -722,7 +735,6 @@
       <a class="side-link" id="study-nav" href="#study" aria-label="Study plan" title="Study plan"><span class="side-glyph" aria-hidden="true">▧</span><span class="side-text">Study Plan</span></a>
       <a class="side-link" id="habit-nav" href="#habits" aria-label="Habits" title="Habits"><span class="side-glyph" aria-hidden="true">▦</span><span class="side-text">Habits</span></a>
       <a class="side-link" id="progress-nav" href="#progress" aria-label="Progress" title="Progress"><span class="side-glyph" aria-hidden="true">▥</span><span class="side-text">Progress</span></a>
-      <a class="side-link" id="review-nav" href="#review" aria-label="Review" title="Review"><span class="side-glyph" aria-hidden="true">◫</span><span class="side-text">Review</span></a>
       <a class="side-link" id="friends-nav" href="#friends" aria-label="Friends" title="Friends"><span class="side-glyph" aria-hidden="true">♧</span><span class="side-text">Friends</span></a>
       <a class="side-link" id="profile-nav" href="#profile" aria-label="Profile and avatars" title="Profile & avatars"><span class="side-glyph" aria-hidden="true">♙</span><span class="side-text">Profile</span></a>
       </div>
@@ -894,17 +906,6 @@
           <p id="study-feedback" class="road-feedback" role="status" hidden></p>
         </div><div class="window-footer"><span>Plans sync with your account.</span><span class="cloud-status" id="study-cloud-status">Connecting to cloud…</span></div>
       </section>
-      <section class="window road-window" id="review-view" aria-labelledby="review-title" hidden>
-        <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / reflection</div><div class="window-lines"></div></div>
-        <div class="road-content"><header class="road-heading"><h1 id="review-title">Review</h1><a class="road-button" href="#progress">Full progress ↗</a></header>
-          <section class="progress-panel"><div class="progress-panel-title"><h2>Reality Check</h2><div class="road-nav"><button type="button" id="review-prev-week" aria-label="Previous review week">‹</button><button type="button" id="review-current-week">This week</button><button type="button" id="review-next-week" aria-label="Next review week">›</button></div></div>
-            <div class="road-panel-body"><p class="road-date" id="review-week-range"></p><div class="road-review-metrics" id="review-week-metrics"></div><div class="road-two"><div><h3>Focus by subject</h3><div id="review-subjects"></div></div><div><h3>Why sessions paused</h3><div id="review-distractions"></div></div></div></div>
-          </section>
-          <section class="progress-panel"><div class="progress-panel-title"><h2>Torto Wrapped</h2><div class="road-nav"><button type="button" id="review-prev-month" aria-label="Previous month">‹</button><button type="button" id="review-current-month">This month</button><button type="button" id="review-next-month" aria-label="Next month">›</button></div></div>
-          <div class="road-panel-body"><p class="road-date" id="review-month-label"></p><div class="road-review-metrics" id="review-month-metrics"></div><div id="review-highlights" class="road-highlights"></div><button class="road-button" id="wrapped-download" type="button">Download share card</button></div></section>
-          <p class="road-hint">Reports use retained session and activity records. Older records that were previously trimmed may not be available.</p>
-        </div><div class="window-footer"><span>Private reflection · no penalties</span></div>
-      </section>
       <section class="window habit-window" id="habit-view" aria-labelledby="habit-title" hidden>
         <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / habits.log</div><div class="window-lines"></div></div>
         <div class="habit-content">
@@ -980,7 +981,9 @@
       <section class="window progress-window" id="progress-view" aria-labelledby="progress-title" hidden>
         <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / progress.log</div><div class="window-lines"></div></div>
         <div class="progress-content">
-          <div class="progress-heading"><h1 id="progress-title">Progress</h1><div class="period-switch" aria-label="Progress period"><button id="period-day" type="button" aria-pressed="false">1 day</button><button id="period-week" type="button" aria-pressed="true">7 days</button><button id="period-month" type="button" aria-pressed="false">30 days</button></div></div>
+          <div class="progress-heading"><h1 id="progress-title">Progress</h1></div>
+          <nav class="progress-tabs" aria-label="Progress views"><a id="progress-tab-overview" href="#progress" aria-current="page" aria-controls="progress-overview">Overview</a><a id="progress-tab-reality" href="#progress-reality" aria-controls="progress-reality">Reality Check</a><a id="progress-tab-wrapped" href="#progress-wrapped" aria-controls="progress-wrapped">Torto Wrapped</a></nav>
+          <div id="progress-overview" aria-labelledby="progress-tab-overview"><div class="progress-period-row"><div class="period-switch" aria-label="Progress period"><button id="period-day" type="button" aria-pressed="false">1 day</button><button id="period-week" type="button" aria-pressed="true">7 days</button><button id="period-month" type="button" aria-pressed="false">30 days</button></div></div>
           <div class="stats-grid" aria-label="Focus statistics">
             <div class="stat-card"><p class="stat-label">Focus time</p><p class="stat-value" id="stat-time">0m</p></div>
             <div class="stat-card"><p class="stat-label">Sessions logged</p><p class="stat-value" id="stat-sessions">0</p></div>
@@ -1000,15 +1003,27 @@
             </div>
             <ul class="todo-day-list" id="todo-day-list"></ul><div class="progress-empty todo-progress-empty" id="todo-progress-empty">No tasks planned in this period yet.</div>
           </section>
+          <section class="progress-panel" aria-labelledby="recent-title"><div class="progress-panel-title"><h2 id="recent-title">Recent sessions</h2></div><ul class="session-list" id="recent-sessions"></ul><div class="progress-empty" id="sessions-empty">No focus sessions logged yet. <a href="#focus">Start a Shell Mode session ↗</a></div></section>
+          </div>
+          <div id="progress-reality" aria-labelledby="progress-tab-reality" hidden>
+          <section class="progress-panel"><div class="progress-panel-title"><h2>Reality Check</h2><div class="road-nav"><button type="button" id="review-prev-week" aria-label="Previous review week">‹</button><button type="button" id="review-current-week">This week</button><button type="button" id="review-next-week" aria-label="Next review week">›</button></div></div>
+            <div class="road-panel-body"><p class="road-date" id="review-week-range"></p><div class="road-review-metrics" id="review-week-metrics"></div><div><h3>Focus by subject</h3><div id="review-subjects"></div></div></div>
+          </section>
+          <div class="progress-detail-heading"><h2>Pause and early-end details</h2><label for="reality-detail-range">Period <select id="reality-detail-range"><option value="week">Selected week</option><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></label></div>
+          <div class="progress-split"><section class="progress-panel" aria-labelledby="pauses-title"><div class="progress-panel-title"><h2 id="pauses-title">Pause breakdown</h2><span id="pause-breakdown-total">By frequency</span></div><ul class="pause-list" id="pause-reasons"></ul><div class="progress-empty" id="pauses-empty">No pauses logged in this period.</div></section>
+          <section class="progress-panel" aria-labelledby="early-end-title"><div class="progress-panel-title"><h2 id="early-end-title">Ended early</h2><span id="early-end-total">0 sessions</span></div><div class="early-end-summary" id="early-end-summary" hidden></div><ul class="early-end-list" id="early-end-list"></ul><div id="early-end-empty" class="progress-empty">No early-ended focus timers logged in this period.</div><p class="task-audit-note">Reasons are private. Breaks and normal stopwatch stops are excluded.</p></section>
+          </div>
+          <h2 class="progress-archive-heading">Task change history <small>All time</small></h2>
           <div class="progress-split">
             <section class="progress-panel" aria-labelledby="deleted-tasks-title"><div class="progress-panel-title"><h2 id="deleted-tasks-title">Deleted tasks</h2><span id="deleted-task-count" class="task-audit-count">0 archived</span></div><ul id="deleted-task-list" class="task-audit-list"></ul><div id="deleted-task-empty" class="progress-empty">No tasks archived yet.</div><p class="task-audit-note">All-time archive · deleted tasks still count in their original day's planned progress.</p></section>
             <button class="progress-panel edited-history-preview" id="edited-history-open" type="button" aria-haspopup="dialog" aria-controls="edited-history-dialog"><span><span class="edited-history-heading">Edited tasks</span><span class="edited-history-count" id="edited-task-count">0 changes</span></span><span class="edited-history-open">Open history ↗</span><span id="edited-history-latest" class="edited-history-latest" hidden></span></button>
           </div>
-          <div class="progress-split">
-            <section class="progress-panel" aria-labelledby="recent-title"><div class="progress-panel-title"><h2 id="recent-title">Recent sessions</h2></div><ul class="session-list" id="recent-sessions"></ul><div class="progress-empty" id="sessions-empty">No focus sessions logged yet. <a href="#focus">Start a Shell Mode session ↗</a></div></section>
-            <section class="progress-panel" aria-labelledby="pauses-title"><div class="progress-panel-title"><h2 id="pauses-title">Pause breakdown</h2><span id="pause-breakdown-total">By frequency</span></div><ul class="pause-list" id="pause-reasons"></ul><div class="progress-empty" id="pauses-empty">No pauses logged in this period.</div></section>
           </div>
-          <section class="progress-panel" aria-labelledby="early-end-title"><div class="progress-panel-title"><h2 id="early-end-title">Ended early</h2><span id="early-end-total">0 sessions</span></div><div class="early-end-summary" id="early-end-summary" hidden></div><ul class="early-end-list" id="early-end-list"></ul><div id="early-end-empty" class="progress-empty">No early-ended focus timers logged in this period.</div><p class="task-audit-note">Reasons are private. Breaks and normal stopwatch stops are excluded.</p></section>
+          <div id="progress-wrapped" aria-labelledby="progress-tab-wrapped" hidden>
+          <section class="progress-panel"><div class="progress-panel-title"><h2>Torto Wrapped</h2><div class="road-nav"><button type="button" id="review-prev-month" aria-label="Previous month">‹</button><button type="button" id="review-current-month">This month</button><button type="button" id="review-next-month" aria-label="Next month">›</button></div></div>
+          <div class="road-panel-body"><p class="road-date" id="review-month-label"></p><div class="road-review-metrics" id="review-month-metrics"></div><div id="review-highlights" class="road-highlights"></div><button class="road-button" id="wrapped-download" type="button">Download share card</button></div></section>
+          </div>
+          <p class="road-hint progress-report-note">Reports use retained session and activity records. Older records that were previously trimmed may not be available.</p>
         </div>
         <div class="window-footer progress-foot"><span>Based on your saved Shell Mode history.</span><span>Latest 100 sessions and pauses</span></div>
       </section>
@@ -2153,7 +2168,7 @@
     for(const entry of [...groups.values()].sort((a,b)=>b.count-a.count)){summary.append(node("span","early-end-chip",entry.reason+" · "+Math.round(entry.count/logs.length*100)+"%"))}
   }
   function renderProgress(){
-    if(progressUi.view.hidden)return;
+    if(progressUi.view.hidden||$("progress-overview").hidden)return;
     const all=state.sessionHistory.filter(loggedFocusSession);
     const pauses=state.pauseHistory.filter(x=>x&&Number.isFinite(x.startedAt)&&typeof x.reason==="string"&&!["break","long-break"].includes(x.phase));
     const now=new Date(),today=dayKey(now);
@@ -2162,7 +2177,7 @@
     progressStateRef=state;progressTodosRef=state.todos;progressStamp=stamp;
     const days=Array.from({length:period},(_,i)=>daysAgo(period-1-i,now));
     const keys=days.map(dayKey),first=keys[0];
-    renderTodoProgress(keys);renderTodoAudit();renderEarlyEndHistory(keys);
+    renderTodoProgress(keys);
     const sessions=all.filter(s=>{const key=dayKey(new Date(s.endedAt));return key>=first&&key<=today});
     const selectedPauses=pauses.filter(p=>{const key=dayKey(new Date(p.startedAt));return key>=first&&key<=today});
     const totals=new Map(keys.map(k=>[k,0]));
@@ -2192,6 +2207,8 @@
       const mode=s.mode==="stopwatch"?"Stopwatch":"Pomodoro",status=s.status==="completed"?"Completed":"Ended";
       left.append(task,node("p","session-meta",shortDate(new Date(s.endedAt))+" · "+mode+" · "+status));row.append(left,node("span","session-length",timeText(s.activeMs,true)));progressUi.recent.append(row);
     });
+  }
+  function renderPauseBreakdown(selectedPauses){
     const reasonCount=new Map();
     const bathroomAliases=new Set(["bathroom","bathroom break","bathroom / pee break","pee","pee break","toilet","toilet break","restroom","restroom break"]);
     selectedPauses.forEach(p=>{
@@ -2504,12 +2521,19 @@
   friendsUi.sharing.addEventListener("submit",e=>{e.preventDefault();if(friendsPrefsDirty())friendsMutate("preferences",currentFriendsPrefs(),"Sharing preferences saved.")});
   setInterval(()=>{if(!friendsUi.view.hidden&&accountUser&&!document.hidden&&!friendsBusy){if(friendsSelected)openFriend(friendsSelected,friendsUi.profileName.textContent,true);else if(!friendsPrefsDirty())refreshFriends({quiet:true})}},30000);
 
+  function showProgressTab(tab){
+    for(const name of ["overview","reality","wrapped"]){
+      const current=tab===name,link=$("progress-tab-"+name);
+      $("progress-"+name).hidden=!current;
+      if(current)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
+    }
+  }
   function route(){
     if(!bootReady)return;
-    const focus=location.hash==="#focus",progress=location.hash==="#progress",todos=location.hash==="#todos",weekly=location.hash==="#weekly",habits=location.hash==="#habits",friends=location.hash==="#friends",profile=location.hash==="#profile",study=location.hash==="#study",review=location.hash==="#review",home=!focus&&!progress&&!todos&&!weekly&&!habits&&!friends&&!profile&&!study&&!review;
-    closeTodoPicker();ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;todoUi.view.hidden=!todos;weeklyUi.view.hidden=!weekly;habitUi.view.hidden=!habits;friendsUi.view.hidden=!friends;profileUi.view.hidden=!profile;$("study-view").hidden=!study;$("review-view").hidden=!review;
-    for(const [nav,selected] of [[ui.homeNav,home],[ui.focusNav,focus],[todoUi.nav,todos],[weeklyUi.nav,weekly],[habitUi.nav,habits],[progressUi.nav,progress],[friendsUi.nav,friends],[profileUi.nav,profile],[$("study-nav"),study],[$("review-nav"),review]]){nav.toggleAttribute("aria-current",selected);if(selected)nav.setAttribute("aria-current","page")}
-    document.title=study?"Study Plan — Torto":review?"Review — Torto":focus?"Shell Mode — Torto":progress?"Progress — Torto":todos?"To-dos — Torto":weekly?"Weekly Planner — Torto":habits?"Habits — Torto":friends?"Friends — Torto":profile?"Profile — Torto":"The Daily Shell — Torto";
+    const focus=location.hash==="#focus",progress=["#progress","#progress-reality","#progress-wrapped","#review"].includes(location.hash),todos=location.hash==="#todos",weekly=location.hash==="#weekly",habits=location.hash==="#habits",friends=location.hash==="#friends",profile=location.hash==="#profile",study=location.hash==="#study",home=!focus&&!progress&&!todos&&!weekly&&!habits&&!friends&&!profile&&!study;
+    closeTodoPicker();ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;todoUi.view.hidden=!todos;weeklyUi.view.hidden=!weekly;habitUi.view.hidden=!habits;friendsUi.view.hidden=!friends;profileUi.view.hidden=!profile;$("study-view").hidden=!study;if(progress)showProgressTab(location.hash==="#progress-wrapped"?"wrapped":["#progress-reality","#review"].includes(location.hash)?"reality":"overview");
+    for(const [nav,selected] of [[ui.homeNav,home],[ui.focusNav,focus],[todoUi.nav,todos],[weeklyUi.nav,weekly],[habitUi.nav,habits],[progressUi.nav,progress],[friendsUi.nav,friends],[profileUi.nav,profile],[$("study-nav"),study]]){nav.toggleAttribute("aria-current",selected);if(selected)nav.setAttribute("aria-current","page")}
+    document.title=study?"Study Plan — Torto":focus?"Shell Mode — Torto":progress?"Progress — Torto":todos?"To-dos — Torto":weekly?"Weekly Planner — Torto":habits?"Habits — Torto":friends?"Friends — Torto":profile?"Profile — Torto":"The Daily Shell — Torto";
     render();friendsRoute(friends);
   }
   addEventListener("hashchange",route);document.addEventListener("visibilitychange",render);addEventListener("pageshow",render);
@@ -2811,14 +2835,19 @@
   function roadBars(id,entries,format){const el=$(id);el.replaceChildren();if(!entries.length){el.append(node("p","road-empty","No records for this period."));return}const total=entries.reduce((n,x)=>n+x[1],0);for(const [label,value] of entries){const row=node("div","road-bar-row"),head=node("div","road-bar-label"),bar=node("div","road-bar-track"),fill=node("i","road-bar-fill");head.append(node("span","",label),node("strong","",format(value,total)));fill.style.width=(total?Math.round(100*value/total):0)+"%";bar.append(fill);row.append(head,bar);el.append(row)}}
   function monthEnd(key){const d=dateFromKey(key);d.setMonth(d.getMonth()+1);return dayKey(d)}
   function renderReview(){
-    if($("review-view").hidden)return;
-    const stamp=reviewWeek+"|"+reviewMonth+"|"+state.sessionHistory.length+"|"+(state.sessionHistory.at(-1)?.id||"")+"|"+state.pauseHistory.length+"|"+(state.pauseHistory.at(-1)?.startedAt||0)+"|"+state.earlyEndHistory.length+"|"+(state.earlyEndHistory.at(-1)?.id||"");
+    if(progressUi.view.hidden||($("progress-reality").hidden&&$("progress-wrapped").hidden))return;
+    const detailPeriod=$("reality-detail-range").value,today=dayKey(new Date());
+    const stamp=reviewWeek+"|"+reviewMonth+"|"+detailPeriod+"|"+today+"|"+state.sessionHistory.length+"|"+(state.sessionHistory.at(-1)?.id||"")+"|"+state.pauseHistory.length+"|"+(state.pauseHistory.at(-1)?.startedAt||0)+"|"+state.earlyEndHistory.length+"|"+(state.earlyEndHistory.at(-1)?.id||"");
     if(reviewCache?.state===state&&reviewCache.stamp===stamp&&reviewCache.todos===state.todos&&reviewCache.changes===state.todoChanges&&reviewCache.habits===state.habits)return;
     reviewCache={state,stamp,todos:state.todos,changes:state.todoChanges,habits:state.habits};
     const w=roadReport(reviewWeek,roadDayOffset(reviewWeek,7)),m=roadReport(reviewMonth,monthEnd(reviewMonth));
     set($("review-week-range"),reviewWeek+" — "+roadDayOffset(reviewWeek,6));
     roadMetrics("review-week-metrics",[["Planned task time",focusTotalText(w.planned)],["Actual focus",focusTotalText(w.focused)],["Tasks complete",w.done+" / "+w.tasks],["Pauses",w.pauses],["Edited tasks",w.edited],["Deleted tasks",w.deleted],["Early ends",w.early]]);
-    roadBars("review-subjects",w.subjects,v=>focusTotalText(v));roadBars("review-distractions",w.reasons,(v,n)=>Math.round(v/n*100)+"% · "+v);
+    roadBars("review-subjects",w.subjects,v=>focusTotalText(v));
+    const detailKeys=detailPeriod==="week"?Array.from({length:7},(_,i)=>roadDayOffset(reviewWeek,i)):Array.from({length:Number(detailPeriod)},(_,i)=>roadDayOffset(today,-i));
+    const detailSet=new Set(detailKeys);
+    renderPauseBreakdown(state.pauseHistory.filter(p=>p&&Number.isFinite(p.startedAt)&&typeof p.reason==="string"&&!["break","long-break"].includes(p.phase)&&detailSet.has(dayKey(new Date(p.startedAt)))));
+    renderEarlyEndHistory(detailKeys);renderTodoAudit();
     set($("review-month-label"),dateFromKey(reviewMonth).toLocaleDateString(undefined,{month:"long",year:"numeric"}));
     roadMetrics("review-month-metrics",[["Focused",focusTotalText(m.focused)],["Focus sessions",m.sessions],["Tasks complete",m.done],["Habit checks",m.checks],["Focus days",m.days.length]]);
     $("review-highlights").replaceChildren(node("p","","Top subject: "+(m.subjects[0]?.[0]||"—")),node("p","","Best focus day: "+(m.days[0]?m.days[0][0]+" · "+focusTotalText(m.days[0][1]):"—")),node("p","","Most checked habit: "+(m.habits[0]?.[1]?m.habits[0][0]+" · "+m.habits[0][1]+" checks":"—")));
@@ -2844,7 +2873,7 @@
     todoTimeCombo($("recurrence-from"),"","repeat start time");todoTimeCombo($("recurrence-to"),"","repeat end time");
     $("recurrence-form").addEventListener("submit",e=>{e.preventDefault();const name=$("recurrence-name").value.trim(),days=[...e.target.querySelectorAll('[name="rec-day"]:checked')].map(x=>Number(x.value)),time=todoInputTime($("recurrence-from")),endTime=todoInputTime($("recurrence-to"));if(!name||!days.length||state.recurringTasks.length>=30)return roadFeedback("study-feedback","Choose repeat days and a task (maximum 30 rules).");if(!validTodoRange(time,endTime,m=>roadFeedback("study-feedback",m)))return;if(roadPatch({recurringTasks:[...state.recurringTasks,{id:roadId(),text:name,days,time,endTime,start:dayKey(new Date()),enabled:true}]})){e.target.reset();roadFeedback("study-feedback","Repeat rule added. Tasks appear in your planner.")}});
     for(const [id,change] of [["review-prev-week",()=>reviewWeek=roadDayOffset(reviewWeek,-7)],["review-next-week",()=>reviewWeek=roadDayOffset(reviewWeek,7)],["review-current-week",()=>reviewWeek=dayKey(mondayOf(new Date()))],["review-prev-month",()=>{const d=dateFromKey(reviewMonth);d.setMonth(d.getMonth()-1);reviewMonth=dayKey(d)}],["review-next-month",()=>reviewMonth=monthEnd(reviewMonth)],["review-current-month",()=>reviewMonth=dayKey(new Date(new Date().getFullYear(),new Date().getMonth(),1))]])$(id).addEventListener("click",()=>{change();renderReview()});
-    $("wrapped-download").addEventListener("click",wrappedCard);
+    $("wrapped-download").addEventListener("click",wrappedCard);$("reality-detail-range").addEventListener("change",renderReview);
     $("export-data").addEventListener("click",()=>exportRoad({exportedAt:new Date().toISOString(),state},"torto-data-"+dayKey(new Date())+".json"));
     $("export-backup").addEventListener("click",async()=>{if(!accountUser||!authClient)return;const id=accountUser.id;roadFeedback("data-feedback","Loading backup…");try{const {data,error}=await authClient.from("torto_account_backups").select("state,backup_day,created_at").eq("user_id",id).order("backup_day",{ascending:false}).limit(1).maybeSingle();if(accountUser?.id!==id)return;if(error)throw error;if(!data)return roadFeedback("data-feedback","No backup yet. A backup is saved on your first account sync of the day.");exportRoad(data,"torto-backup-"+data.backup_day+".json");roadFeedback("data-feedback","Backup downloaded.")}catch{roadFeedback("data-feedback","Backup unavailable. Try again.")}});
     addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("install-app").hidden=false});
