@@ -444,8 +444,7 @@
     @media(max-width:370px){.todo-time-combo .todo-time-picker-toggle,.todo-add .todo-time-combo .todo-time-picker-toggle{width:26px;min-width:26px}.todo-add .todo-time-combo .todo-time-input{font-size:12px;padding:8px 4px}}
     .todo-time-input[type=text]{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
     .todo-add .todo-time-input,.todo-time-input{width:126px;min-width:0;flex:none;height:45px;border:var(--line);background:white;padding:8px;border-radius:0;font-family:inherit;font-size:13px;font-weight:700}
-    .todo-time-badge{min-height:31px;flex:none;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-weight:800;border:1px solid #aaa;background:#f5f5f3;color:var(--ink);padding:6px 8px}
-    .todo-time-badge:hover{border-color:var(--ink);background:#e6e6e4}
+    .todo-time-badge{display:inline-flex;align-items:center;min-height:31px;flex:none;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-weight:800;border:1px solid #aaa;background:#f5f5f3;color:var(--ink);padding:6px 8px}
     .todo-time-badge.unscheduled{color:#666;border-style:dashed}
     .todo-task-fields{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
     .todo-task-fields .todo-time-input{height:36px;width:100%}
@@ -470,6 +469,13 @@
     .todo-action:hover{background:#c8c8c8}
     .todo-edit{flex:1;min-width:0;border:var(--line);background:white;padding:8px;font-size:15px}
     .todo-empty{padding:24px 14px;color:#555;font-size:14px;line-height:1.5}
+    .todo-manage{border-top:var(--line);padding:12px 14px;background:#f5f5f3;display:grid;gap:10px}
+    .todo-manage-toggle{justify-self:end;min-height:36px}
+    .todo-manage-panel{display:grid;gap:8px;min-width:0}
+    .todo-manage-panel label{font-size:12px;font-weight:800}
+    .todo-manage-panel select{width:100%;min-width:0;border:var(--line);border-radius:0;background:white;color:var(--ink);padding:9px;font:inherit;font-size:13px}
+    .todo-manage-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .todo-manage button:disabled{opacity:.45;cursor:not-allowed}
     .todo-error{margin:0 0 12px;font-size:13px;color:#333;font-weight:800}
     .task-change-dialog{width:min(480px,calc(100% - 32px));max-height:calc(100dvh - 40px);padding:0;border:var(--line);background:var(--paper);color:var(--ink);box-shadow:6px 6px 0 var(--ink);overflow:auto}
     .task-change-dialog::backdrop{background:#15151599}
@@ -634,6 +640,14 @@
           <div class="todo-list-window"><div class="todo-list-title"><span>Checklist</span><span id="todo-pending">0 remaining</span></div>
             <ul class="todo-list" id="todo-list"></ul>
             <div class="todo-empty" id="todo-empty">No tasks for this date yet.</div>
+            <div class="todo-manage">
+              <button class="todo-action todo-manage-toggle" id="todo-manage-toggle" type="button" aria-expanded="false" aria-controls="todo-manage-panel" disabled>Edit / delete task</button>
+              <div class="todo-manage-panel" id="todo-manage-panel" hidden>
+                <label for="todo-manage-select">Choose a task</label>
+                <select id="todo-manage-select"><option value="">Select a task…</option></select>
+                <div class="todo-manage-actions"><button class="todo-action" id="todo-manage-edit" type="button" disabled>Edit selected</button><button class="todo-action" id="todo-manage-delete" type="button" disabled>Delete selected</button></div>
+              </div>
+            </div>
           </div>
         </div>
         <div class="window-footer"><span>Tasks are saved by date.</span><span class="cloud-status" id="todo-cloud-status" role="status">Connecting to cloud…</span></div>
@@ -1365,13 +1379,49 @@
   const node=(tag,className,text)=>{const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n};
 
   const todoUi={view:$("todo-view"),nav:$("todo-nav"),date:$("todo-date"),prev:$("todo-prev"),next:$("todo-next"),today:$("todo-today"),label:$("daily-date-label"),count:$("daily-count"),meter:$("daily-meter"),fill:$("daily-fill"),form:$("todo-form"),input:$("todo-input"),time:$("todo-time"),endTime:$("todo-end-time"),list:$("todo-list"),pending:$("todo-pending"),empty:$("todo-empty"),error:$("todo-error")};
-  let selectedDate=dayKey(new Date()),editingId=null,todoRef=null,todoStamp="";
+  let selectedDate=dayKey(new Date()),editingId=null,todoRef=null,todoStamp="",todoManagerOpen=false,todoManageId="";
+  const todoManageUi={toggle:$("todo-manage-toggle"),panel:$("todo-manage-panel"),select:$("todo-manage-select"),edit:$("todo-manage-edit"),del:$("todo-manage-delete")};
+  function renderTodoManager(list=state.todos.filter(t=>t.date===selectedDate)){
+    if(!list.some(t=>t.id===todoManageId))todoManageId="";
+    if(!list.length||editingId)todoManagerOpen=false;
+    todoManageUi.toggle.disabled=!list.length||!!editingId;
+    todoManageUi.toggle.setAttribute("aria-expanded",String(todoManagerOpen));
+    set(todoManageUi.toggle,todoManagerOpen?"Close task manager":"Edit / delete task");
+    todoManageUi.panel.hidden=!todoManagerOpen;
+    if(todoManagerOpen){
+      const placeholder=node("option","","Select a task…");placeholder.value="";
+      todoManageUi.select.replaceChildren(placeholder);
+      for(const task of list){
+        const option=node("option","",task.text+(task.time||task.endTime?" · "+displayTodoRange(task.time,task.endTime):"")+(task.done?" · Completed":""));
+        option.value=task.id;todoManageUi.select.append(option);
+      }
+      todoManageUi.select.value=todoManageId;
+    }
+    todoManageUi.edit.disabled=todoManageUi.del.disabled=!todoManageId||!todoManagerOpen;
+  }
+  function selectedManageTask(){return state.todos.find(t=>t.id===todoManageId&&t.date===selectedDate)}
+  todoManageUi.toggle.addEventListener("click",()=>{
+    todoManagerOpen=!todoManagerOpen;todoManageId="";renderTodoManager();
+    if(todoManagerOpen)todoManageUi.select.focus();
+  });
+  todoManageUi.select.addEventListener("change",()=>{
+    todoManageId=todoManageUi.select.value;
+    todoManageUi.edit.disabled=todoManageUi.del.disabled=!selectedManageTask()||!todoManagerOpen;
+  });
+  todoManageUi.edit.addEventListener("click",()=>{
+    const task=selectedManageTask();if(!task||!todoManagerOpen||editingId)return;
+    todoManagerOpen=false;todoManageId="";editingId=task.id;todoError("");renderTodos();todoUi.list.querySelector(".todo-edit")?.focus();
+  });
+  todoManageUi.del.addEventListener("click",()=>{
+    const task=selectedManageTask();if(!task||!todoManagerOpen||editingId)return;
+    removeTask(task.id);
+  });
   const dateFromKey=key=>{const [y,m,d]=key.split("-").map(Number);return new Date(y,m-1,d)};
   function validDay(key){return /^\d{4}-\d{2}-\d{2}$/.test(key)&&key>="1900-01-01"&&key<="9999-12-31"&&dayKey(dateFromKey(key))===key}
   function todoError(message){set(todoUi.error,message);todoUi.error.hidden=!message}
   function chooseTodoDate(key){
     if(!validDay(key))return;
-    selectedDate=key;editingId=null;todoUi.date.value=key;todoError("");renderTodos();
+    selectedDate=key;editingId=null;todoManagerOpen=false;todoManageId="";renderTodoManager();todoUi.date.value=key;todoError("");renderTodos();
   }
   function shiftTodoDate(amount){const d=dateFromKey(selectedDate);d.setDate(d.getDate()+amount);chooseTodoDate(dayKey(d))}
   function fitsTodoStorage(todos,todoChanges=state.todoChanges){
@@ -1474,14 +1524,14 @@
     const log={id,kind:p.kind,at:Date.now(),reason,before:{...current},after:p.after?{...p.after}:null};
     const todos=p.kind==="delete"?state.todos.filter(t=>t.id!==current.id):state.todos.map(t=>t.id===current.id?p.after:t),changes=[...state.todoChanges,log];
     if(!fitsTodoStorage(todos,changes)){taskChangeError("Saved history is full. No task was changed or removed.");return}
-    editingId=null;if(setTodos(todos,changes)){pendingTaskChange=null;closeTaskChange();todoUi.input.focus()}
+    editingId=null;todoManagerOpen=false;todoManageId="";if(setTodos(todos,changes)){pendingTaskChange=null;closeTaskChange();todoUi.input.focus()}
   });
   function renderTodos(){
     if(todoUi.view.hidden)return;
     const stamp=selectedDate+"|"+(editingId||"")+"|"+dayKey(new Date());
     if(todoRef===state.todos&&todoStamp===stamp)return;
     todoRef=state.todos;todoStamp=stamp;todoUi.date.value=selectedDate;
-    const list=state.todos.filter(t=>t.date===selectedDate);
+    const list=state.todos.filter(t=>t.date===selectedDate);renderTodoManager(list);
     const done=list.filter(t=>t.done).length,percent=list.length?Math.round(done/list.length*100):0;
     set(todoUi.label,selectedDate===dayKey(new Date())?"Today's tasks":new Intl.DateTimeFormat(undefined,{weekday:"long",month:"short",day:"numeric",year:"numeric"}).format(dateFromKey(selectedDate)));
     set(todoUi.count,done+" of "+list.length+" complete");set(todoUi.pending,(list.length-done)+" remaining");todoUi.fill.style.width=percent+"%";todoUi.meter.setAttribute("aria-valuenow",String(percent));
@@ -1503,11 +1553,8 @@
         for(const field of [input,time,end])field.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();finish()}else if(e.key==="Escape"){editingId=null;todoError("");renderTodos()}});
         fields.append(input,range);row.append(saveButton,cancel);
       }else{
-        const text=node("span","todo-text",task.text);const edit=node("button","todo-action","Edit");edit.type="button";edit.setAttribute("aria-label","Edit "+task.text);
-        const del=node("button","todo-action","Delete");del.type="button";del.setAttribute("aria-label","Delete "+task.text);
-        edit.addEventListener("click",()=>{editingId=task.id;todoError("");renderTodos();todoUi.list.querySelector(".todo-edit")?.focus()});del.addEventListener("click",()=>removeTask(task.id));
-        const time=node("button","todo-time-badge"+(task.time?"":" unscheduled"),displayTodoRange(task.time,task.endTime));time.type="button";time.setAttribute("aria-label",(task.time?"Change scheduled time for ":"Set time for ")+task.text);time.addEventListener("click",()=>{editingId=task.id;todoError("");renderTodos();todoUi.list.querySelector(".todo-time-input")?.focus()});
-        fields.append(text,time);row.append(edit,del);
+        const text=node("span","todo-text",task.text);fields.append(text);
+        if(task.time||task.endTime)fields.append(node("span","todo-time-badge",displayTodoRange(task.time,task.endTime)));
       }
       todoUi.list.append(row);
     }
