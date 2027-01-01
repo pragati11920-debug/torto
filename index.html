@@ -221,6 +221,11 @@
     .task-row{display:flex;gap:8px;align-items:stretch;margin-top:8px}
     .task-field{margin-top:0;flex:1;min-width:0}
     .task-row button{flex:none}
+    .session-task-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .session-task-actions button,.session-task-remove{min-height:38px}
+    .session-task-count{font:700 11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#555;margin-left:auto}
+    .session-task-name,.early-end-row>strong{white-space:pre-line}
+    @media(max-width:480px){.session-task-remove{padding:8px;font-size:12px}.session-task-count{margin-left:0}}
     .focus-foot{justify-content:space-between;flex-wrap:wrap}.cloud-status{font-size:11px;color:#4a4a4a;white-space:normal}.cloud-status[data-state="error"]{color:#333;text-decoration:underline;text-underline-offset:3px}
     .focus-foot .status-dot.running{background:#80af52}
     .focus-foot .status-dot.finished{background:#eac35b}
@@ -793,7 +798,9 @@
           <div class="task-panel">
             <label class="task-label" for="session-task">What are you working on?</label>
             <div class="study-focus-category"><label for="focus-subject">Subject / project</label><select id="focus-subject"><option value="">Uncategorized</option></select><a href="#study">Manage ↗</a></div>
-            <div class="task-row"><input class="task-field" id="session-task" type="text" maxlength="200" placeholder="e.g. Revise DBMS unit 1" autocomplete="off"><button class="small-button" id="clear-task" type="button">Clear</button></div>
+            <div class="task-row"><input class="task-field" id="session-task" type="text" maxlength="200" placeholder="e.g. Revise DBMS unit 1" autocomplete="off"><button class="small-button session-task-remove" id="session-task-remove-first" type="button" aria-label="Remove task 1" hidden>Remove</button></div>
+            <div id="session-task-extras"></div>
+            <div class="session-task-actions"><button class="small-button" id="add-session-task" type="button">+ Add another task</button><button class="small-button" id="clear-task" type="button">Clear all</button><span id="session-task-count" class="session-task-count" role="status"></span></div>
           </div>
         </div>
         <div class="window-footer focus-foot"><span class="status"><span class="status-dot" id="shell-status-dot" aria-hidden="true"></span><span id="shell-status" role="status" aria-live="polite">Ready when you are.</span></span><span class="cloud-status" id="cloud-status" role="status">Connecting to cloud…</span></div>
@@ -1186,12 +1193,15 @@
     }
     return result;
   }
+  const MAX_SESSION_TASKS=5,MAX_SESSION_TASK_LENGTH=200;
+  function sessionTaskLines(raw){return typeof raw==="string"?raw.split(/\r?\n/).slice(0,MAX_SESSION_TASKS).map(x=>x.slice(0,MAX_SESSION_TASK_LENGTH)):[""]}
+  function sessionTaskText(raw){return sessionTaskLines(raw).map(x=>x.trim()).filter(Boolean).join("\n")}
   function restoreEarlyEnds(raw){
     if(!Array.isArray(raw))return [];
     const seen=new Set(),result=[];
     for(const x of raw){
       if(!x||typeof x.id!=="string"||seen.has(x.id)||typeof x.reason!=="string"||!x.reason.trim()||!isNum(x.endedAt)||x.endedAt>8640000000000000||!isNum(x.plannedMs)||!isNum(x.activeMs)||x.plannedMs<=0)continue;
-      seen.add(x.id);result.push({id:x.id.slice(0,120),reason:x.reason.trim().slice(0,160),task:typeof x.task==="string"?x.task.slice(0,200):"",endedAt:x.endedAt,plannedMs:x.plannedMs,activeMs:Math.min(x.activeMs,x.plannedMs)});
+      seen.add(x.id);result.push({id:x.id.slice(0,120),reason:x.reason.trim().slice(0,160),task:sessionTaskText(x.task),endedAt:x.endedAt,plannedMs:x.plannedMs,activeMs:Math.min(x.activeMs,x.plannedMs)});
     }
     return result.slice(-200);
   }
@@ -1207,7 +1217,7 @@
       d.deadlines=(Array.isArray(s.deadlines)?s.deadlines:[]).filter(x=>x&&typeof x.id==="string"&&typeof x.name==="string"&&x.name.trim()&&habitValidDate(x.date)).slice(0,50).map(x=>({id:x.id.slice(0,80),name:x.name.slice(0,100),date:x.date,kind:x.kind==="exam"?"exam":"deadline"}));
       d.recurringTasks=(Array.isArray(s.recurringTasks)?s.recurringTasks:[]).filter(x=>x&&typeof x.id==="string"&&typeof x.text==="string"&&x.text.trim()&&habitValidDate(x.start)&&Array.isArray(x.days)&&x.days.some(n=>Number.isInteger(n)&&n>=0&&n<=6)).slice(0,30).map(x=>({id:x.id.slice(0,60),text:x.text.slice(0,160),start:x.start,days:[...new Set(x.days.filter(n=>Number.isInteger(n)&&n>=0&&n<=6))],time:cleanTodoTime(x.time),endTime:cleanTodoTime(x.endTime),enabled:x.enabled!==false}));
       d.focusMinutes=bounded(s.focusMinutes,1,180,25);d.breakMinutes=bounded(s.breakMinutes,1,60,5);d.longBreakMinutes=bounded(s.longBreakMinutes,1,180,15);d.longBreakAfter=bounded(s.longBreakAfter,1,20,4);d.cycleCount=bounded(s.cycleCount,0,100000,0);
-      d.mode=s.mode==="stopwatch"?"stopwatch":"pomodoro";d.task=typeof s.task==="string"?s.task.slice(0,200):"";
+      d.mode=s.mode==="stopwatch"?"stopwatch":"pomodoro";d.task=sessionTaskLines(s.task).join("\n");
       const p=s.pomodoro;
       if(p&&["focus","break","long-break"].includes(p.phase)&&isNum(p.duration)&&p.duration>0&&isNum(p.remaining)&&["idle","running","paused","finished"].includes(p.status)){
         d.pomodoro={phase:p.phase,duration:p.duration,remaining:Math.min(p.remaining,p.duration),deadline:p.status==="running"&&isNum(p.deadline)?p.deadline:null,status:p.status};
@@ -1227,7 +1237,7 @@
       d.todos=Array.isArray(s.todos)?s.todos.filter(t=>t&&typeof t.id==="string"&&typeof t.text==="string"&&t.text.trim()&&typeof t.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t=>({id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,time:cleanTodoTime(t.time),endTime:cleanTodoTime(t.endTime),done:t.done===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null})):[];
       d.todoChanges=restoreTodoChanges(s.todoChanges);
       d.habits=restoreHabits(s.habits);
-      if(s.tracking&&typeof s.tracking.id==="string"&&isNum(s.tracking.startedAt)&&["pomodoro","stopwatch"].includes(s.tracking.mode)){d.tracking={id:s.tracking.id.slice(0,80),mode:s.tracking.mode,phase:["focus","break","long-break"].includes(s.tracking.phase)?s.tracking.phase:"focus",task:typeof s.tracking.task==="string"?s.tracking.task.slice(0,200):"",tag:typeof s.tracking.tag==="string"?s.tracking.tag.slice(0,40):"",startedAt:s.tracking.startedAt}}
+      if(s.tracking&&typeof s.tracking.id==="string"&&isNum(s.tracking.startedAt)&&["pomodoro","stopwatch"].includes(s.tracking.mode)){d.tracking={id:s.tracking.id.slice(0,80),mode:s.tracking.mode,phase:["focus","break","long-break"].includes(s.tracking.phase)?s.tracking.phase:"focus",task:sessionTaskText(s.tracking.task),tag:typeof s.tracking.tag==="string"?s.tracking.tag.slice(0,40):"",startedAt:s.tracking.startedAt}}
       const q=s.pause;
       if(q&&q.mode===d.mode&&typeof q.reason==="string"&&isNum(q.startedAt)&&isNum(q.resumeAt)&&q.resumeAt-q.startedAt>=60000&&q.resumeAt-q.startedAt<=300000&&((q.mode==="pomodoro"&&d.pomodoro.phase==="focus"&&d.pomodoro.status==="paused")||(q.mode==="stopwatch"&&d.stopwatch.status==="paused")))d.pause={mode:q.mode,phase:"focus",reason:q.reason.slice(0,100),startedAt:q.startedAt,resumeAt:q.resumeAt};
       if(d.mode==="pomodoro"&&d.pomodoro.phase!=="focus")d.tracking=null;
@@ -1329,7 +1339,7 @@
   }
   function adoptRemote(record){
     if(accountUser)return;
-    localPut(KEY,JSON.stringify(record.state));revision=Number(record.revision)||0;localPut(REV_KEY,String(revision));setDirty(false);state=load();ui.task.value=state.task;render();
+    localPut(KEY,JSON.stringify(record.state));revision=Number(record.revision)||0;localPut(REV_KEY,String(revision));setDirty(false);state=load();syncSessionTaskInputs();render();
   }
   async function initCloud(){
     if(accountUser)return;
@@ -1373,7 +1383,7 @@
     localPut(REV_KEY,String(revision));setDirty(true);scheduleSync();
   };
   addEventListener("online",()=>{render();if(accountUser){accountReady?syncAccount():bootstrap()}else if(bootReady){cloudReady?syncCloud():initCloud()}});
-  addEventListener("storage",e=>{if(!accountUser&&bootReady&&e.key===KEY&&e.newValue){const incoming=Number(localGet(REV_KEY)||0);if(incoming>=revision){revision=incoming;dirty=localGet(DIRTY_KEY)==="1";state=load();ui.task.value=state.task;render();if(dirty)scheduleSync()}}});
+  addEventListener("storage",e=>{if(!accountUser&&bootReady&&e.key===KEY&&e.newValue){const incoming=Number(localGet(REV_KEY)||0);if(incoming>=revision){revision=incoming;dirty=localGet(DIRTY_KEY)==="1";state=load();syncSessionTaskInputs();render();if(dirty)scheduleSync()}}});
 
   const duration=phase=>(phase==="focus"?state.focusMinutes:phase==="long-break"?state.longBreakMinutes:state.breakMinutes)*60000;
   const nextBreak=()=>state.cycleCount>=state.longBreakAfter?"long-break":"break";
@@ -1395,7 +1405,7 @@
   }
   function beginTracking(now){
     if(state.tracking&&state.tracking.mode===state.mode)return;
-    state.tracking={id:typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():String(now)+"-"+Math.random().toString(36).slice(2),mode:state.mode,phase:state.mode==="pomodoro"?state.pomodoro.phase:"focus",task:state.task,tag:state.focusTag,startedAt:now};
+    state.tracking={id:typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():String(now)+"-"+Math.random().toString(36).slice(2),mode:state.mode,phase:state.mode==="pomodoro"?state.pomodoro.phase:"focus",task:sessionTaskText(state.task),tag:state.focusTag,startedAt:now};
   }
   let lastReward=null;
   function recordSession(status,now=Date.now(),mode=state.mode){
@@ -1403,7 +1413,7 @@
     const activeMs=mode==="pomodoro"?Math.max(0,p.duration-remaining(now)):elapsed(now);
     if(activeMs>0){
       const tracking=state.tracking;
-      const session={id:tracking?.id||String(now)+"-"+mode,mode,phase:mode==="pomodoro"?p.phase:"focus",task:tracking?.task??state.task,tag:tracking?.tag??state.focusTag,startedAt:tracking?.startedAt??Math.max(0,now-activeMs),endedAt:now,activeMs:Math.round(activeMs),status};
+      const session={id:tracking?.id||String(now)+"-"+mode,mode,phase:mode==="pomodoro"?p.phase:"focus",task:tracking?.task??sessionTaskText(state.task),tag:tracking?.tag??state.focusTag,startedAt:tracking?.startedAt??Math.max(0,now-activeMs),endedAt:now,activeMs:Math.round(activeMs),status};
       session.points=awardPoints(state.profile,session);if(session.points)lastReward={points:session.points,until:Date.now()+12000};
       state.totalFocusMs=Math.max(state.totalFocusMs||0,totalFocusFromHistory(state.sessionHistory))+session.activeMs;
       state.sessionHistory.push(session);
@@ -1453,7 +1463,6 @@
     }
     const msg=status==="running"?(pom?(p.phase==="focus"?"Focus in progress.":"Break in progress."):"Stopwatch running."):status==="paused"?"Paused.":status==="finished"?(p.phase==="focus"?(nextBreak()==="long-break"?"Focus complete! Time for a long break.":"Focus complete! Take a short break."):"Break complete! Ready to focus?"):"Ready when you are.";
     set(ui.status,lastReward&&now<lastReward.until?msg+" +"+lastReward.points+" pts earned!":msg);ui.dot.classList.toggle("running",status==="running");ui.dot.classList.toggle("finished",status==="finished");
-    ui.clear.disabled=!state.task;
     set($("focus-total-time"),focusTotalText(state.totalFocusMs));
     renderProgress();renderTodos();renderProfile();renderHabits();renderDailyDashboard(new Date(now));renderWeeklyPlanner(new Date(now));renderRoadmap(new Date(now));
     if(!isBreak()||p.status==="idle")breakMinimized=false;
@@ -1587,7 +1596,7 @@
     closePauseDialog();earlyTarget=nextPhase;earlySessionId=state.tracking?.id||null;earlyOwner=accountUser?.id||null;earlyUi.form.reset();refreshEarlyControls();
     updateEarlyPreview();earlyUi.dialog.showModal();earlyUi.reason.focus();
   }
-  function updateEarlyPreview(){const p=state.pomodoro;set(earlyUi.preview,(state.tracking?.task||state.task||"Focus session")+" · "+fmt(Math.max(0,p.duration-remaining()),true)+" focused / "+fmt(p.duration,true)+" planned")}
+  function updateEarlyPreview(){const p=state.pomodoro;set(earlyUi.preview,(state.tracking?.task||sessionTaskText(state.task)||"Focus session")+" · "+fmt(Math.max(0,p.duration-remaining()),true)+" focused / "+fmt(p.duration,true)+" planned")}
   earlyUi.reason.addEventListener("change",()=>{refreshEarlyControls();if(earlyUi.reason.value==="custom")earlyUi.custom.focus()});
   earlyUi.custom.addEventListener("input",refreshEarlyControls);
   $("early-end-cancel").addEventListener("click",closeEarlyEndDialog);
@@ -1597,7 +1606,7 @@
     checkCompletion(now);
     if(!canEndFocusEarly(now)||earlySessionId!==(state.tracking?.id||null)||earlyOwner!==(accountUser?.id||null)){closeEarlyEndDialog();render();return}
     const p=state.pomodoro,target=earlyTarget,tracking=state.tracking;
-    const log={id:tracking?.id||String(now)+"-"+Math.random().toString(36).slice(2),reason,task:tracking?.task??state.task,endedAt:now,plannedMs:p.duration,activeMs:Math.max(0,p.duration-remaining(now))};
+    const log={id:tracking?.id||String(now)+"-"+Math.random().toString(36).slice(2),reason,task:tracking?.task??sessionTaskText(state.task),endedAt:now,plannedMs:p.duration,activeMs:Math.max(0,p.duration-remaining(now))};
     state.earlyEndHistory=[...state.earlyEndHistory,log].slice(-200);closeEarlyEndDialog();resetTimerNow(now,target);
   });
   function endSession(){
@@ -1626,9 +1635,43 @@
   });
   ui.start.addEventListener("click",startPause);ui.reset.addEventListener("click",reset);ui.next.addEventListener("click",nextPhase);
   ui.phaseFocus.addEventListener("click",()=>selectPhase("focus"));ui.phaseBreak.addEventListener("click",()=>selectPhase("break"));ui.phaseLongBreak.addEventListener("click",()=>selectPhase("long-break"));ui.modeToggle.addEventListener("click",toggleMode);
-  ui.task.value=state.task;
-  ui.task.addEventListener("input",()=>{state.task=ui.task.value;save();render()});
-  ui.clear.addEventListener("click",()=>{state.task="";ui.task.value="";save();render();ui.task.focus()});
+  function sessionTaskInputs(){return [ui.task,...$("session-task-extras").querySelectorAll("input")]}
+  function updateSessionTaskControls(){
+    const inputs=sessionTaskInputs(),n=inputs.filter(input=>input.value.trim()).length;
+    $("add-session-task").disabled=inputs.length>=MAX_SESSION_TASKS;
+    $("session-task-remove-first").hidden=inputs.length===1;
+    ui.clear.disabled=inputs.length===1&&!inputs[0].value;
+    set($("session-task-count"),n+" / "+MAX_SESSION_TASKS+" tasks");
+  }
+  function syncSessionTaskInputs(raw=state.task){
+    const lines=sessionTaskLines(raw),extras=$("session-task-extras");
+    ui.task.value=lines[0]||"";extras.replaceChildren();
+    for(let i=1;i<lines.length;i++){
+      const row=document.createElement("div");row.className="task-row";
+      const input=document.createElement("input");input.type="text";input.className="task-field";input.maxLength=MAX_SESSION_TASK_LENGTH;input.autocomplete="off";input.placeholder="Another task…";input.value=lines[i];input.setAttribute("aria-label","Task "+(i+1));
+      const remove=document.createElement("button");remove.type="button";remove.className="small-button session-task-remove";remove.textContent="Remove";remove.setAttribute("aria-label","Remove task "+(i+1));remove.addEventListener("click",()=>removeSessionTask(i));
+      input.addEventListener("input",saveSessionTaskDraft);input.addEventListener("keydown",sessionTaskKeydown);
+      row.append(input,remove);extras.append(row);
+    }
+    updateSessionTaskControls();
+  }
+  function saveSessionTaskDraft(){
+    const values=sessionTaskInputs().map(input=>input.value.slice(0,MAX_SESSION_TASK_LENGTH));
+    state.task=values.join("\n");save();updateSessionTaskControls();
+  }
+  function addSessionTask(){
+    const inputs=sessionTaskInputs();if(inputs.length>=MAX_SESSION_TASKS)return;
+    syncSessionTaskInputs([...inputs.map(input=>input.value),""].join("\n"));sessionTaskInputs().at(-1).focus();
+  }
+  function removeSessionTask(index){
+    const values=sessionTaskInputs().map(input=>input.value);values.splice(index,1);
+    syncSessionTaskInputs(values.join("\n"));saveSessionTaskDraft();sessionTaskInputs()[Math.min(index,sessionTaskInputs().length-1)].focus();
+  }
+  function sessionTaskKeydown(e){if(e.key==="Enter"&&e.currentTarget.value.trim()&&sessionTaskInputs().length<MAX_SESSION_TASKS){e.preventDefault();addSessionTask()}}
+  ui.task.addEventListener("input",saveSessionTaskDraft);ui.task.addEventListener("keydown",sessionTaskKeydown);
+  $("add-session-task").addEventListener("click",addSessionTask);$("session-task-remove-first").addEventListener("click",()=>removeSessionTask(0));
+  ui.clear.addEventListener("click",()=>{syncSessionTaskInputs("");saveSessionTaskDraft();ui.task.focus()});
+  syncSessionTaskInputs();
 
   const progressUi={view:$("progress-view"),nav:$("progress-nav"),day:$("period-day"),week:$("period-week"),month:$("period-month"),time:$("stat-time"),sessions:$("stat-sessions"),streak:$("stat-streak"),pauses:$("stat-pauses"),chart:$("activity-chart"),range:$("activity-range"),note:$("activity-note"),recent:$("recent-sessions"),recentEmpty:$("sessions-empty"),reasons:$("pause-reasons"),reasonsEmpty:$("pauses-empty")};
   let period=7,progressStamp="",progressStateRef=null,progressTodosRef=null;
@@ -2539,7 +2582,7 @@
   }
   function showWorkspace(){
     bootReady=true;document.body.classList.remove("auth-pending");
-    ui.task.value=state.task;updateAccountUi();route();
+    syncSessionTaskInputs();updateAccountUi();route();
   }
   function showGate(message,canSignOut=false){
     bootReady=false;document.body.classList.add("auth-pending");$("auth-gate-text").textContent=message;$("auth-recovery-form").hidden=true;
@@ -2554,7 +2597,7 @@
   }
   function adoptAccount(row){
     accountExists=!!row;accountRevision=Number(row?.revision||0);accountDirty=false;
-    accountConflict=null;state=load(row?.state??fresh());ui.task.value=state.task;
+    accountConflict=null;state=load(row?.state??fresh());syncSessionTaskInputs();
     updateAccountUi();render();
   }
   function setConflict(row){
@@ -2705,7 +2748,7 @@
   $("auth-retry").addEventListener("click",bootstrap);
   accountUi.import.addEventListener("click",()=>{
     if(!accountUser||accountExists||accountDirty||accountConflict||!confirm("Copy this browser's guest tasks, habits, history and timer settings into your account?"))return;
-    state=load();ui.task.value=state.task;save();updateAccountUi();render();
+    state=load();syncSessionTaskInputs();save();updateAccountUi();render();
   });
   $("account-use-cloud").addEventListener("click",()=>{
     if(!accountConflict||!confirm("Replace unsynced changes on this device with the cloud version?"))return;
