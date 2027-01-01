@@ -90,6 +90,19 @@
     .settings-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
     .settings-fields label,.task-label{display:block;font-size:13px;font-weight:800}
     .settings-fields input,.task-field{width:100%;border:var(--line);border-radius:0;background:white;min-height:44px;padding:10px 12px;margin-top:7px;font-size:16px}
+    .auth-pending #desktop-shell,.auth-pending #session-screen{display:none!important}
+    .auth-gate{max-width:440px;margin:14vh auto;padding:24px;border:var(--line);background:white;box-shadow:5px 5px 0 var(--ink)}
+    body:not(.auth-pending) .auth-gate{display:none}
+    .auth-gate h1{font-size:34px;margin:0 0 12px}
+    .auth-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .account-button{border:var(--line);background:white;font:inherit;font-size:13px;font-weight:800;padding:7px 10px;cursor:pointer;color:var(--ink)}
+    #account-dialog{border:var(--line);background:white;color:var(--ink);padding:23px;width:min(440px,calc(100% - 30px));max-height:90vh;overflow:auto;box-shadow:5px 5px 0 var(--ink)}
+    #account-dialog::backdrop{background:rgba(0,0,0,.45)}
+    #account-dialog h2{margin:0 0 12px;font-size:23px}
+    #account-dialog p{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+    #account-dialog .account-email{font-weight:800}
+    .account-conflict{border:var(--line);padding:12px;margin:12px 0}
+    @media(max-width:550px){.account-button{font-size:11px;padding:5px 7px}.menu{gap:5px}.auth-gate{margin:12vh 20px}}
     .sound-settings{margin-top:18px;padding-top:15px;border-top:var(--line)}
     .sound-settings label{font-size:13px;font-weight:800;display:block}
     .sound-row{margin:7px 0 12px}
@@ -302,13 +315,15 @@
     @media(max-width:400px){.phase-button{font-size:12px;padding:9px 9px}.cycle-label{font-size:11px}}
   </style>
 </head>
-<body>
+<body class="auth-pending">
+  <section id="auth-gate" class="auth-gate" aria-live="polite"><h1>Torto.</h1><p id="auth-gate-text">Checking your account…</p><div class="auth-actions"><button type="button" class="small-button" id="auth-retry" hidden>Retry</button><button type="button" class="small-button" id="auth-gate-logout" hidden>Sign out</button></div></section>
   <div class="desktop" id="desktop-shell">
     <header class="menu-bar">
       <a class="brand" href="/" aria-label="Torto home"><span class="brand-icon" aria-hidden="true"><img src="/torto-logo.png" alt=""></span>torto.</a>
       <nav class="menu" aria-label="Main navigation">
         <a href="#home">Home</a>
         <a href="https://github.com/pragati11920-debug/torto" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <button class="account-button" id="account-button" type="button">Sign in</button>
       </nav>
     </header>
 <div class="app-shell" id="app-shell">
@@ -472,6 +487,20 @@
     </form>
   </dialog>
 
+<dialog id="account-dialog" aria-labelledby="account-title">
+  <h2 id="account-title">Your account</h2>
+  <p id="account-email" class="account-email" hidden></p>
+  <p id="account-message" role="status">Sign in with Google to sync your focus history, to-dos and settings across devices.</p>
+  <div id="account-conflict" class="account-conflict" hidden><strong>Changes on another device</strong><p>Choose which version to keep. Your data will not be overwritten automatically.</p><div class="auth-actions"><button class="small-button" type="button" id="account-use-cloud">Use cloud version</button><button class="small-button" type="button" id="account-use-local">Keep this device’s version</button></div></div>
+  <div class="auth-actions">
+    <button class="small-button primary" type="button" id="google-login">Continue with Google</button>
+    <button class="small-button" type="button" id="account-import" hidden>Import guest data</button>
+    <button class="small-button" type="button" id="account-logout" hidden>Sign out</button>
+    <button class="small-button" type="button" id="account-close">Close</button>
+  </div>
+  <p id="account-privacy">Other Torto users cannot read or change your account data. Guest data stays separate. Sign out on shared devices.</p>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script>
 (() => {
   "use strict";
@@ -480,10 +509,10 @@
   const fresh = () => ({version:1,focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],todos:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
   const isNum = n => Number.isFinite(n) && n >= 0;
   const bounded = (n,min,max,fallback) => Number.isInteger(n) && n>=min && n<=max ? n : fallback;
-  function load(){
+  function load(snapshot){
     const d=fresh();
     try{
-      const s=JSON.parse(localStorage.getItem(KEY));
+      const s=snapshot===undefined?JSON.parse(localStorage.getItem(KEY)):snapshot;
       if(!s||s.version!==1)return d;
       d.focusMinutes=bounded(s.focusMinutes,1,180,25);d.breakMinutes=bounded(s.breakMinutes,1,60,5);d.longBreakMinutes=bounded(s.longBreakMinutes,1,180,15);d.longBreakAfter=bounded(s.longBreakAfter,1,20,4);d.cycleCount=bounded(s.cycleCount,0,100000,0);
       d.mode=s.mode==="stopwatch"?"stopwatch":"pomodoro";d.task=typeof s.task==="string"?s.task.slice(0,200):"";
@@ -576,9 +605,11 @@
   const active=()=>{const t=state.mode==="pomodoro"?state.pomodoro:state.stopwatch;return t.status==="running"||!!state.pause};
 
   // Browser-specific guest credential, never included in the saved state.
-  const CLOUD_URL="https://wrsfbuktmujrsbljavqx.supabase.co/functions/v1/torto-guest-sync";
+  const SUPABASE_URL="https://wrsfbuktmujrsbljavqx.supabase.co";
+  const CLOUD_URL=SUPABASE_URL+"/functions/v1/torto-guest-sync";
   const CLOUD_KEY="sb_publishable_wLKgvRzd71xw7ui4gy73Ew_kVXFh8yr";
   const DEVICE_KEY="torto.cloud.device.v1",REV_KEY="torto.cloud.revision.v1",DIRTY_KEY="torto.cloud.dirty.v1";
+  let accountUser=null,authClient=null,bootReady=false,accountReady=false,accountExists=false,accountRevision=0,accountDirty=false,accountChange=0,accountBusy=false,accountConflict=null,accountTimer=null,accountRetry=0;
   const cloudStatus=$("cloud-status");
   const localGet=k=>{try{return localStorage.getItem(k)}catch{return null}};
   const localPut=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -595,13 +626,16 @@
     const result=await r.json();if(!r.ok){const e=new Error(result.error||"Sync failed");e.status=r.status;e.revision=result.revision;throw e}return result;
   }
   function adoptRemote(record){
+    if(accountUser)return;
     localPut(KEY,JSON.stringify(record.state));revision=Number(record.revision)||0;localPut(REV_KEY,String(revision));setDirty(false);state=load();ui.task.value=state.task;render();
   }
   async function initCloud(){
+    if(accountUser)return;
     if(!device){cloudLabel("Local only",true);return}
     if(cloudBusy)return;cloudBusy=true;
     try{
       const {record}=await cloudRequest({action:"load"});
+      if(accountUser)return;
       cloudReady=true;cloudRetry=0;
       const hasLocal=!!localGet(KEY);
       if(record&&(!hasLocal||(!dirty&&Number(record.revision)>revision)))adoptRemote(record);
@@ -613,12 +647,13 @@
     finally{cloudBusy=false;if(cloudReady&&dirty)scheduleSync(100)}
   }
   async function syncCloud(){
-    if(!device||cloudBusy)return;
+    if(accountUser||!device||cloudBusy)return;
     if(!cloudReady){await initCloud();return}
     if(!dirty)return;
     cloudBusy=true;const sending=revision;const snapshot=JSON.parse(JSON.stringify(state));cloudLabel("Saving to cloud…");
     try{
       await cloudRequest({action:"save",revision:sending,state:snapshot});
+      if(accountUser)return;
       cloudRetry=0;
       if(revision===sending){setDirty(false);cloudLabel("Saved to cloud")}
     }catch(e){
@@ -630,12 +665,13 @@
     }finally{cloudBusy=false;if(dirty)scheduleSync(Math.min(30000,800*Math.pow(2,cloudRetry)))}
   }
   const save=()=>{
+    if(accountUser){accountDirty=true;accountChange++;accountLabel("Saving to your account…");scheduleAccount();return}
     localPut(KEY,JSON.stringify(state));
     revision=Math.max(Date.now(),revision+1,Number(localGet(REV_KEY)||0)+1);
     localPut(REV_KEY,String(revision));setDirty(true);scheduleSync();
   };
-  addEventListener("online",()=>{cloudReady?syncCloud():initCloud()});
-  addEventListener("storage",e=>{if(e.key===KEY&&e.newValue){const incoming=Number(localGet(REV_KEY)||0);if(incoming>=revision){revision=incoming;dirty=localGet(DIRTY_KEY)==="1";state=load();ui.task.value=state.task;render();if(dirty)scheduleSync()}}});
+  addEventListener("online",()=>{if(accountUser){accountReady?syncAccount():bootstrap()}else if(bootReady){cloudReady?syncCloud():initCloud()}});
+  addEventListener("storage",e=>{if(!accountUser&&bootReady&&e.key===KEY&&e.newValue){const incoming=Number(localGet(REV_KEY)||0);if(incoming>=revision){revision=incoming;dirty=localGet(DIRTY_KEY)==="1";state=load();ui.task.value=state.task;render();if(dirty)scheduleSync()}}});
 
   const duration=phase=>(phase==="focus"?state.focusMinutes:phase==="long-break"?state.longBreakMinutes:state.breakMinutes)*60000;
   const nextBreak=()=>state.cycleCount>=state.longBreakAfter?"long-break":"break";
@@ -681,6 +717,7 @@
     }
   }
   function render(){
+    if(!bootReady)return;
     const now=Date.now();checkCompletion(now);
     const pom=state.mode==="pomodoro",p=state.pomodoro,w=state.stopwatch;
     const status=pom?p.status:w.status;
@@ -972,6 +1009,7 @@
   progressUi.week.addEventListener("click",()=>choosePeriod(7));progressUi.month.addEventListener("click",()=>choosePeriod(30));
 
   function route(){
+    if(!bootReady)return;
     const focus=location.hash==="#focus",progress=location.hash==="#progress",todos=location.hash==="#todos",home=!focus&&!progress&&!todos;
     ui.focus.hidden=!focus;ui.home.hidden=!home;progressUi.view.hidden=!progress;todoUi.view.hidden=!todos;
     for(const [nav,selected] of [[ui.homeNav,home],[ui.focusNav,focus],[todoUi.nav,todos],[progressUi.nav,progress]]){nav.toggleAttribute("aria-current",selected);if(selected)nav.setAttribute("aria-current","page")}
@@ -994,7 +1032,135 @@
   sidebarToggle.addEventListener("click",()=>{sidebarCollapsed=!sidebarCollapsed;try{localStorage.setItem("torto.sidebarCollapsed",String(sidebarCollapsed))}catch{}renderSidebar()});
   renderSidebar();
 
-  route();setInterval(render,200);initCloud();
+  const accountUi={dialog:$("account-dialog"),button:$("account-button"),email:$("account-email"),message:$("account-message"),import:$("account-import"),login:$("google-login"),logout:$("account-logout"),conflict:$("account-conflict")};
+  const accountTable=()=>authClient.from("torto_account_state");
+  const guestHasData=()=>{const g=load();return !!(g.todos.length||g.sessionHistory.length||g.pauseHistory.length||g.task||g.tracking||g.focusMinutes!==25||g.breakMinutes!==5||g.longBreakMinutes!==15||g.longBreakAfter!==4)};
+  function accountLabel(message,error=false){cloudLabel(message,error);if(accountUser)accountUi.message.textContent=message}
+  function updateAccountUi(){
+    const signed=!!accountUser;
+    accountUi.button.textContent=accountConflict?"Resolve sync":signed?"Account":"Sign in";
+    accountUi.email.hidden=!signed;accountUi.email.textContent=signed?(accountUser.email||"Signed in with Google"):"";
+    accountUi.login.hidden=signed;accountUi.logout.hidden=!signed;
+    accountUi.import.hidden=!(signed&&accountReady&&!accountExists&&!accountDirty&&!accountConflict&&guestHasData());
+    accountUi.conflict.hidden=!accountConflict;
+  }
+  function showWorkspace(){
+    bootReady=true;document.body.classList.remove("auth-pending");
+    ui.task.value=state.task;updateAccountUi();route();
+  }
+  function showGate(message,canSignOut=false){
+    bootReady=false;document.body.classList.add("auth-pending");$("auth-gate-text").textContent=message;
+    $("auth-retry").hidden=false;$("auth-gate-logout").hidden=!canSignOut;
+  }
+  function scheduleAccount(delay=750){
+    clearTimeout(accountTimer);if(accountUser&&accountReady&&!accountConflict)accountTimer=setTimeout(syncAccount,delay);
+  }
+  async function readAccount(){
+    const {data,error}=await accountTable().select("state,revision").eq("user_id",accountUser.id).maybeSingle();
+    if(error)throw error;return data;
+  }
+  function adoptAccount(row){
+    accountExists=!!row;accountRevision=Number(row?.revision||0);accountDirty=false;
+    accountConflict=null;state=load(row?.state??fresh());ui.task.value=state.task;
+    updateAccountUi();render();
+  }
+  function setConflict(row){
+    accountConflict={row};accountLabel("Sync conflict · open Account to resolve",true);updateAccountUi();
+  }
+  async function initAccount(){
+    const row=await readAccount();adoptAccount(row);accountReady=true;
+    accountLabel(row?"Synced to your account":"Private account ready");showWorkspace();
+  }
+  async function syncAccount(){
+    if(!accountUser||!accountReady||accountBusy||accountConflict)return;
+    accountBusy=true;
+    try{
+      if(!accountDirty){
+        const row=await readAccount();
+        if(accountDirty){if(Number(row?.revision||0)!==accountRevision)setConflict(row)}
+        else if(Number(row?.revision||0)!==accountRevision)adoptAccount(row);
+        if(!accountConflict)accountLabel(accountDirty?"Saving to your account…":"Synced to your account");
+        return;
+      }
+      const snapshot=JSON.parse(JSON.stringify(state)),sending=accountChange,expected=accountRevision,next=expected+1;
+      let result;
+      if(accountExists){
+        result=await accountTable().update({state:snapshot,revision:next}).eq("user_id",accountUser.id).eq("revision",expected).select("revision").maybeSingle();
+      }else{
+        result=await accountTable().insert({user_id:accountUser.id,state:snapshot,revision:next}).select("revision").single();
+      }
+      if((result.error&&result.error.code==="23505")||(!result.error&&!result.data)){setConflict(await readAccount());return}
+      if(result.error)throw result.error;
+      accountExists=true;accountRevision=Number(result.data.revision);accountRetry=0;
+      if(accountChange===sending){accountDirty=false;accountLabel("Synced to your account")}
+      updateAccountUi();
+    }catch{accountRetry=Math.min(accountRetry+1,5);accountLabel(accountDirty?"Offline · changes not synced yet":"Account sync unavailable",true)}
+    finally{accountBusy=false;if(accountDirty&&!accountConflict)scheduleAccount(Math.min(30000,750*Math.pow(2,accountRetry)))}
+  }
+  async function signOut(){
+    if(accountBusy){accountLabel("Sync in progress. Try again in a moment.");return}
+    if(accountUser&&accountDirty){await syncAccount();if(accountDirty){accountLabel("Your changes aren't synced yet. Resolve sync before signing out.",true);return}}
+    if(!authClient)return;
+    try{
+      const {error}=await authClient.auth.signOut({scope:"local"});if(error)throw error;
+      location.reload();
+    }catch{if(bootReady)accountLabel("Couldn't sign out. Please retry.",true);else showGate("Couldn't sign out. Please retry.",true)}
+  }
+  accountUi.button.addEventListener("click",()=>{updateAccountUi();if(!accountUi.dialog.open)accountUi.dialog.showModal()});
+  $("account-close").addEventListener("click",()=>accountUi.dialog.close());
+  accountUi.login.addEventListener("click",async()=>{
+    if(!authClient){accountUi.message.textContent="Sign-in is unavailable. Refresh and try again.";return}
+    accountUi.login.disabled=true;accountUi.message.textContent="Connecting to Google…";
+    try{
+      const response=await fetch(SUPABASE_URL+"/auth/v1/settings",{headers:{apikey:CLOUD_KEY}});
+      if(!response.ok)throw Error("Settings unavailable");
+      const config=await response.json();
+      if(!config.external?.google){accountUi.message.textContent="Google sign-in is awaiting one-time setup by the site owner.";return}
+      const {error}=await authClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/",queryParams:{prompt:"select_account"}}});
+      if(error)throw error;
+    }catch{accountUi.message.textContent="Couldn't connect to Google. Please try again."}
+    finally{accountUi.login.disabled=false}
+  });
+  accountUi.logout.addEventListener("click",signOut);
+  $("auth-gate-logout").addEventListener("click",signOut);
+  $("auth-retry").addEventListener("click",bootstrap);
+  accountUi.import.addEventListener("click",()=>{
+    if(!accountUser||accountExists||accountDirty||accountConflict||!confirm("Copy this browser's guest tasks, history and timer settings into your Google account?"))return;
+    state=load();ui.task.value=state.task;save();updateAccountUi();render();
+  });
+  $("account-use-cloud").addEventListener("click",()=>{
+    if(!accountConflict||!confirm("Replace unsynced changes on this device with the cloud version?"))return;
+    adoptAccount(accountConflict.row);accountLabel("Cloud version loaded");updateAccountUi();
+  });
+  $("account-use-local").addEventListener("click",()=>{
+    if(!accountConflict||!confirm("Replace the cloud version with the current version on this device?"))return;
+    accountExists=!!accountConflict.row;accountRevision=Number(accountConflict.row?.revision||0);accountConflict=null;accountDirty=true;accountChange++;updateAccountUi();scheduleAccount(0);
+  });
+  addEventListener("beforeunload",e=>{if(accountUser&&accountDirty){e.preventDefault();e.returnValue=""}});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&accountUser&&accountReady)syncAccount()});
+  setInterval(()=>{if(accountUser&&accountReady&&!document.hidden)syncAccount()},20000);
+  let bootBusy=false,authListener=false;
+  async function bootstrap(){
+    if(bootBusy)return;bootBusy=true;$("auth-retry").hidden=true;$("auth-gate-text").textContent="Checking your account…";
+    try{
+      if(!authClient&&window.supabase?.createClient)authClient=window.supabase.createClient(SUPABASE_URL,CLOUD_KEY,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+      if(!authClient){showWorkspace();initCloud();accountUi.message.textContent="Sign-in is temporarily unavailable. Guest mode works normally.";return}
+      const {data,error}=await authClient.auth.getSession();if(error)throw error;
+      if(data.session){
+        const verified=await authClient.auth.getUser();if(verified.error||!verified.data.user){showGate("Could not verify your account. Reconnect and retry, or sign out.",true);return}
+        accountUser=verified.data.user;state=fresh();clearTimeout(cloudTimer);await initAccount();
+      }else{accountUser=null;state=load();showWorkspace();initCloud()}
+      if(!authListener){
+        authListener=true;authClient.auth.onAuthStateChange((event,session)=>{
+          if(!bootReady)return;
+          if(event==="SIGNED_OUT"&&accountUser){document.body.classList.add("auth-pending");location.reload()}
+          if(event==="SIGNED_IN"&&session?.user?.id!==accountUser?.id){document.body.classList.add("auth-pending");location.reload()}
+        });
+      }
+    }catch{showGate("Couldn't load your account. Retry when connected, or sign out.",!!authClient)}
+    finally{bootBusy=false}
+  }
+  setInterval(render,200);bootstrap();
 })();
 </script>
 </body>
