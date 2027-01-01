@@ -98,6 +98,20 @@
     .account-button{border:var(--line);background:white;font:inherit;font-size:13px;font-weight:800;padding:7px 10px;cursor:pointer;color:var(--ink)}
     #account-dialog{border:var(--line);background:white;color:var(--ink);padding:23px;width:min(440px,calc(100% - 30px));max-height:90vh;overflow:auto;box-shadow:5px 5px 0 var(--ink)}
     #account-dialog::backdrop{background:rgba(0,0,0,.45)}
+    .auth-form{display:grid;gap:10px;margin:14px 0 0}
+    .auth-form label{display:grid;gap:5px;font-size:13px;font-weight:800}
+    .auth-form input{width:100%;min-width:0;background:white;border:var(--line);border-radius:0;padding:10px 11px;min-height:42px;font-size:16px}
+    .auth-form .small-button{min-height:42px}
+    .auth-mode-switch{display:flex;gap:6px;margin:12px 0 0}
+    .auth-mode-switch button{flex:1;border:var(--line);background:#eee;padding:8px 9px;font-size:13px;font-weight:800}
+    .auth-mode-switch button[aria-pressed="true"]{background:var(--ink);color:white}
+    .auth-google{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;background:white;font-weight:800;min-height:44px;border:var(--line);padding:9px 12px;box-shadow:2px 2px 0 var(--ink)}
+    .auth-google:hover{background:#e8e8e3}
+    .auth-separator{display:flex;align-items:center;gap:10px;color:#555;font-size:12px;margin:15px 0 0}
+    .auth-separator::before,.auth-separator::after{content:"";flex:1;border-top:1px solid #aaa}
+    .auth-text-button{border:0;padding:3px 0;background:transparent;text-decoration:underline;text-underline-offset:3px;font-size:12px;font-weight:700;text-align:left}
+    .auth-form p{font-size:12px!important;margin:0!important}
+    #auth-recovery-form{margin-top:15px}
     #account-dialog h2{margin:0 0 12px;font-size:23px}
     #account-dialog p{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
     #account-dialog .account-email{font-weight:800}
@@ -357,7 +371,7 @@
   </style>
 </head>
 <body class="auth-pending">
-  <section id="auth-gate" class="auth-gate" aria-live="polite"><h1>Torto.</h1><p id="auth-gate-text">Checking your account…</p><div class="auth-actions"><button type="button" class="small-button" id="auth-retry" hidden>Retry</button><button type="button" class="small-button" id="auth-gate-logout" hidden>Sign out</button></div></section>
+  <section id="auth-gate" class="auth-gate" aria-live="polite"><h1>Torto.</h1><p id="auth-gate-text">Checking your account…</p><form id="auth-recovery-form" class="auth-form" hidden><label for="recovery-password">New password<input id="recovery-password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label><label for="recovery-confirm">Confirm password<input id="recovery-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label><button class="small-button primary" type="submit">Save new password</button></form><div class="auth-actions"><button type="button" class="small-button" id="auth-retry" hidden>Retry</button><button type="button" class="small-button" id="auth-gate-logout" hidden>Sign out</button></div></section>
   <div class="desktop" id="desktop-shell">
     <header class="menu-bar">
       <a class="brand" href="/" aria-label="Torto home"><span class="brand-icon" aria-hidden="true"><img src="/torto-logo.png" alt=""></span>torto.</a>
@@ -547,10 +561,24 @@
 <dialog id="account-dialog" aria-labelledby="account-title">
   <h2 id="account-title">Your account</h2>
   <p id="account-email" class="account-email" hidden></p>
-  <p id="account-message" role="status">Sign in with Google to sync your focus history, to-dos and settings across devices.</p>
+  <p id="account-message" role="status">Sign in or create an account to sync your focus history, to-dos, avatars and points across devices.</p>
+  <div id="guest-auth">
+    <button class="auth-google" type="button" id="google-login">Continue with Google</button>
+    <div class="auth-separator">or use email</div>
+    <div class="auth-mode-switch" aria-label="Email account options"><button type="button" id="email-mode-login" aria-pressed="true">Sign in</button><button type="button" id="email-mode-signup" aria-pressed="false">Create account</button></div>
+    <form class="auth-form" id="email-auth-form">
+      <label for="auth-email">Email address<input type="email" id="auth-email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></label>
+      <label for="auth-password" id="auth-password-label">Password<input type="password" id="auth-password" autocomplete="current-password" required maxlength="72"></label>
+      <label for="auth-confirm" id="auth-confirm-label" hidden>Confirm password<input type="password" id="auth-confirm" autocomplete="new-password" maxlength="72"></label>
+      <p id="auth-password-hint" hidden>At least 8 characters. Use a unique password.</p>
+      <button class="small-button primary" id="email-submit" type="submit">Sign in with email</button>
+      <button class="auth-text-button" id="email-reset" type="button">Forgot password?</button>
+    </form>
+  </div>
+  <form class="auth-form" id="account-password-form" hidden><label for="account-password">New password<input type="password" id="account-password" autocomplete="new-password" required minlength="8" maxlength="72"></label><label for="account-password-confirm">Confirm password<input type="password" id="account-password-confirm" autocomplete="new-password" required minlength="8" maxlength="72"></label><button class="small-button primary" type="submit">Save password</button><button class="auth-text-button" id="account-password-cancel" type="button">Cancel</button></form>
   <div id="account-conflict" class="account-conflict" hidden><strong>Changes on another device</strong><p>Choose which version to keep. Your data will not be overwritten automatically.</p><div class="auth-actions"><button class="small-button" type="button" id="account-use-cloud">Use cloud version</button><button class="small-button" type="button" id="account-use-local">Keep this device’s version</button></div></div>
   <div class="auth-actions">
-    <button class="small-button primary" type="button" id="google-login">Continue with Google</button>
+    <button class="small-button" type="button" id="account-password-toggle" hidden>Set / change password</button>
     <button class="small-button" type="button" id="account-import" hidden>Import guest data</button>
     <button class="small-button" type="button" id="account-logout" hidden>Sign out</button>
     <button class="small-button" type="button" id="account-close">Close</button>
@@ -1284,8 +1312,8 @@
   function updateAccountUi(){
     const signed=!!accountUser;
     accountUi.button.textContent=accountConflict?"Resolve sync":signed?"Account":"Sign in";
-    accountUi.email.hidden=!signed;accountUi.email.textContent=signed?(accountUser.email||"Signed in with Google"):"";
-    accountUi.login.hidden=signed;accountUi.logout.hidden=!signed;
+    accountUi.email.hidden=!signed;accountUi.email.textContent=signed?(accountUser.email||"Signed in"):"";
+    accountUi.login.hidden=signed;accountUi.logout.hidden=!signed;$("guest-auth").hidden=signed;$("account-password-toggle").hidden=!signed;if(!signed)$("account-password-form").hidden=true;
     accountUi.import.hidden=!(signed&&accountReady&&!accountExists&&!accountDirty&&!accountConflict&&guestHasData());
     accountUi.conflict.hidden=!accountConflict;
   }
@@ -1294,7 +1322,7 @@
     ui.task.value=state.task;updateAccountUi();route();
   }
   function showGate(message,canSignOut=false){
-    bootReady=false;document.body.classList.add("auth-pending");$("auth-gate-text").textContent=message;
+    bootReady=false;document.body.classList.add("auth-pending");$("auth-gate-text").textContent=message;$("auth-recovery-form").hidden=true;
     $("auth-retry").hidden=false;$("auth-gate-logout").hidden=!canSignOut;
   }
   function scheduleAccount(delay=750){
@@ -1353,11 +1381,97 @@
   }
   accountUi.button.addEventListener("click",()=>{updateAccountUi();if(!accountUi.dialog.open)accountUi.dialog.showModal()});
   $("account-close").addEventListener("click",()=>accountUi.dialog.close());
+  const emailUi={form:$("email-auth-form"),email:$("auth-email"),password:$("auth-password"),confirm:$("auth-confirm"),passLabel:$("auth-password-label"),confirmLabel:$("auth-confirm-label"),hint:$("auth-password-hint"),submit:$("email-submit"),reset:$("email-reset"),signIn:$("email-mode-login"),signUp:$("email-mode-signup")};
+  let authMode="login",emailBusy=false,recoveryPending=false;
+  const signupHint="Enter your email and choose a password to create a Torto account.";
+  const loginHint="Sign in with your email and password, or continue with Google.";
+  function clearEmailPasswords(){emailUi.password.value="";emailUi.confirm.value=""}
+  function setEmailMode(mode,announce=true){
+    authMode=mode;const signup=mode==="signup",reset=mode==="reset";
+    emailUi.signIn.setAttribute("aria-pressed",String(mode==="login"));emailUi.signUp.setAttribute("aria-pressed",String(signup));
+    emailUi.passLabel.hidden=reset;emailUi.password.disabled=reset;emailUi.password.required=!reset;emailUi.password.minLength=signup?8:1;emailUi.password.autocomplete=signup?"new-password":"current-password";
+    emailUi.confirmLabel.hidden=!signup;emailUi.confirm.disabled=!signup;emailUi.confirm.required=signup;emailUi.confirm.minLength=8;
+    emailUi.hint.hidden=!signup;emailUi.submit.textContent=signup?"Create account":reset?"Send password reset email":"Sign in with email";
+    emailUi.reset.textContent=reset?"Back to sign in":"Forgot password?";clearEmailPasswords();
+    if(announce)accountUi.message.textContent=signup?signupHint:reset?"Enter your email to receive a password reset link.":loginHint;
+  }
+  function emailError(error,mode){
+    const code=error?.code||"";
+    if(code==="over_email_send_rate_limit"||code==="over_request_rate_limit"||error?.status===429)return "Too many attempts. Please wait before trying again.";
+    if(code==="weak_password")return "Choose a stronger, unique password and try again.";
+    if(code==="email_not_confirmed")return "Confirm your email using the link sent to your inbox, then sign in.";
+    if(code==="email_provider_disabled"||code==="signup_disabled")return "Email registration is currently unavailable. Try signing in with Google.";
+    if(mode==="login")return "Couldn't sign in. Check your email and password, or reset your password.";
+    if(mode==="reset")return "Couldn't send a reset email. Try again later.";
+    return "Couldn't create the account. Check your email and password, or try again later.";
+  }
+  function emailControlsBusy(busy){
+    emailBusy=busy;emailUi.submit.disabled=busy;emailUi.signIn.disabled=busy;emailUi.signUp.disabled=busy;emailUi.reset.disabled=busy;accountUi.login.disabled=busy;
+  }
+  emailUi.signIn.addEventListener("click",()=>setEmailMode("login"));
+  emailUi.signUp.addEventListener("click",()=>setEmailMode("signup"));
+  emailUi.reset.addEventListener("click",()=>setEmailMode(authMode==="reset"?"login":"reset"));
+  emailUi.form.addEventListener("submit",async e=>{
+    e.preventDefault();if(emailBusy||accountUser)return;
+    if(!authClient){accountUi.message.textContent="Sign-in is temporarily unavailable. Refresh and try again.";return}
+    const mode=authMode,email=emailUi.email.value.trim(),password=emailUi.password.value;
+    if(mode==="signup"&&(password.length<8||password!==emailUi.confirm.value)){accountUi.message.textContent=password.length<8?"Use at least 8 characters.":"Passwords don't match.";return}
+    emailControlsBusy(true);accountUi.message.textContent=mode==="reset"?"Sending reset email…":mode==="signup"?"Creating your account…":"Signing in…";
+    try{
+      if(mode==="reset"){
+        const result=await authClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/"});
+        if(result.error)throw result.error;
+        setEmailMode("login",false);accountUi.message.textContent="If your account can receive a reset email, a link will arrive shortly. Open it in this same browser.";
+      }else if(mode==="signup"){
+        const result=await authClient.auth.signUp({email,password,options:{emailRedirectTo:location.origin+"/"}});
+        if(result.error)throw result.error;
+        if(result.data.session){location.reload();return}
+        setEmailMode("login",false);accountUi.message.textContent="Check your inbox for a confirmation link. Open it in this browser, then sign in. If you already used Google with this email, sign in with Google first.";
+      }else{
+        const result=await authClient.auth.signInWithPassword({email,password});
+        if(result.error||!result.data.session)throw result.error||new Error("Session unavailable");
+        location.reload();
+      }
+    }catch(error){accountUi.message.textContent=emailError(error,mode)}
+    finally{clearEmailPasswords();emailControlsBusy(false)}
+  });
+  $("account-password-toggle").addEventListener("click",()=>{$("account-password-form").hidden=false;$("account-password").focus()});
+  $("account-password-cancel").addEventListener("click",()=>{$("account-password-form").reset();$("account-password-form").hidden=true});
+  $("account-password-form").addEventListener("submit",async e=>{
+    e.preventDefault();if(!accountUser||!authClient)return;
+    const form=$("account-password-form"),password=$("account-password").value,button=form.querySelector("button[type=submit]");
+    if(password.length<8||password!==$("account-password-confirm").value){accountUi.message.textContent="Passwords must match and contain at least 8 characters.";return}
+    button.disabled=true;
+    try{const {error}=await authClient.auth.updateUser({password});if(error)throw error;form.reset();form.hidden=true;accountUi.message.textContent="Password saved. You can now use email and password to sign in."}
+    catch{accountUi.message.textContent="Couldn't update your password. Sign in again or use Forgot password to reset it."}
+    finally{form.reset();button.disabled=false}
+  });
+  accountUi.dialog.addEventListener("close",()=>{clearEmailPasswords();$("account-password-form").reset();$("account-password-form").hidden=true});
+  setEmailMode("login",false);
+  async function showPasswordRecovery(){
+    bootReady=false;accountReady=false;clearTimeout(accountTimer);document.body.classList.add("auth-pending");$("auth-gate-text").textContent="Verifying your password reset link…";$("auth-retry").hidden=true;$("auth-gate-logout").hidden=true;
+    try{
+      const verified=await authClient.auth.getUser();
+      if(verified.error||!verified.data.user)throw new Error("Invalid recovery session");
+      accountUser=verified.data.user;state=fresh();
+      $("auth-gate-text").textContent="Choose a new password for your Torto account.";
+      $("auth-recovery-form").hidden=false;$("auth-gate-logout").hidden=false;$("recovery-password").focus();
+    }catch{showGate("This reset link couldn't be verified. Try opening a fresh reset email in the same browser.",true)}
+  }
+  $("auth-recovery-form").addEventListener("submit",async e=>{
+    e.preventDefault();if(!recoveryPending||!accountUser||!authClient)return;
+    const password=$("recovery-password").value,form=$("auth-recovery-form"),button=form.querySelector("button[type=submit]");
+    if(password.length<8||password!==$("recovery-confirm").value){$("auth-gate-text").textContent="Passwords must match and contain at least 8 characters.";return}
+    button.disabled=true;
+    try{const {error}=await authClient.auth.updateUser({password});if(error)throw error;form.reset();recoveryPending=false;location.replace(location.origin+"/")}
+    catch{$("auth-gate-text").textContent="Couldn't reset the password. Try a stronger password or request a new reset link."}
+    finally{form.reset();button.disabled=false}
+  });
   accountUi.login.addEventListener("click",async()=>{
     if(!authClient){accountUi.message.textContent="Sign-in is unavailable. Refresh and try again.";return}
     accountUi.login.disabled=true;accountUi.message.textContent="Connecting to Google…";
     try{
-      const response=await fetch(SUPABASE_URL+"/auth/v1/settings",{headers:{apikey:CLOUD_KEY}});
+      const response=await fetch(SUPABASE_URL+"/auth/v1/settings",{cache:"no-store",headers:{apikey:CLOUD_KEY}});
       if(!response.ok)throw Error("Settings unavailable");
       const config=await response.json();
       if(!config.external?.google){accountUi.message.textContent="Google sign-in is awaiting one-time setup by the site owner.";return}
@@ -1390,18 +1504,27 @@
     try{
       if(!authClient&&window.supabase?.createClient)authClient=window.supabase.createClient(SUPABASE_URL,CLOUD_KEY,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
       if(!authClient){showWorkspace();initCloud();accountUi.message.textContent="Sign-in is temporarily unavailable. Guest mode works normally.";return}
-      const {data,error}=await authClient.auth.getSession();if(error)throw error;
-      if(data.session){
-        const verified=await authClient.auth.getUser();if(verified.error||!verified.data.user){showGate("Could not verify your account. Reconnect and retry, or sign out.",true);return}
-        accountUser=verified.data.user;state=fresh();clearTimeout(cloudTimer);await initAccount();
-      }else{accountUser=null;state=load();showWorkspace();initCloud()}
       if(!authListener){
         authListener=true;authClient.auth.onAuthStateChange((event,session)=>{
-          if(!bootReady)return;
+          if(event==="PASSWORD_RECOVERY"){
+            recoveryPending=true;
+            // The Auth callback must return before any other Auth API is called.
+            if(bootReady)setTimeout(showPasswordRecovery,0);
+            return;
+          }
+          if(!bootReady||recoveryPending)return;
           if(event==="SIGNED_OUT"&&accountUser){document.body.classList.add("auth-pending");location.reload()}
           if(event==="SIGNED_IN"&&session?.user?.id!==accountUser?.id){document.body.classList.add("auth-pending");location.reload()}
         });
       }
+      const {data,error}=await authClient.auth.getSession();if(error)throw error;
+      if(recoveryPending){await showPasswordRecovery();return}
+      if(data.session){
+        const verified=await authClient.auth.getUser();if(verified.error||!verified.data.user){showGate("Could not verify your account. Reconnect and retry, or sign out.",true);return}
+        if(recoveryPending){await showPasswordRecovery();return}
+        accountUser=verified.data.user;state=fresh();clearTimeout(cloudTimer);await initAccount();
+        if(recoveryPending)await showPasswordRecovery();
+      }else{accountUser=null;state=load();showWorkspace();initCloud()}
     }catch{showGate("Couldn't load your account. Retry when connected, or sign out.",!!authClient)}
     finally{bootBusy=false}
   }
