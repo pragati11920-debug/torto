@@ -90,6 +90,13 @@
     .settings-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
     .settings-fields label,.task-label{display:block;font-size:13px;font-weight:800}
     .settings-fields input,.task-field{width:100%;border:var(--line);border-radius:0;background:white;min-height:44px;padding:10px 12px;margin-top:7px;font-size:16px}
+    .sound-settings{margin-top:18px;padding-top:15px;border-top:var(--line)}
+    .sound-settings label{font-size:13px;font-weight:800;display:block}
+    .sound-row{display:flex;gap:8px;align-items:center;margin:7px 0 12px}
+    .sound-row select{flex:1;min-width:0;background:white;border:var(--line);border-radius:0;font:inherit;font-size:14px;padding:10px;min-height:44px}
+    .volume-row{display:flex;align-items:center;gap:12px}
+    .volume-row input{flex:1;min-width:0;accent-color:#151515}
+    .sound-note{font-size:12px;color:#444;margin:7px 0 0}
     .settings-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
     .small-button{background:white;border:var(--line);padding:8px 12px;font-size:13px;font-weight:800;min-height:37px}
     .small-button.primary{background:var(--ink);color:white}
@@ -336,12 +343,19 @@
         <div class="focus-content">
           <header class="focus-heading"><div><h1 id="focus-title" tabindex="-1">Shell Mode</h1><p>Focus timer</p></div><div class="shell-mark" aria-hidden="true"><img src="/torto-logo.png" alt=""></div></header>
           <div class="timer-toolbar">
-            <button class="utility" id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-panel">⚙ Customize time</button>
+            <button class="utility" id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-panel">⚙ Customize time &amp; sound</button>
             <button class="utility" id="mode-toggle" type="button">Use stopwatch ↗</button>
           </div>
           <form id="settings-panel" class="settings-panel" hidden>
             <div class="settings-fields"><label for="focus-minutes">Focus time (min)<input id="focus-minutes" type="number" min="1" max="180" step="1" required value="25"></label><label for="break-minutes">Short break (min)<input id="break-minutes" type="number" min="1" max="60" step="1" required value="5"></label><label for="long-break-minutes">Long break (min)<input id="long-break-minutes" type="number" min="1" max="180" step="1" required value="15"></label><label for="long-break-after">Long break after (sessions)<input id="long-break-after" type="number" min="1" max="20" step="1" required value="4"></label></div>
-            <div class="settings-actions"><button class="small-button primary" type="submit">Save times</button><button class="small-button" id="settings-cancel" type="button">Cancel</button><p class="settings-message" id="settings-note">Changes apply to the next session if one is in progress.</p></div>
+            <div class="sound-settings">
+              <label for="timer-sound">Timer sound</label>
+              <div class="sound-row"><select id="timer-sound"><option value="singing-bowl">Singing bowl</option><option value="piano">Soft piano</option><option value="wind-chime">Wind chimes</option><option value="wood-block">Wooden tap</option><option value="water-drop">Water droplet</option><option value="gong">Meditation gong</option><option value="bamboo-chime">Bamboo chimes</option><option value="bird-chirp">Bird chirp</option><option value="crystal-bell">Crystal bell</option><option value="temple-bell">Temple bell</option><option value="silent">Silent</option></select><button class="small-button" id="sound-preview" type="button">Preview ▶</button></div>
+              <label for="sound-volume">Volume <output id="sound-volume-value" for="sound-volume">65%</output></label>
+              <div class="volume-row"><input id="sound-volume" type="range" min="0" max="100" step="1" value="65"></div>
+              <p class="sound-note" id="sound-note" role="status">Plays when a focus or break timer ends. <a href="/sounds/CREDITS.txt" target="_blank" rel="noopener">Sound credits</a></p>
+            </div>
+            <div class="settings-actions"><button class="small-button primary" type="submit">Save settings</button><button class="small-button" id="settings-cancel" type="button">Cancel</button><p class="settings-message" id="settings-note">Changes apply to the next session if one is in progress.</p></div>
           </form>
           <div class="timer-face">
             <div class="phase-tabs" id="phase-tabs" aria-label="Pomodoro phase">
@@ -494,6 +508,66 @@
   let state=load();
   const ui={home:$("home-view"),focus:$("focus-view"),homeNav:$("home-nav"),focusNav:$("focus-nav"),settings:$("settings-panel"),settingsToggle:$("settings-toggle"),focusMinutes:$("focus-minutes"),breakMinutes:$("break-minutes"),longBreakMinutes:$("long-break-minutes"),longBreakAfter:$("long-break-after"),cycleLabel:$("cycle-label"),modeToggle:$("mode-toggle"),phaseTabs:$("phase-tabs"),phaseFocus:$("phase-focus"),phaseBreak:$("phase-break"),phaseLongBreak:$("phase-long-break"),modeLabel:$("mode-label"),clock:$("clock"),endLabel:$("end-label"),endValue:$("end-value"),progress:$("progress-track"),fill:$("progress-fill"),start:$("start-pause"),reset:$("reset-timer"),next:$("next-phase"),task:$("session-task"),clear:$("clear-task"),status:$("shell-status"),dot:$("shell-status-dot")};
   const overlay={desktop:$("desktop-shell"),screen:$("session-screen"),clock:$("session-clock"),end:$("session-end"),pauseButton:$("session-pause"),information:$("pause-information"),reasonDisplay:$("pause-reason-display"),countdown:$("pause-countdown"),until:$("pause-until"),dialog:$("pause-dialog"),form:$("pause-form"),reason:$("pause-reason"),customLabel:$("custom-reason-label"),custom:$("custom-reason"),duration:$("pause-duration")};
+  const soundUi={select:$("timer-sound"),volume:$("sound-volume"),value:$("sound-volume-value"),preview:$("sound-preview"),note:$("sound-note")};
+  const soundIds=new Set(Array.from(soundUi.select.options,o=>o.value));
+  const SOUND_KEY="torto.timerAudio.v1";
+  let soundPrefs={id:"singing-bowl",volume:65};
+  try{const stored=JSON.parse(localStorage.getItem(SOUND_KEY));if(stored&&soundIds.has(stored.id)&&Number.isInteger(stored.volume)&&stored.volume>=0&&stored.volume<=100)soundPrefs=stored}catch{}
+  let audioContext=null,playingSource=null,playingGain=null,playVersion=0;
+  const decodedSounds=new Map();
+  const audioNote=message=>{soundUi.note.firstChild.textContent=message+" "};
+  function unlockAudio(){
+    try{
+      const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+      if(!AudioContextClass)return Promise.reject(new Error("Audio unavailable"));
+      if(!audioContext)audioContext=new AudioContextClass();
+      return audioContext.state==="running"?Promise.resolve():audioContext.resume();
+    }catch(error){return Promise.reject(error)}
+  }
+  function loadSound(id){
+    if(!decodedSounds.has(id)){
+      const promise=fetch("/sounds/"+id+".mp3").then(r=>{if(!r.ok)throw new Error("Sound unavailable");return r.arrayBuffer()}).then(data=>audioContext.decodeAudioData(data)).catch(e=>{decodedSounds.delete(id);throw e});
+      decodedSounds.set(id,promise);
+    }
+    return decodedSounds.get(id);
+  }
+  function stopSound(){
+    playVersion++;
+    if(playingSource){try{playingSource.stop()}catch{}playingSource=null;playingGain=null}
+    soundUi.preview.textContent="Preview ▶";
+  }
+  async function playSound(id,volume,preview=false){
+    stopSound();
+    if(id==="silent"||volume===0)return;
+    const version=playVersion;
+    if(preview)soundUi.preview.textContent="Stop ■";
+    try{
+      const resumed=unlockAudio();
+      if(!audioContext){await resumed;return}
+      const [buffer]=await Promise.all([loadSound(id),resumed]);
+      if(version!==playVersion)return;
+      if(audioContext.state!=="running")throw new Error("Audio blocked");
+      const source=audioContext.createBufferSource(),gain=audioContext.createGain();
+      source.buffer=buffer;gain.gain.value=volume/100;source.connect(gain).connect(audioContext.destination);
+      playingSource=source;playingGain=gain;
+      source.onended=()=>{if(playingSource===source){playingSource=null;playingGain=null;soundUi.preview.textContent="Preview ▶"}};
+      source.start();
+      if(preview)audioNote("Plays when a focus or break timer ends.");
+    }catch{if(version===playVersion){stopSound();if(preview)audioNote("Couldn't play the sound. Try Preview again.")}}
+  }
+  function prepareSound(){
+    stopSound();
+    if(soundPrefs.id==="silent"||soundPrefs.volume===0)return;
+    unlockAudio().catch(()=>{});
+    if(audioContext)loadSound(soundPrefs.id).catch(()=>{});
+  }
+  function updateSoundControls(){
+    soundUi.value.value=soundUi.volume.value+"%";
+    soundUi.preview.disabled=soundUi.select.value==="silent"||Number(soundUi.volume.value)===0;
+  }
+  soundUi.preview.addEventListener("click",()=>{if(soundUi.preview.textContent==="Stop ■")stopSound();else playSound(soundUi.select.value,Number(soundUi.volume.value),true)});
+  soundUi.select.addEventListener("change",()=>{stopSound();updateSoundControls()});
+  soundUi.volume.addEventListener("input",()=>{updateSoundControls();if(playingGain)playingGain.gain.value=Number(soundUi.volume.value)/100;if(Number(soundUi.volume.value)===0)stopSound()});
   const presets=["Water refill","Bathroom","Stretch","Unexpected interruption"];
   const active=()=>{const t=state.mode==="pomodoro"?state.pomodoro:state.stopwatch;return t.status==="running"||!!state.pause};
 
@@ -599,7 +673,7 @@
     }
     const p=state.pomodoro;
     if(p.status==="running"&&p.deadline<=now){
-      recordSession("completed",p.deadline,"pomodoro");if(p.phase==="focus")state.cycleCount=Math.min(100000,state.cycleCount+1);else if(p.phase==="long-break")state.cycleCount=0;p.remaining=0;p.deadline=null;p.status="finished";save();
+      recordSession("completed",p.deadline,"pomodoro");if(p.phase==="focus")state.cycleCount=Math.min(100000,state.cycleCount+1);else if(p.phase==="long-break")state.cycleCount=0;p.remaining=0;p.deadline=null;p.status="finished";save();playSound(soundPrefs.id,soundPrefs.volume);
     }
   }
   function render(){
@@ -663,7 +737,7 @@
       if(state.pomodoro.status==="running"){openPauseDialog();return}
       else{
         if(state.pomodoro.status==="finished")state.pomodoro=newPomodoro(state.pomodoro.phase);
-        const p=state.pomodoro;beginTracking(now);p.deadline=now+p.remaining;p.status="running";
+        const p=state.pomodoro;prepareSound();beginTracking(now);p.deadline=now+p.remaining;p.status="running";
       }
     }else{
       const w=state.stopwatch;if(w.status==="running"){openPauseDialog();return}
@@ -725,8 +799,8 @@
   $("end-running-session").addEventListener("click",endSession);
   $("end-paused-session").addEventListener("click",endSession);
   function toggleSettings(open){
-    ui.settings.hidden=!open;ui.settingsToggle.setAttribute("aria-expanded",String(open));
-    if(open){ui.focusMinutes.value=state.focusMinutes;ui.breakMinutes.value=state.breakMinutes;ui.longBreakMinutes.value=state.longBreakMinutes;ui.longBreakAfter.value=state.longBreakAfter;ui.focusMinutes.focus()}
+    ui.settings.hidden=!open;ui.settingsToggle.setAttribute("aria-expanded",String(open));stopSound();
+    if(open){ui.focusMinutes.value=state.focusMinutes;ui.breakMinutes.value=state.breakMinutes;ui.longBreakMinutes.value=state.longBreakMinutes;ui.longBreakAfter.value=state.longBreakAfter;soundUi.select.value=soundPrefs.id;soundUi.volume.value=soundPrefs.volume;updateSoundControls();audioNote("Plays when a focus or break timer ends.");ui.focusMinutes.focus()}
   }
   ui.settingsToggle.addEventListener("click",()=>toggleSettings(ui.settings.hidden));
   $("settings-cancel").addEventListener("click",()=>{toggleSettings(false);ui.settingsToggle.focus()});
@@ -734,6 +808,7 @@
     e.preventDefault();const f=Number(ui.focusMinutes.value),b=Number(ui.breakMinutes.value),l=Number(ui.longBreakMinutes.value),n=Number(ui.longBreakAfter.value);
     if(!Number.isInteger(f)||f<1||f>180||!Number.isInteger(b)||b<1||b>60||!Number.isInteger(l)||l<1||l>180||!Number.isInteger(n)||n<1||n>20)return;
     state.focusMinutes=f;state.breakMinutes=b;state.longBreakMinutes=l;state.longBreakAfter=n;
+    soundPrefs={id:soundUi.select.value,volume:Number(soundUi.volume.value)};try{localStorage.setItem(SOUND_KEY,JSON.stringify(soundPrefs))}catch{}
     if(state.pomodoro.status==="idle")state.pomodoro=newPomodoro(state.pomodoro.phase);
     save();toggleSettings(false);render();ui.settingsToggle.focus();
   });
@@ -920,3 +995,4 @@
 </script>
 </body>
 </html>
+
