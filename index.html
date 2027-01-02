@@ -546,6 +546,14 @@
     .todo-check:checked:after{content:"✓";font-size:16px;font-weight:900;line-height:1}
     .todo-text{flex:1;min-width:0;font-size:15px;line-height:1.4;font-weight:700;overflow-wrap:anywhere}
     .todo-item.done .todo-text{text-decoration:line-through;color:#777}
+    .todo-item.not-done .todo-check{background:#ddd;color:var(--ink)}
+    .todo-check:indeterminate:after{content:"×";font-size:18px;font-weight:900;line-height:1}
+    .todo-not-done-action{white-space:nowrap}
+    .todo-item.not-done .todo-not-done-action{background:#151515;color:white}
+    .not-done-status{font-size:11px;font-weight:800;color:#555}
+    .not-done-filter{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;flex-wrap:wrap}
+    .not-done-filter select{border:1px solid var(--ink);background:white;padding:5px;font:inherit;color:var(--ink)}
+    @media(max-width:520px){.todo-not-done-action{white-space:normal;max-width:88px}.not-done-filter select{max-width:130px}}
     .todo-action{border:1.5px solid var(--ink);padding:6px 10px;font-size:11px;font-weight:800;background:#eee;min-height:31px;flex:none}
     .todo-action:hover{background:#c8c8c8}
     .todo-edit{flex:1;min-width:0;border:var(--line);background:white;padding:8px;font-size:15px}
@@ -1041,6 +1049,12 @@
             </div>
             <ul class="todo-day-list" id="todo-day-list"></ul><div class="progress-empty todo-progress-empty" id="todo-progress-empty">No tasks planned in this period yet.</div>
           </section>
+          <section class="progress-panel" aria-labelledby="not-done-tasks-title">
+            <div class="progress-panel-title"><h2 id="not-done-tasks-title">Not done tasks</h2><label class="not-done-filter" for="not-done-range">Show <select id="not-done-range"><option value="period">Selected period</option><option value="all">All time</option></select></label></div>
+            <p class="task-audit-note" id="not-done-count">0 records</p>
+            <ul id="not-done-task-list" class="task-audit-list"></ul><div id="not-done-task-empty" class="progress-empty">No tasks marked not done in this period.</div>
+            <p class="task-audit-note">Reasons are private and stay in history if a task is reopened or completed later.</p>
+          </section>
           <section class="progress-panel" aria-labelledby="recent-title"><div class="progress-panel-title"><h2 id="recent-title">Recent sessions</h2></div><ul class="session-list" id="recent-sessions"></ul><div class="progress-empty" id="sessions-empty">No focus sessions logged yet. <a href="#focus">Start a Shell Mode session ↗</a></div></section>
           </div>
           <div id="progress-reality" aria-labelledby="progress-tab-reality" hidden>
@@ -1148,6 +1162,16 @@
      <div class="task-change-actions"><button class="timer-control start" id="task-change-submit" type="submit" disabled>Confirm change</button><button class="timer-control" id="task-change-cancel" type="button">Cancel review</button></div>
    </form>
  </dialog>
+ <dialog id="not-done-dialog" class="task-change-dialog" aria-labelledby="not-done-heading">
+   <div class="titlebar" aria-hidden="true"><div class="window-dots"><span></span><span></span></div><div class="titlebar-title">torto / not-done.log</div><div class="window-lines"></div></div>
+   <form id="not-done-form" class="task-change-body">
+     <h2 id="not-done-heading">Mark as not done?</h2><p>This task will stay in your checklist and count as incomplete in Progress.</p>
+     <div class="task-change-preview"><p><b>Task</b><span id="not-done-task-preview"></span></p></div>
+     <label for="not-done-reason">Why wasn't it done?<textarea id="not-done-reason" required maxlength="400" placeholder="Enter your reason…"></textarea></label>
+     <p id="not-done-error" class="task-change-error" role="alert" hidden></p>
+     <div class="task-change-actions"><button class="timer-control start" id="not-done-submit" type="submit" disabled>Mark not done</button><button class="timer-control" id="not-done-cancel" type="button">Cancel</button></div>
+   </form>
+ </dialog>
  <dialog id="account-dialog" aria-labelledby="account-title">
   <h2 id="account-title">Your account</h2>
   <p id="account-email" class="account-email" hidden></p>
@@ -1240,15 +1264,15 @@
   }
   function restoreTodoRecord(t){
     if(!t||typeof t.id!=="string"||typeof t.text!=="string"||!t.text.trim()||!habitValidDate(t.date))return null;
-    return {id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,time:cleanTodoTime(t.time),endTime:cleanTodoTime(t.endTime),durationMinutes:cleanTaskMinutes(t.durationMinutes),done:t.done===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null};
+    return {id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,time:cleanTodoTime(t.time),endTime:cleanTodoTime(t.endTime),durationMinutes:cleanTaskMinutes(t.durationMinutes),done:t.done===true,notDone:t.done!==true&&t.notDone===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null};
   }
   function restoreTodoChanges(raw){
     if(!Array.isArray(raw))return [];
     const seen=new Set(),result=[];
     for(const c of raw){
-      if(!c||typeof c.id!=="string"||seen.has(c.id)||!["edit","delete"].includes(c.kind)||!isNum(c.at)||c.at>8640000000000000||typeof c.reason!=="string"||!c.reason.trim())continue;
-      const before=restoreTodoRecord(c.before),after=c.kind==="edit"?restoreTodoRecord(c.after):null;
-      if(!before||(c.kind==="edit"&&(!after||after.id!==before.id)))continue;
+      if(!c||typeof c.id!=="string"||seen.has(c.id)||!["edit","delete","not-done"].includes(c.kind)||!isNum(c.at)||c.at>8640000000000000||typeof c.reason!=="string"||!c.reason.trim())continue;
+      const before=restoreTodoRecord(c.before),after=c.kind!=="delete"?restoreTodoRecord(c.after):null;
+      if(!before||(c.kind!=="delete"&&(!after||after.id!==before.id))||(c.kind==="not-done"&&(!after.notDone||after.done)))continue;
       seen.add(c.id);result.push({id:c.id,kind:c.kind,at:c.at,reason:c.reason.trim().slice(0,400),before,after});
     }
     return result;
@@ -1294,7 +1318,7 @@
       d.earlyEndHistory=restoreEarlyEnds(s.earlyEndHistory);
       d.totalFocusMs=Math.max(isNum(s.totalFocusMs)?s.totalFocusMs:0,totalFocusFromHistory(d.sessionHistory));
       d.profile=restoreProfile(s.profile,d.sessionHistory);
-      d.todos=Array.isArray(s.todos)?s.todos.filter(t=>t&&typeof t.id==="string"&&typeof t.text==="string"&&t.text.trim()&&typeof t.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t=>({id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,time:cleanTodoTime(t.time),endTime:cleanTodoTime(t.endTime),durationMinutes:cleanTaskMinutes(t.durationMinutes),done:t.done===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null})):[];
+      d.todos=Array.isArray(s.todos)?s.todos.filter(t=>t&&typeof t.id==="string"&&typeof t.text==="string"&&t.text.trim()&&typeof t.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t=>({id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,time:cleanTodoTime(t.time),endTime:cleanTodoTime(t.endTime),durationMinutes:cleanTaskMinutes(t.durationMinutes),done:t.done===true,notDone:t.done!==true&&t.notDone===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null})):[];
       d.todoChanges=restoreTodoChanges(s.todoChanges);
       d.habits=restoreHabits(s.habits);
       if(s.tracking&&typeof s.tracking.id==="string"&&isNum(s.tracking.startedAt)&&["pomodoro","stopwatch"].includes(s.tracking.mode)){d.tracking={id:s.tracking.id.slice(0,80),mode:s.tracking.mode,phase:["focus","break","long-break"].includes(s.tracking.phase)?s.tracking.phase:"focus",task:sessionTaskText(s.tracking.task),tag:typeof s.tracking.tag==="string"?s.tracking.tag.slice(0,MAX_SESSION_TASK_LENGTH):"",startedAt:s.tracking.startedAt}}
@@ -1734,7 +1758,7 @@
   syncSessionTaskInputs();
 
   const progressUi={view:$("progress-view"),nav:$("progress-nav"),day:$("period-day"),week:$("period-week"),month:$("period-month"),time:$("stat-time"),sessions:$("stat-sessions"),streak:$("stat-streak"),pauses:$("stat-pauses"),chart:$("activity-chart"),range:$("activity-range"),note:$("activity-note"),recent:$("recent-sessions"),recentEmpty:$("sessions-empty"),reasons:$("pause-reasons"),reasonsEmpty:$("pauses-empty")};
-  let period=7,progressStamp="",progressStateRef=null,progressTodosRef=null;
+  let period=7,progressStamp="",progressStateRef=null,progressTodosRef=null,progressChangesRef=null;
   const dayKey=date=>[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
   function daysAgo(n,now=new Date()){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate());d.setDate(d.getDate()-n);return d}
   const shortDate=d=>new Intl.DateTimeFormat(undefined,{month:"short",day:"numeric"}).format(d);
@@ -1760,7 +1784,7 @@
       const placeholder=node("option","","Select a task…");placeholder.value="";
       todoManageUi.select.replaceChildren(placeholder);
       for(const task of list){
-        const option=node("option","",task.text+(taskScheduleText(task)?" · "+taskScheduleText(task):"")+(task.done?" · Completed":""));
+        const option=node("option","",task.text+(taskScheduleText(task)?" · "+taskScheduleText(task):"")+(task.done?" · Completed":task.notDone?" · Not done":""));
         option.value=task.id;todoManageUi.select.append(option);
       }
       todoManageUi.select.value=todoManageId;
@@ -1802,7 +1826,29 @@
   function removeTask(id){
     const t=state.todos.find(t=>t.id===id);if(t){try{reviewTaskChange("delete",t,null)}catch(error){console.error("Task review could not open",error);todoError("Could not open the task review. Try again. Your task has not been deleted.")}}
   }
-  function toggleTask(id,done){setTodos(state.todos.map(t=>t.id===id?{...t,done,completedAt:done?Date.now():null}:t))}
+  function toggleTask(id,done){return setTodos(state.todos.map(t=>t.id===id?{...t,done,notDone:false,completedAt:done?Date.now():null}:t))}
+  const notDoneUi={dialog:$("not-done-dialog"),form:$("not-done-form"),task:$("not-done-task-preview"),reason:$("not-done-reason"),submit:$("not-done-submit"),error:$("not-done-error")};
+  let pendingNotDone=null;
+  function notDoneError(message){set(notDoneUi.error,message);notDoneUi.error.hidden=!message}
+  function openNotDone(task){
+    if(task.done||task.notDone||notDoneUi.dialog.open)return;
+    pendingNotDone={before:{...task},owner:accountUser?.id||null};notDoneUi.form.reset();notDoneError("");set(notDoneUi.task,taskSnapshotText(task));notDoneUi.submit.disabled=true;
+    try{notDoneUi.dialog.showModal();notDoneUi.reason.focus()}catch{pendingNotDone=null;todoError("Could not open the reason form. Try again.")}
+  }
+  notDoneUi.reason.addEventListener("input",()=>{notDoneUi.submit.disabled=!pendingNotDone||!notDoneUi.reason.value.trim()});
+  $("not-done-cancel").addEventListener("click",()=>notDoneUi.dialog.close());
+  notDoneUi.dialog.addEventListener("close",()=>{pendingNotDone=null;notDoneUi.form.reset();notDoneUi.submit.disabled=true;notDoneError("")});
+  notDoneUi.form.addEventListener("submit",e=>{
+    e.preventDefault();const pending=pendingNotDone,reason=notDoneUi.reason.value.trim().slice(0,400);
+    if(!pending||!reason){notDoneError("Enter a reason first.");return}
+    const current=state.todos.find(t=>t.id===pending.before.id);
+    if((accountUser?.id||null)!==pending.owner||!current||JSON.stringify(current)!==JSON.stringify(pending.before)){notDoneError("This task changed on another device. Close this form and try again.");return}
+    const after={...current,done:false,notDone:true,completedAt:null},id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);
+    const log={id,kind:"not-done",at:Date.now(),reason,before:{...current},after:{...after}};
+    const todos=state.todos.map(t=>t.id===current.id?after:t),changes=[...state.todoChanges,log];
+    if(!fitsTodoStorage(todos,changes)){notDoneError("Saved history is full. Your task has not changed.");return}
+    if(setTodos(todos,changes)){pendingNotDone=null;notDoneUi.dialog.close();[...todoUi.list.querySelectorAll("[data-not-done-id]")].find(el=>el.dataset.notDoneId===current.id)?.focus()}
+  });
   function displayTodoTime(value){
     const time=cleanTodoTime(value);if(!time)return "";
     const [hours,minutes]=time.split(":").map(Number);
@@ -1960,14 +2006,14 @@
     if(keepDraft){todoRef=state.todos;return}
     todoRef=state.todos;todoStamp=stamp;todoUi.date.value=selectedDate;
     const list=state.todos.filter(t=>t.date===selectedDate);renderTodoManager(list);
-    const done=list.filter(t=>t.done).length,percent=list.length?Math.round(done/list.length*100):0;
+    const done=list.filter(t=>t.done).length,missed=list.filter(t=>t.notDone&&!t.done).length,percent=list.length?Math.round(done/list.length*100):0;
     set(todoUi.label,selectedDate===dayKey(new Date())?"Today's tasks":new Intl.DateTimeFormat(undefined,{weekday:"long",month:"short",day:"numeric",year:"numeric"}).format(dateFromKey(selectedDate)));
-    set(todoUi.count,done+" of "+list.length+" complete");set(todoUi.pending,(list.length-done)+" remaining");todoUi.fill.style.width=percent+"%";todoUi.meter.setAttribute("aria-valuenow",String(percent));
+    set(todoUi.count,done+" of "+list.length+" complete");set(todoUi.pending,(list.length-done-missed)+" remaining"+(missed?" · "+missed+" not done":""));todoUi.fill.style.width=percent+"%";todoUi.meter.setAttribute("aria-valuenow",String(percent));
     if(activeTodoPicker&&todoUi.list.contains(activeTodoPicker.wrap))closeTodoPicker();
     todoUi.list.replaceChildren();todoUi.empty.hidden=list.length>0;
     for(const task of list){
-      const row=node("li","todo-item"+(task.done?" done":""));
-      const check=node("input","todo-check");check.type="checkbox";check.checked=task.done;check.setAttribute("aria-label","Mark "+task.text+(task.done?" incomplete":" complete"));check.addEventListener("change",()=>toggleTask(task.id,check.checked));
+      const row=node("li","todo-item"+(task.done?" done":task.notDone?" not-done":""));
+      const check=node("input","todo-check");check.type="checkbox";check.checked=task.done;check.indeterminate=!!task.notDone&&!task.done;check.setAttribute("aria-label","Mark "+task.text+(task.done?" incomplete":" complete"));check.addEventListener("change",()=>{if(!toggleTask(task.id,check.checked)){check.checked=task.done;check.indeterminate=!!task.notDone&&!task.done}});
       row.append(check);const fields=node("div","todo-task-fields");row.append(fields);
       if(editingId===task.id){
         row.classList.add("editing");
@@ -1995,6 +2041,11 @@
       }else{
         const text=node("span","todo-text",task.text);fields.append(text);
         if(taskScheduleText(task))fields.append(node("span","todo-time-badge",taskScheduleText(task)));
+        if(!task.done){
+          const action=node("button","todo-action todo-not-done-action",task.notDone?"Reopen":"Not done");action.type="button";action.dataset.notDoneId=task.id;action.setAttribute("aria-label",(task.notDone?"Reopen ":"Mark not done: ")+task.text);
+          action.addEventListener("click",()=>{const current=state.todos.find(t=>t.id===task.id);if(!current||current.done)return;if(current.notDone)toggleTask(current.id,false);else openNotDone(current)});
+          if(task.notDone)fields.append(node("span","not-done-status","Not done"));row.append(action);
+        }
       }
       todoUi.list.append(row);
     }
@@ -2160,8 +2211,8 @@
       const list=node("ul","weekly-day-tasks");
       for(const task of day.tasks){
         const row=node("li","weekly-task-row"+(task.done?" done":"")),label=node("label"),check=node("input"),text=node("span");
-        check.type="checkbox";check.checked=task.done;check.dataset.weeklyTaskId=task.id;
-        text.append(node("strong","",task.text));
+        check.type="checkbox";check.checked=task.done;check.indeterminate=!!task.notDone&&!task.done;check.dataset.weeklyTaskId=task.id;
+        text.append(node("strong","",task.text));if(task.notDone&&!task.done)text.append(node("small","not-done-status","Not done"));
         if(taskScheduleText(task))text.append(node("small","",taskScheduleText(task)));
         label.append(check,text);row.append(label);list.append(row);
         check.addEventListener("change",()=>{
@@ -2169,7 +2220,7 @@
           if(!current){check.checked=task.done;weeklyFeedback("This task is no longer available.");return}
           toggleTask(task.id,desired);
           const saved=state.todos.find(t=>t.id===task.id);
-          if(!saved||saved.done!==desired){check.checked=!!saved?.done;weeklyFeedback("Couldn't save this task. Your existing tasks have been kept.")}else weeklyFeedback("");
+          if(!saved||saved.done!==desired){check.checked=!!saved?.done;check.indeterminate=!!saved?.notDone&&!saved?.done;weeklyFeedback("Couldn't save this task. Your existing tasks have been kept.")}else weeklyFeedback("");
         });
       }
       card.append(list);
@@ -2236,10 +2287,10 @@
     const planned=tasksForProgress(s.todos,s.todoChanges).filter(t=>t.date===today),done=planned.filter(t=>t.done).length;
     const tasks=s.todos.filter(t=>t.date===today).sort((a,b)=>(a.time||"99:99").localeCompare(b.time||"99:99")||(a.createdAt||0)-(b.createdAt||0));
     const scheduledMinutes=tasks.reduce((sum,t)=>sum+plannerDuration(t)/60000,0);
-    const ongoing=tasks.find(t=>!t.done&&t.time&&t.endTime&&t.time<=clock&&t.endTime>clock);
-    const next=ongoing||tasks.find(t=>!t.done&&t.time&&t.time>=clock)||null;
+    const ongoing=tasks.find(t=>!t.done&&!t.notDone&&t.time&&t.endTime&&t.time<=clock&&t.endTime>clock);
+    const next=ongoing||tasks.find(t=>!t.done&&!t.notDone&&t.time&&t.time>=clock)||null;
     const habits=s.habits.filter(h=>h.start<=today),habitDone=habits.filter(h=>h.checks.includes(today)).length;
-    return {today,focusMs,sessions:sessions.length,streak,planned:planned.length,done,archived:planned.length-tasks.length,tasks,scheduledMinutes,next,ongoing:!!ongoing,habits,habitDone};
+    return {today,focusMs,sessions:sessions.length,streak,planned:planned.length,done,notDone:tasks.filter(t=>t.notDone&&!t.done).length,remaining:tasks.filter(t=>!t.done&&!t.notDone).length,archived:planned.length-tasks.length,tasks,scheduledMinutes,next,ongoing:!!ongoing,habits,habitDone};
   }
   function dashboardMeter(prefix,n,total){
     const meter=$("dashboard-"+prefix+"-meter"),fill=$("dashboard-"+prefix+"-fill"),percent=total?Math.min(100,Math.round(n/total*100)):0;
@@ -2264,22 +2315,23 @@
     $("dashboard-goal-meter").hidden=!goal;dashboardMeter("goal",data.focusMs,goal*60000);
     set(d.goalCaption,goal?(data.focusMs>=goal*60000?"Goal reached · ":"of ")+focusTotalText(goal*60000):"Set a goal in Shell Mode");
     set(d.taskCount,data.done+"/"+data.planned);dashboardMeter("task",data.done,data.planned);
-    set(d.taskCaption,data.planned?(data.planned-data.done)+" remaining"+(data.archived?" · "+data.archived+" archived":""):"No tasks planned");
+    set(d.taskCaption,data.planned?data.remaining+" remaining"+(data.notDone?" · "+data.notDone+" not done":"")+(data.archived?" · "+data.archived+" archived":""):"No tasks planned");
     set(d.habitCount,data.habitDone+"/"+data.habits.length);dashboardMeter("habit",data.habitDone,data.habits.length);
     set(d.habitCaption,data.habits.length?(data.habits.length-data.habitDone)+" remaining":"No habits tracked");
     set(d.streak,data.streak+" "+(data.streak===1?"day":"days"));set(d.sessions,data.sessions+" focus "+(data.sessions===1?"session":"sessions")+" today");
     set(d.nextTitle,data.ongoing?"Scheduled now":"Next scheduled task");
-    set(d.nextTask,data.next?data.next.text:data.tasks.some(t=>!t.done)?"No upcoming timed task":"No pending tasks");
+    set(d.nextTask,data.next?data.next.text:data.tasks.some(t=>!t.done&&!t.notDone)?"No upcoming timed task":"No pending tasks");
     set(d.nextTime,data.next?displayTodoRange(data.next.time,data.next.endTime):"");
     set(d.plannedTime,"Planned task time: "+timeText(data.scheduledMinutes*60000));
     d.tasks.replaceChildren();d.taskEmpty.hidden=data.tasks.length>0;d.taskMore.hidden=data.tasks.length<=6;
     if(data.tasks.length>6)set(d.taskMore,"+"+(data.tasks.length-6)+" more in today's checklist");
     for(const t of data.tasks.slice(0,6)){
-      d.tasks.append(dashboardRow("todo:"+t.id,t.text,t.done,taskScheduleText(t),check=>{
+      const row=dashboardRow("todo:"+t.id,t.text,t.done,taskScheduleText(t),check=>{
         if(dayKey(new Date())!==data.today){renderDailyDashboard();return}
         const desired=check.checked;toggleTask(t.id,desired);
-        const current=state.todos.find(x=>x.id===t.id);if(!current||current.done!==desired){check.checked=!!current?.done;dashboardFeedback("Couldn't save this task. Check the To-dos page.")}else dashboardFeedback("");
-      }));
+        const current=state.todos.find(x=>x.id===t.id);if(!current||current.done!==desired){check.checked=!!current?.done;check.indeterminate=!!current?.notDone&&!current?.done;dashboardFeedback("Couldn't save this task. Check the To-dos page.")}else dashboardFeedback("");
+      });
+      if(t.notDone&&!t.done){row.querySelector("input").indeterminate=true;row.append(node("span","not-done-status","Not done"))}d.tasks.append(row);
     }
     d.habits.replaceChildren();d.habitEmpty.hidden=data.habits.length>0;d.habitMore.hidden=data.habits.length<=6;
     if(data.habits.length>6)set(d.habitMore,"+"+(data.habits.length-6)+" more in your habit tracker");
@@ -2307,6 +2359,22 @@
     }
   }
 
+  function notDoneRecords(data,keys,allTime=false){
+    const dates=new Set(keys);
+    return data.todoChanges.filter(c=>c.kind==="not-done"&&(allTime||dates.has(c.before.date))).sort((a,b)=>b.at-a.at);
+  }
+  function renderNotDoneHistory(keys){
+    const allTime=$("not-done-range").value==="all",logs=notDoneRecords(state,keys,allTime),list=$("not-done-task-list");
+    set($("not-done-count"),logs.length+(logs.length===1?" record":" records")+" · "+(allTime?"All time":"Selected planned dates"));
+    $("not-done-task-empty").hidden=logs.length>0;set($("not-done-task-empty"),allTime?"No tasks marked not done yet.":"No tasks marked not done in this period.");
+    const current=new Map(state.todos.map(t=>[t.id,t]));
+    list.replaceChildren(...logs.map(log=>{
+      const task=log.before,latest=current.get(task.id),status=!latest?"Archived":latest.done?"Completed later":latest.notDone?"Not done":"Reopened",row=node("li","task-audit-row");
+      const at=new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeStyle:"short"}).format(new Date(log.at));
+      row.append(node("strong","",task.text),node("span","task-audit-meta","Planned: "+task.date+(taskScheduleText(task)?" · "+taskScheduleText(task):"")+" · Recorded "+at),node("p","task-audit-reason","Reason: "+log.reason),node("span","not-done-status","Current status: "+status));return row;
+    }));
+  }
+  $("not-done-range").addEventListener("change",renderProgress);
   function renderEarlyEndHistory(keys){
     const logs=state.earlyEndHistory.filter(x=>keys.includes(dayKey(new Date(x.endedAt)))).sort((a,b)=>b.endedAt-a.endedAt),list=$("early-end-list"),summary=$("early-end-summary"),groups=new Map();
     set($("early-end-total"),logs.length+(logs.length===1?" session":" sessions"));$("early-end-empty").hidden=logs.length>0;list.replaceChildren();summary.replaceChildren();summary.hidden=logs.length===0;
@@ -2330,12 +2398,12 @@
     const all=state.sessionHistory.filter(loggedFocusSession);
     const pauses=state.pauseHistory.filter(x=>x&&Number.isFinite(x.startedAt)&&typeof x.reason==="string"&&!["break","long-break"].includes(x.phase));
     const now=new Date(),today=dayKey(now);
-    const stamp=[period,today,state.sessionHistory.length,state.sessionHistory.at(-1)?.id,state.pauseHistory.length,state.pauseHistory.at(-1)?.startedAt,state.earlyEndHistory.length,state.earlyEndHistory.at(-1)?.id].join("|");
-    if(progressStateRef===state&&progressTodosRef===state.todos&&stamp===progressStamp)return;
-    progressStateRef=state;progressTodosRef=state.todos;progressStamp=stamp;
+    const stamp=[period,today,$("not-done-range").value,state.sessionHistory.length,state.sessionHistory.at(-1)?.id,state.pauseHistory.length,state.pauseHistory.at(-1)?.startedAt,state.earlyEndHistory.length,state.earlyEndHistory.at(-1)?.id].join("|");
+    if(progressStateRef===state&&progressTodosRef===state.todos&&progressChangesRef===state.todoChanges&&stamp===progressStamp)return;
+    progressStateRef=state;progressTodosRef=state.todos;progressChangesRef=state.todoChanges;progressStamp=stamp;
     const days=Array.from({length:period},(_,i)=>daysAgo(period-1-i,now));
     const keys=days.map(dayKey),first=keys[0];
-    renderTodoProgress(keys);
+    renderTodoProgress(keys);renderNotDoneHistory(keys);
     const sessions=all.filter(s=>{const key=dayKey(new Date(s.endedAt));return key>=first&&key<=today});
     const selectedPauses=pauses.filter(p=>{const key=dayKey(new Date(p.startedAt));return key>=first&&key<=today});
     const totals=new Map(keys.map(k=>[k,0]));
@@ -3157,7 +3225,7 @@
     const enabled=localGet(key)==="on";set($("enable-reminders"),enabled?"Disable task reminders":"Enable task reminders");
     if(!enabled||reminderStamp===key+minute)return;reminderStamp=key+minute;
     if(reminderShown.size>300)reminderShown.clear();
-    for(const t of state.todos.filter(t=>!t.done&&t.date===dayKey(now)&&t.time===minute.slice(-5))){const id=key+":"+t.id+":"+minute;if(reminderShown.has(id))continue;reminderShown.add(id);try{if("Notification" in window&&Notification.permission==="granted"){if(navigator.serviceWorker?.controller)navigator.serviceWorker.ready.then(r=>r.showNotification("Torto · scheduled task",{body:t.text,tag:t.id,icon:"/torto-logo.png"})).catch(()=>{});else new Notification("Torto · scheduled task",{body:t.text,tag:t.id,icon:"/torto-logo.png"})}else roadFeedback("data-feedback","Task due: "+t.text)}catch{}}
+    for(const t of state.todos.filter(t=>!t.done&&!t.notDone&&t.date===dayKey(now)&&t.time===minute.slice(-5))){const id=key+":"+t.id+":"+minute;if(reminderShown.has(id))continue;reminderShown.add(id);try{if("Notification" in window&&Notification.permission==="granted"){if(navigator.serviceWorker?.controller)navigator.serviceWorker.ready.then(r=>r.showNotification("Torto · scheduled task",{body:t.text,tag:t.id,icon:"/torto-logo.png"})).catch(()=>{});else new Notification("Torto · scheduled task",{body:t.text,tag:t.id,icon:"/torto-logo.png"})}else roadFeedback("data-feedback","Task due: "+t.text)}catch{}}
   }
   function renderRoadmap(now){const today=dayKey(now);renderStudyTags();renderStudyPlan(today);renderReview();renderWeeklyGoal(today);checkReminders(now);$("export-backup").disabled=!accountUser;refreshChallenges()}
   function initializeRoadmap(){
