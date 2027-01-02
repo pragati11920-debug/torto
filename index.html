@@ -221,6 +221,8 @@
     .task-row{display:flex;gap:8px;align-items:stretch;margin-top:8px}
     .task-field{margin-top:0;flex:1;min-width:0}
     .task-row button{flex:none}
+    .focus-task-picker #focus-task-choice{flex:1 1 160px;max-width:min(100%,340px);text-overflow:ellipsis}
+    #focus-task-hint{font-size:12px;font-weight:700;margin:5px 0 10px}
     .session-task-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
     .session-task-actions button,.session-task-remove{min-height:38px}
     .session-task-count{font:700 11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#555;margin-left:auto}
@@ -842,6 +844,12 @@
           <div class="task-panel">
             <label class="task-label" for="session-task">What are you working on?</label>
             <div class="study-focus-category"><label for="focus-subject">Subject / project</label><select id="focus-subject"><option value="">Uncategorized</option></select><a href="#study">Manage ↗</a></div>
+            <div class="study-focus-category focus-task-picker">
+              <label for="focus-task-choice">Choose a task</label>
+              <select id="focus-task-choice" aria-describedby="focus-task-hint"><option value="">From checklist or recent sessions…</option></select>
+              <a href="#todos">To-dos ↗</a>
+            </div>
+            <p id="focus-task-hint" role="status" hidden></p>
             <div class="task-row"><input class="task-field" id="session-task" type="text" maxlength="200" placeholder="e.g. Revise DBMS unit 1" autocomplete="off"><button class="small-button session-task-remove" id="session-task-remove-first" type="button" aria-label="Remove task 1" hidden>Remove</button></div>
             <div id="session-task-extras"></div>
             <div class="session-task-actions"><button class="small-button" id="add-session-task" type="button">+ Add another task</button><button class="small-button" id="clear-task" type="button">Clear all</button><span id="session-task-count" class="session-task-count" role="status"></span></div>
@@ -1695,6 +1703,59 @@
   });
   ui.start.addEventListener("click",startPause);ui.reset.addEventListener("click",reset);ui.next.addEventListener("click",nextPhase);
   ui.phaseFocus.addEventListener("click",()=>selectPhase("focus"));ui.phaseBreak.addEventListener("click",()=>selectPhase("break"));ui.phaseLongBreak.addEventListener("click",()=>selectPhase("long-break"));ui.modeToggle.addEventListener("click",toggleMode);
+  const taskChoice=$("focus-task-choice"),taskHint=$("focus-task-hint");
+  let choiceCache=null;
+  const choiceKey=value=>value.trim().replace(/\s+/g," ").toLowerCase();
+  function focusTaskGroups(data,today){
+    const seen=new Set(),groups=[];
+    function addGroup(label,entries){
+      const options=[];
+      for(const entry of entries){
+        const value=entry.text.trim().slice(0,MAX_SESSION_TASK_LENGTH),key=choiceKey(value);
+        if(!key||seen.has(key))continue;
+        seen.add(key);options.push({value,label:value+(entry.detail?" · "+entry.detail:"")});
+      }
+      if(options.length)groups.push({label,options});
+    }
+    const todos=data.todos.slice().sort((a,b)=>a.date.localeCompare(b.date)||(a.time||"99").localeCompare(b.time||"99"));
+    const tasks=(label,filter,dated)=>addGroup(label,todos.filter(filter).map(t=>({text:t.text,detail:[dated?t.date:"",taskScheduleText(t)].filter(Boolean).join(" · ")})));
+    tasks("Today",t=>!t.done&&t.date===today,false);
+    tasks("Other open tasks",t=>!t.done&&t.date!==today,true);
+    const sessions=[...data.sessionHistory.filter(loggedFocusSession),...data.earlyEndHistory].sort((a,b)=>b.endedAt-a.endedAt);
+    addGroup("Recent focus tasks",sessions.flatMap(s=>sessionTaskLines(s.task).map(text=>({text}))));
+    tasks("Completed tasks",t=>t.done,true);
+    return groups;
+  }
+  function refreshTaskChoices(){
+    if(ui.focus.hidden)return;
+    const today=dayKey(new Date()),old=choiceCache;
+    if(old&&old.today===today&&old.todos===state.todos&&old.history===state.sessionHistory&&old.last===state.sessionHistory.at(-1)&&old.early===state.earlyEndHistory&&old.lastEarly===state.earlyEndHistory.at(-1)&&old.task===state.task)return;
+    choiceCache={today,todos:state.todos,history:state.sessionHistory,last:state.sessionHistory.at(-1),early:state.earlyEndHistory,lastEarly:state.earlyEndHistory.at(-1),task:state.task};
+    const selected=new Set(sessionTaskLines(state.task).map(choiceKey).filter(Boolean));
+    const groups=focusTaskGroups(state,today),full=sessionTaskText(state.task).split("\n").length>=MAX_SESSION_TASKS;
+    const placeholder=node("option","",full?"Five tasks selected":groups.length?"From checklist or recent sessions…":"No saved tasks yet");
+    placeholder.value="";taskChoice.replaceChildren(placeholder);
+    for(const group of groups){
+      const section=node("optgroup");section.label=group.label;
+      for(const item of group.options){
+        const used=selected.has(choiceKey(item.value)),option=node("option","",item.label+(used?" (selected)":""));
+        option.value=item.value;option.disabled=used;section.append(option);
+      }
+      taskChoice.append(section);
+    }
+    taskChoice.value="";taskChoice.disabled=full||!groups.length;
+    const hint=full?"Remove a task to choose another.":!groups.length?"Type a task below or add one in To-dos.":"";
+    set(taskHint,hint);taskHint.hidden=!hint;
+  }
+  taskChoice.addEventListener("change",()=>{
+    const value=taskChoice.value;taskChoice.value="";if(!value)return;
+    const lines=sessionTaskInputs().map(input=>input.value);
+    if(lines.some(line=>choiceKey(line)===choiceKey(value)))return;
+    let slot=lines.findIndex(line=>!line.trim());if(slot<0)slot=lines.length;
+    if(slot>=MAX_SESSION_TASKS)return;
+    lines[slot]=value;syncSessionTaskInputs(lines.join("\n"));saveSessionTaskDraft();refreshTaskChoices();
+    sessionTaskInputs()[slot].focus();
+  });
   function sessionTaskInputs(){return [ui.task,...$("session-task-extras").querySelectorAll("input")]}
   function updateSessionTaskControls(){
     const inputs=sessionTaskInputs(),n=inputs.filter(input=>input.value.trim()).length;
@@ -3125,7 +3186,7 @@
     if(reminderShown.size>300)reminderShown.clear();
     for(const t of state.todos.filter(t=>!t.done&&t.date===dayKey(now)&&t.time===minute.slice(-5))){const id=key+":"+t.id+":"+minute;if(reminderShown.has(id))continue;reminderShown.add(id);try{if("Notification" in window&&Notification.permission==="granted"){if(navigator.serviceWorker?.controller)navigator.serviceWorker.ready.then(r=>r.showNotification("Torto · scheduled task",{body:t.text,tag:t.id,icon:"/torto-logo.png"})).catch(()=>{});else new Notification("Torto · scheduled task",{body:t.text,tag:t.id,icon:"/torto-logo.png"})}else roadFeedback("data-feedback","Task due: "+t.text)}catch{}}
   }
-  function renderRoadmap(now){const today=dayKey(now);renderStudyTags();renderStudyPlan(today);renderReview();renderWeeklyGoal(today);checkReminders(now);$("export-backup").disabled=!accountUser;refreshChallenges()}
+  function renderRoadmap(now){const today=dayKey(now);renderStudyTags();refreshTaskChoices();renderStudyPlan(today);renderReview();renderWeeklyGoal(today);checkReminders(now);$("export-backup").disabled=!accountUser;refreshChallenges()}
   function initializeRoadmap(){
     $("subject-form").addEventListener("submit",e=>{e.preventDefault();const v=$("subject-name").value.trim();if(!v)return;if(state.studyTags.length>=40||state.studyTags.some(x=>x.toLowerCase()===v.toLowerCase()))return roadFeedback("study-feedback","Category exists or limit reached.");if(roadPatch({studyTags:[...state.studyTags,v]})){e.target.reset();roadFeedback("study-feedback","Category added.")}});
     $("focus-subject").addEventListener("change",e=>{if(!active()&&!state.tracking){state.focusTag=e.target.value;save();render()}});
