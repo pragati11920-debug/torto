@@ -496,6 +496,17 @@
     .todo-time-field{display:flex;flex-direction:column;gap:4px;flex:0 0 auto;min-width:0}
     .todo-time-field label{font-size:11px;font-weight:800;color:#444}
     .todo-time-hint{margin:0 0 10px;font-size:11px;color:#555}
+    .task-schedule{display:grid;gap:6px;min-width:0;flex:0 1 295px;align-self:end}
+    .task-schedule-options{display:flex;width:max-content;max-width:100%;border:1.5px solid var(--ink);background:var(--chrome)}
+    .task-schedule-options button,.todo-add .task-schedule-options button,.todo-task-fields .task-schedule-options button{border:0;min-width:0;min-height:28px;padding:5px 12px;font-family:inherit;font-size:11px;font-weight:800;background:transparent;color:var(--ink);align-self:stretch;cursor:pointer}
+    .task-schedule-options button+button{border-left:1.5px solid var(--ink)!important}.task-schedule-options button[aria-pressed="true"]{background:var(--ink);color:white}
+    .task-schedule-range{display:flex;align-items:end;gap:7px;min-width:0}.task-schedule-range>.todo-time-field,.task-schedule-range>.todo-range-part,.task-schedule-range>label{flex:1;min-width:0}
+    .task-schedule-range .todo-time-combo{width:100%}.task-schedule-minutes{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:800;color:#444}
+    .task-schedule-minutes input,.todo-add .task-schedule-minutes input{width:100%;max-width:100%;min-width:0;border:var(--line);background:white;padding:8px;font-size:15px;font-weight:700;border-radius:0;height:45px}
+    .todo-item.editing .task-schedule{flex:1 1 265px}.todo-item.editing .task-schedule-minutes input{height:36px}
+    .road-form .task-schedule{width:100%;flex:1 1 265px}.road-form .task-schedule-options button{font-size:11px}
+    @media(max-width:720px){.todo-add .task-schedule{flex:1 1 220px}.todo-item.editing .task-schedule{flex:auto;width:100%}.task-schedule-range .todo-clock-popup{max-width:calc(100vw - 60px)}}
+    @media(max-width:420px){.todo-add .task-schedule{flex-basis:100%}}
     .todo-time-combo{display:flex;position:relative;width:142px;min-width:0;align-items:stretch;border:var(--line);background:white}
     .todo-add .todo-time-combo .todo-time-input,.todo-task-fields .todo-time-combo .todo-time-input{border:0;width:100%;min-width:0;flex:1;padding:8px 6px;height:41px;box-shadow:none}
     .todo-task-fields .todo-time-combo{width:100%}
@@ -781,7 +792,7 @@
           <div class="daily-shell-lists">
             <section class="daily-shell-panel" aria-labelledby="dashboard-list-title">
               <div class="daily-shell-panel-head"><h2 id="dashboard-list-title">Today's to-dos</h2><a id="dashboard-todo-link" href="#todos">Open list ↗</a></div>
-              <div class="daily-shell-list-meta" id="dashboard-planned-time">Scheduled task time: 0m</div>
+              <div class="daily-shell-list-meta" id="dashboard-planned-time">Planned task time: 0m</div>
               <ul id="dashboard-todo-list" class="daily-shell-list"></ul><p id="dashboard-todo-empty" class="daily-shell-empty">No tasks planned for today. <a id="dashboard-add-task" href="#todos">Add a task ↗</a></p>
               <p id="dashboard-todo-more" class="daily-shell-more" hidden></p>
             </section>
@@ -850,7 +861,7 @@
             <button class="today-button" id="todo-today" type="button">Today</button>
           </div></div>
           <div class="daily-summary"><strong id="daily-date-label">Today's tasks</strong><span id="daily-count">0 of 0 complete</span><div id="daily-meter" class="daily-meter" role="progressbar" aria-label="Daily task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="daily-meter-fill" id="daily-fill"></div></div></div>
-          <p class="todo-time-hint">Start and end times are required. Type a time (e.g. 1pm) or use the clock icon.</p>
+          <p class="todo-time-hint">Choose Time for a start–end range (e.g. 130pm → 1:30 PM), or Minutes for a planned duration.</p>
           <form id="todo-form" class="todo-add"><label class="sr-only" for="todo-input">New task</label><input id="todo-input" maxlength="160" required placeholder="Add a task…" autocomplete="off"><div class="todo-time-field"><label for="todo-time">From</label><input class="todo-time-input" id="todo-time" required type="text" placeholder="1pm" maxlength="12" autocomplete="off"></div><div class="todo-time-field"><label for="todo-end-time">To</label><input class="todo-time-input" id="todo-end-time" required type="text" placeholder="2pm" maxlength="12" autocomplete="off"></div><button class="timer-control start" type="submit">+ Add</button></form>
           <p class="todo-error" id="todo-error" role="status" hidden></p>
           <div class="todo-list-window"><div class="todo-list-title"><span>Checklist</span><span id="todo-pending">0 remaining</span></div>
@@ -875,7 +886,7 @@
           <div class="weekly-overview">
             <div><span>Planned tasks</span><strong id="weekly-planned">0</strong></div>
             <div><span>Completed</span><strong id="weekly-completed">0</strong></div>
-            <div><span>Scheduled time</span><strong id="weekly-time">0m</strong></div>
+            <div><span>Planned time</span><strong id="weekly-time">0m</strong></div>
             <div class="weekly-overview-progress"><span id="weekly-percent">0% complete</span><div class="daily-meter" id="weekly-meter" role="progressbar" aria-label="Weekly task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="daily-meter-fill" id="weekly-fill"></div></div><small id="weekly-archive-count" hidden></small></div>
           </div>
           <section class="road-goal-strip" aria-label="Weekly focus goal"><div><strong id="weekly-focus-label">Focus this week</strong><span id="weekly-focus-status">0m · No goal set</span></div><div class="daily-meter" id="weekly-focus-meter" role="progressbar" aria-label="Weekly focus goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div class="daily-meter-fill" id="weekly-focus-fill"></div></div><a class="road-text-link" href="#focus-goals">Change weekly focus goal ↗</a></section>
@@ -1206,6 +1217,7 @@
   const fresh = () => ({version:1,profile:freshProfile(),dailyFocusGoalMinutes:0,weeklyFocusGoalMinutes:0,studyTags:[],focusTag:"",deadlines:[],recurringTasks:[],focusMinutes:25,breakMinutes:5,longBreakMinutes:15,longBreakAfter:4,cycleCount:0,mode:"pomodoro",task:"",pause:null,customReasons:[],pauseHistory:[],sessionHistory:[],earlyEndHistory:[],totalFocusMs:0,todos:[],todoChanges:[],habits:[],tracking:null,pomodoro:{phase:"focus",duration:1500000,remaining:1500000,deadline:null,status:"idle"},stopwatch:{elapsed:0,startedAt:null,status:"idle"}});
   const isNum = n => Number.isFinite(n) && n >= 0;
   const bounded = (n,min,max,fallback) => Number.isInteger(n) && n>=min && n<=max ? n : fallback;
+  const cleanTaskMinutes=value=>Number.isInteger(value)&&value>=1&&value<=1440?value:0;
   const cleanTodoTime=value=>typeof value==="string"&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)?value:"";
   function loggedFocusSession(x){return x&&Number.isFinite(x.activeMs)&&x.activeMs>0&&Number.isFinite(x.endedAt)&&(x.mode==="stopwatch"||(x.mode==="pomodoro"&&x.phase==="focus"))}
   function totalFocusFromHistory(history){return history.filter(loggedFocusSession).reduce((sum,x)=>sum+x.activeMs,0)}
@@ -1228,7 +1240,7 @@
   }
   function restoreTodoRecord(t){
     if(!t||typeof t.id!=="string"||typeof t.text!=="string"||!t.text.trim()||!habitValidDate(t.date))return null;
-    return {id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,time:cleanTodoTime(t.time),endTime:cleanTodoTime(t.endTime),done:t.done===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null};
+    return {id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,time:cleanTodoTime(t.time),endTime:cleanTodoTime(t.endTime),durationMinutes:cleanTaskMinutes(t.durationMinutes),done:t.done===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null};
   }
   function restoreTodoChanges(raw){
     if(!Array.isArray(raw))return [];
@@ -1263,7 +1275,7 @@
       d.studyTags=[...new Set((Array.isArray(s.studyTags)?s.studyTags:[]).filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim().slice(0,40)))].slice(0,40);
       d.focusTag=d.studyTags.includes(s.focusTag)?s.focusTag:"";
       d.deadlines=(Array.isArray(s.deadlines)?s.deadlines:[]).filter(x=>x&&typeof x.id==="string"&&typeof x.name==="string"&&x.name.trim()&&habitValidDate(x.date)).slice(0,50).map(x=>({id:x.id.slice(0,80),name:x.name.slice(0,100),date:x.date,kind:x.kind==="exam"?"exam":"deadline"}));
-      d.recurringTasks=(Array.isArray(s.recurringTasks)?s.recurringTasks:[]).filter(x=>x&&typeof x.id==="string"&&typeof x.text==="string"&&x.text.trim()&&habitValidDate(x.start)&&Array.isArray(x.days)&&x.days.some(n=>Number.isInteger(n)&&n>=0&&n<=6)).slice(0,30).map(x=>({id:x.id.slice(0,60),text:x.text.slice(0,160),start:x.start,days:[...new Set(x.days.filter(n=>Number.isInteger(n)&&n>=0&&n<=6))],time:cleanTodoTime(x.time),endTime:cleanTodoTime(x.endTime),enabled:x.enabled!==false}));
+      d.recurringTasks=(Array.isArray(s.recurringTasks)?s.recurringTasks:[]).filter(x=>x&&typeof x.id==="string"&&typeof x.text==="string"&&x.text.trim()&&habitValidDate(x.start)&&Array.isArray(x.days)&&x.days.some(n=>Number.isInteger(n)&&n>=0&&n<=6)).slice(0,30).map(x=>({id:x.id.slice(0,60),text:x.text.slice(0,160),start:x.start,days:[...new Set(x.days.filter(n=>Number.isInteger(n)&&n>=0&&n<=6))],time:cleanTodoTime(x.time),endTime:cleanTodoTime(x.endTime),durationMinutes:cleanTaskMinutes(x.durationMinutes),enabled:x.enabled!==false}));
       d.focusMinutes=bounded(s.focusMinutes,1,180,25);d.breakMinutes=bounded(s.breakMinutes,1,60,5);d.longBreakMinutes=bounded(s.longBreakMinutes,1,180,15);d.longBreakAfter=bounded(s.longBreakAfter,1,20,4);d.cycleCount=bounded(s.cycleCount,0,100000,0);
       d.mode=s.mode==="stopwatch"?"stopwatch":"pomodoro";d.task=sessionTaskLines(s.task).join("\n");
       const p=s.pomodoro;
@@ -1282,7 +1294,7 @@
       d.earlyEndHistory=restoreEarlyEnds(s.earlyEndHistory);
       d.totalFocusMs=Math.max(isNum(s.totalFocusMs)?s.totalFocusMs:0,totalFocusFromHistory(d.sessionHistory));
       d.profile=restoreProfile(s.profile,d.sessionHistory);
-      d.todos=Array.isArray(s.todos)?s.todos.filter(t=>t&&typeof t.id==="string"&&typeof t.text==="string"&&t.text.trim()&&typeof t.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t=>({id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,time:cleanTodoTime(t.time),endTime:cleanTodoTime(t.endTime),done:t.done===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null})):[];
+      d.todos=Array.isArray(s.todos)?s.todos.filter(t=>t&&typeof t.id==="string"&&typeof t.text==="string"&&t.text.trim()&&typeof t.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t=>({id:t.id.slice(0,100),text:t.text.slice(0,160),date:t.date,time:cleanTodoTime(t.time),endTime:cleanTodoTime(t.endTime),durationMinutes:cleanTaskMinutes(t.durationMinutes),done:t.done===true,createdAt:isNum(t.createdAt)?t.createdAt:0,completedAt:isNum(t.completedAt)?t.completedAt:null})):[];
       d.todoChanges=restoreTodoChanges(s.todoChanges);
       d.habits=restoreHabits(s.habits);
       if(s.tracking&&typeof s.tracking.id==="string"&&isNum(s.tracking.startedAt)&&["pomodoro","stopwatch"].includes(s.tracking.mode)){d.tracking={id:s.tracking.id.slice(0,80),mode:s.tracking.mode,phase:["focus","break","long-break"].includes(s.tracking.phase)?s.tracking.phase:"focus",task:sessionTaskText(s.tracking.task),tag:typeof s.tracking.tag==="string"?s.tracking.tag.slice(0,40):"",startedAt:s.tracking.startedAt}}
@@ -1748,7 +1760,7 @@
       const placeholder=node("option","","Select a task…");placeholder.value="";
       todoManageUi.select.replaceChildren(placeholder);
       for(const task of list){
-        const option=node("option","",task.text+(task.time||task.endTime?" · "+displayTodoRange(task.time,task.endTime):"")+(task.done?" · Completed":""));
+        const option=node("option","",task.text+(taskScheduleText(task)?" · "+taskScheduleText(task):"")+(task.done?" · Completed":""));
         option.value=task.id;todoManageUi.select.append(option);
       }
       todoManageUi.select.value=todoManageId;
@@ -1794,15 +1806,20 @@
   function displayTodoTime(value){
     const time=cleanTodoTime(value);if(!time)return "";
     const [hours,minutes]=time.split(":").map(Number);
-    return (hours%12||12)+(minutes?":"+String(minutes).padStart(2,"0"):"")+(hours<12?" AM":" PM");
+    return (hours%12||12)+":"+String(minutes).padStart(2,"0")+(hours<12?" AM":" PM");
   }
   function displayTodoRange(start,end){
     const a=displayTodoTime(start),b=displayTodoTime(end);
     return a?a+" – "+(b||"…"):b?"… – "+b:"Set time";
   }
+  function taskScheduleText(task){
+    const minutes=cleanTaskMinutes(task.durationMinutes);
+    return minutes?minutes+" min":task.time||task.endTime?displayTodoRange(task.time,task.endTime):"";
+  }
   let activeTodoPicker=null;
   function parseTypedTodoTime(value){
-    const raw=String(value||"").trim().toLowerCase().replace(/\s+/g,"").replace(/\./g,"");
+    let raw=String(value||"").trim().toLowerCase().replace(/\s+/g,"").replace(/\./g,"");
+    raw=raw.replace(/^(\d{1,2})(\d{2})(am|pm)?$/,"$1:$2$3");
     if(!raw)return "";
     let m=raw.match(/^(\d{1,2})(?::([0-5]\d))?(am|pm)$/);
     if(m){let hour=Number(m[1]);if(hour<1||hour>12)return null;hour=hour%12+(m[3]==="pm"?12:0);return String(hour).padStart(2,"0")+":"+(m[2]||"00")}
@@ -1811,13 +1828,32 @@
     return null;
   }
   function todoInputTime(input){return parseTypedTodoTime(input.value)}
+  function maskTodoTime(value){
+    const raw=String(value||"").toUpperCase().replace(/[^0-9:APM]/g,"");
+    const suffixMatch=raw.match(/[AP]M?/);const suffix=suffixMatch?suffixMatch[0]:"";
+    let numeric=raw.replace(/[APM]/g,""),digits=numeric.replace(/:/g,"").slice(0,4);
+    if(!digits)return "";
+    let number=digits;
+    const colon=numeric.indexOf(":");
+    if(colon>0&&colon<=2&&numeric.slice(colon+1).replace(/:/g,"").length<=2){number=digits.slice(0,colon)+":"+digits.slice(colon)}
+    else if(digits.length>=3){number=digits.slice(0,-2)+":"+digits.slice(-2)}
+    return number+(suffix?" "+suffix:"");
+  }
+  function bindTodoTimeMask(input){
+    input.addEventListener("beforeinput",e=>{if(e.inputType==="insertText"&&e.data&&/[^0-9: aApPmM]/.test(e.data))e.preventDefault()});
+    input.addEventListener("input",()=>{
+      const before=input.value,pos=input.selectionStart,masked=maskTodoTime(before);
+      if(masked!==before){input.value=masked;if(pos!==null&&pos<before.length){const next=Math.max(0,Math.min(masked.length,pos+masked.length-before.length));input.setSelectionRange(next,next)}}
+    });
+    input.addEventListener("blur",()=>{const parsed=todoInputTime(input);if(parsed)input.value=displayTodoTime(parsed)});
+  }
   function closeTodoPicker(returnFocus=false){
     if(!activeTodoPicker)return;const picker=activeTodoPicker;activeTodoPicker=null;
     picker.popup.hidden=true;picker.button.setAttribute("aria-expanded","false");if(returnFocus)picker.button.focus();
   }
   function todoTimeCombo(input,value,accessibleName){
     input.type="text";input.required=true;input.maxLength=12;input.autocomplete="off";if(!input.placeholder)input.placeholder="e.g. 1pm";
-    input.value=displayTodoTime(value);
+    input.value=displayTodoTime(value);bindTodoTimeMask(input);
     const wrap=node("div","todo-time-combo"),button=node("button","todo-time-picker-toggle","◷");button.type="button";button.title="Choose "+accessibleName;button.setAttribute("aria-label","Choose "+accessibleName);button.setAttribute("aria-expanded","false");button.setAttribute("aria-haspopup","dialog");
     const popup=node("div","todo-clock-popup");popup.hidden=true;popup.setAttribute("role","dialog");popup.setAttribute("aria-label","Pick "+accessibleName);
     const selects=node("div","todo-clock-selects"),hour=node("select"),minute=node("select"),period=node("select");
@@ -1841,18 +1877,49 @@
     apply.addEventListener("click",()=>{const h=Number(hour.value)%12+(period.value==="PM"?12:0),v=String(h).padStart(2,"0")+":"+minute.value;input.value=displayTodoTime(v);input.dispatchEvent(new Event("input",{bubbles:true}));closeTodoPicker();input.focus()});
     return wrap;
   }
+  function taskScheduleControl(start,end,fromField,toField,initial={},label="task"){
+    const container=node("div","task-schedule"),options=node("div","task-schedule-options"),timeButton=node("button","","Time"),minutesButton=node("button","","Minutes");
+    timeButton.type=minutesButton.type="button";options.setAttribute("role","group");options.setAttribute("aria-label","Plan "+label+" by");options.append(timeButton,minutesButton);
+    const range=node("div","task-schedule-range"),minutesLabel=node("label","task-schedule-minutes","Minutes"),minutes=node("input");
+    minutes.type="text";minutes.inputMode="numeric";minutes.maxLength=4;minutes.placeholder="e.g. 45";minutes.setAttribute("aria-label",label+" planned minutes");
+    minutes.value=cleanTaskMinutes(initial.durationMinutes)?String(initial.durationMinutes):"";
+    minutes.addEventListener("beforeinput",e=>{if(e.inputType==="insertText"&&e.data&&/[^0-9]/.test(e.data))e.preventDefault()});
+    minutes.addEventListener("input",()=>{minutes.value=minutes.value.replace(/\D/g,"").slice(0,4)});
+    minutesLabel.append(minutes);
+    const parent=fromField.parentNode;if(parent)parent.insertBefore(container,fromField);
+    range.append(fromField,toField);container.append(options,range,minutesLabel);
+    let mode="time";
+    function choose(next){
+      mode=next;closeTodoPicker();const duration=mode==="minutes";
+      timeButton.setAttribute("aria-pressed",String(!duration));minutesButton.setAttribute("aria-pressed",String(duration));
+      range.hidden=duration;minutesLabel.hidden=!duration;start.disabled=end.disabled=duration;start.required=end.required=!duration;minutes.disabled=!duration;minutes.required=duration;
+      container.dispatchEvent(new Event("schedulechange",{bubbles:true}));
+    }
+    timeButton.addEventListener("click",()=>choose("time"));minutesButton.addEventListener("click",()=>{choose("minutes");minutes.focus()});
+    choose(cleanTaskMinutes(initial.durationMinutes)?"minutes":"time");
+    return {container,minutes,read(report=todoError){
+      if(mode==="minutes"){
+        const value=Number(minutes.value);if(!/^\d+$/.test(minutes.value)||!cleanTaskMinutes(value)){report("Enter a whole number of minutes from 1 to 1440.");return null}
+        return {time:"",endTime:"",durationMinutes:value};
+      }
+      const time=todoInputTime(start),endTime=todoInputTime(end);
+      return validTodoRange(time,endTime,report)?{time,endTime,durationMinutes:0}:null;
+    },clear(){start.value=end.value=minutes.value="";closeTodoPicker()}};
+  }
+  const todoStartField=todoUi.time.parentNode,todoEndField=todoUi.endTime.parentNode;
   todoTimeCombo(todoUi.time,"","start time");todoTimeCombo(todoUi.endTime,"","end time");
+  const todoSchedule=taskScheduleControl(todoUi.time,todoUi.endTime,todoStartField,todoEndField,{},"task");
   document.addEventListener("pointerdown",e=>{if(activeTodoPicker&&!activeTodoPicker.wrap.contains(e.target))closeTodoPicker()});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&activeTodoPicker){e.preventDefault();closeTodoPicker(true)}});
   function validTodoRange(start,end,report=todoError){
-    if(start===null||end===null){report("Enter a valid time, e.g. 1pm or 13:30.");return false}
+    if(start===null||end===null){report("Enter a valid time, e.g. 1:30 PM.");return false}
     if(!start||!end){report("Both start and end times are required.");return false}
     if(end<=start){report("End time must be later than the start time.");return false}
     return true;
   }
   const taskChangeUi={dialog:$("task-change-dialog"),form:$("task-change-form"),heading:$("task-change-heading"),intro:$("task-change-intro"),before:$("task-change-before"),afterRow:$("task-change-after-row"),after:$("task-change-after"),reason:$("task-change-reason"),count:$("task-change-count"),ack:$("task-change-ack"),ackText:$("task-change-ack-text"),submit:$("task-change-submit"),error:$("task-change-error")};
   let pendingTaskChange=null;
-  function taskSnapshotText(t){return t.text+" · "+(t.time||t.endTime?displayTodoRange(t.time,t.endTime):"Unscheduled")+" · "+t.date}
+  function taskSnapshotText(t){return t.text+" · "+(taskScheduleText(t)||"Unscheduled")+" · "+t.date}
   function taskChangeReasonValid(value){return typeof value==="string"&&value.trim().length>=12&&value.trim().length<=400}
   function taskChangeError(message){set(taskChangeUi.error,message);taskChangeUi.error.hidden=!message}
   function updateTaskChangeControls(){const length=taskChangeUi.reason.value.trim().length;set(taskChangeUi.count,length+(length<12?" / 12 minimum":" / 400"));taskChangeUi.submit.disabled=!pendingTaskChange||!taskChangeReasonValid(taskChangeUi.reason.value)||!taskChangeUi.ack.checked}
@@ -1907,33 +1974,32 @@
         const input=node("input","todo-edit");input.value=task.text;input.maxLength=160;input.setAttribute("aria-label","Edit task");
         const time=node("input","todo-time-input");time.setAttribute("aria-label","Edit task start time");
         const end=node("input","todo-time-input");end.setAttribute("aria-label","Edit task end time");
-        const fromLabel=node("div","todo-range-part"),toLabel=node("div","todo-range-part"),range=node("div","todo-range-edit");fromLabel.append(node("span","","From"),todoTimeCombo(time,task.time,"task start time"));toLabel.append(node("span","","To"),todoTimeCombo(end,task.endTime,"task end time"));range.append(fromLabel,toLabel);
+        const fromLabel=node("div","todo-range-part"),toLabel=node("div","todo-range-part"),range=node("div","todo-range-edit");fromLabel.append(node("span","","From"),todoTimeCombo(time,task.time,"task start time"));toLabel.append(node("span","","To"),todoTimeCombo(end,task.endTime,"task end time"));range.append(fromLabel,toLabel);const editSchedule=taskScheduleControl(time,end,fromLabel,toLabel,task,"Edit task");
         const saveButton=node("button","todo-action","Review");saveButton.type="button";const cancel=node("button","todo-action","Cancel");cancel.type="button";
         const feedback=node("p","todo-edit-feedback");feedback.hidden=true;feedback.setAttribute("role","alert");feedback.tabIndex=-1;
         const report=message=>{set(feedback,message);feedback.hidden=!message;if(message)feedback.focus()};
         const finish=()=>{
           closeTodoPicker();todoError("");report("");
           const value=input.value.trim();if(!value){report("Enter a task description before reviewing.");return}
-          const startValue=todoInputTime(time),endValue=todoInputTime(end);
-          if(!validTodoRange(startValue,endValue,report))return;
+          const schedule=editSchedule.read(report);if(!schedule)return;
           const current=state.todos.find(t=>t.id===task.id);
           if(!current||JSON.stringify(current)!==JSON.stringify(task)){report("This task changed while you were editing. Cancel and reopen it to review the latest version.");return}
-          const after={...current,text:value,time:startValue,endTime:endValue};
-          if(after.text===current.text&&after.time===current.time&&after.endTime===current.endTime){report("Nothing has changed yet. Change the task name or time, then select Review.");return}
+          const after={...current,text:value,...schedule};
+          if(after.text===current.text&&after.time===current.time&&after.endTime===current.endTime&&cleanTaskMinutes(after.durationMinutes)===cleanTaskMinutes(current.durationMinutes)){report("Nothing has changed yet. Change the task name, time or minutes, then select Review.");return}
           try{reviewTaskChange("edit",current,after)}catch(error){console.error("Task review could not open",error);report("Could not open the review. Try again or refresh the page. Your task has not been changed.")}
         };
         saveButton.addEventListener("click",finish);cancel.addEventListener("click",()=>{editingId=null;todoError("");renderTodos()});
-        for(const field of [input,time,end])field.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();finish()}else if(e.key==="Escape"){editingId=null;todoError("");renderTodos()}});
-        for(const field of [input,time,end])field.addEventListener("input",()=>{if(!feedback.hidden)report("")});
-        fields.append(input,range,feedback);row.append(saveButton,cancel);
+        for(const field of [input,time,end,editSchedule.minutes])field.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();finish()}else if(e.key==="Escape"){editingId=null;todoError("");renderTodos()}});
+        for(const field of [input,time,end,editSchedule.minutes])field.addEventListener("input",()=>{if(!feedback.hidden)report("")});
+        editSchedule.container.addEventListener("schedulechange",()=>report(""));fields.append(input,editSchedule.container,feedback);row.append(saveButton,cancel);
       }else{
         const text=node("span","todo-text",task.text);fields.append(text);
-        if(task.time||task.endTime)fields.append(node("span","todo-time-badge",displayTodoRange(task.time,task.endTime)));
+        if(taskScheduleText(task))fields.append(node("span","todo-time-badge",taskScheduleText(task)));
       }
       todoUi.list.append(row);
     }
   }
-  todoUi.form.addEventListener("submit",e=>{e.preventDefault();const text=todoUi.input.value.trim();if(!text){todoError("Enter a task first.");return}const startValue=todoInputTime(todoUi.time),endValue=todoInputTime(todoUi.endTime);if(!validTodoRange(startValue,endValue))return;const id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);if(setTodos([...state.todos,{id,text:text.slice(0,160),date:selectedDate,time:startValue,endTime:endValue,done:false,createdAt:Date.now(),completedAt:null}])){todoUi.input.value="";todoUi.time.value="";todoUi.endTime.value="";closeTodoPicker();todoUi.input.focus()}});
+  todoUi.form.addEventListener("submit",e=>{e.preventDefault();const text=todoUi.input.value.trim();if(!text){todoError("Enter a task first.");return}const schedule=todoSchedule.read();if(!schedule)return;const id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);if(setTodos([...state.todos,{id,text:text.slice(0,160),date:selectedDate,...schedule,done:false,createdAt:Date.now(),completedAt:null}])){todoUi.input.value="";todoSchedule.clear();todoUi.input.focus()}});
   todoUi.date.addEventListener("change",()=>chooseTodoDate(todoUi.date.value));
   todoUi.prev.addEventListener("click",()=>shiftTodoDate(-1));todoUi.next.addEventListener("click",()=>shiftTodoDate(1));todoUi.today.addEventListener("click",()=>chooseTodoDate(dayKey(new Date())));
   const habitUi={view:$("habit-view"),nav:$("habit-nav"),form:$("habit-form"),name:$("habit-name"),start:$("habit-start"),startLabel:$("habit-start-label"),submit:$("habit-submit"),new:$("habit-new"),message:$("habit-message"),empty:$("habit-empty"),dashboard:$("habit-dashboard"),cards:$("habit-cards"),month:$("habit-month"),prev:$("habit-prev"),next:$("habit-next"),table:$("habit-table"),milestones:$("habit-milestones"),heat:$("habit-heatmap"),heatTotal:$("habit-heat-total")};
@@ -2051,6 +2117,7 @@
     if(preferredDate&&plannerWeekDays(start).some(d=>dayKey(d)===preferredDate))weeklyUi.date.value=preferredDate;
   }
   function plannerDuration(task){
+    const duration=cleanTaskMinutes(task.durationMinutes);if(duration)return duration*60000;
     if(!task.time||!task.endTime||task.endTime<=task.time)return 0;
     const mins=v=>{const [h,m]=v.split(":").map(Number);return h*60+m};
     return Math.max(0,mins(task.endTime)-mins(task.time))*60000;
@@ -2095,7 +2162,7 @@
         const row=node("li","weekly-task-row"+(task.done?" done":"")),label=node("label"),check=node("input"),text=node("span");
         check.type="checkbox";check.checked=task.done;check.dataset.weeklyTaskId=task.id;
         text.append(node("strong","",task.text));
-        if(task.time||task.endTime)text.append(node("small","",displayTodoRange(task.time,task.endTime)));
+        if(taskScheduleText(task))text.append(node("small","",taskScheduleText(task)));
         label.append(check,text);row.append(label);list.append(row);
         check.addEventListener("change",()=>{
           const desired=check.checked,current=state.todos.find(t=>t.id===task.id);
@@ -2114,19 +2181,21 @@
     }
     if(focused)[...w.days.querySelectorAll("[data-weekly-task-id]")].find(el=>el.dataset.weeklyTaskId===focused)?.focus({preventScroll:true});
   }
+  const weeklyStartField=weeklyUi.start.parentNode,weeklyEndField=weeklyUi.end.parentNode;
   todoTimeCombo(weeklyUi.start,"","weekly task start time");todoTimeCombo(weeklyUi.end,"","weekly task end time");
+  const weeklySchedule=taskScheduleControl(weeklyUi.start,weeklyUi.end,weeklyStartField,weeklyEndField,{},"Weekly task");
   weeklyUi.prev.addEventListener("click",()=>choosePlannerWeek(weekShift(weeklyStart,-1)));
   weeklyUi.next.addEventListener("click",()=>choosePlannerWeek(weekShift(weeklyStart,1)));
   weeklyUi.today.addEventListener("click",()=>{const now=new Date();choosePlannerWeek(dayKey(mondayOf(now)),dayKey(now))});
   weeklyUi.form.addEventListener("submit",e=>{
-    e.preventDefault();const w=weeklyUi,date=w.date.value,text=w.task.value.trim(),start=todoInputTime(w.start),end=todoInputTime(w.end);
+    e.preventDefault();const w=weeklyUi,date=w.date.value,text=w.task.value.trim();
     if(!validDay(date)||!plannerWeekDays(weeklyStart).some(d=>dayKey(d)===date)){weeklyFeedback("Select a day within this week.");return}
     if(!text){weeklyFeedback("Enter a task first.");return}
-    if(!validTodoRange(start,end,weeklyFeedback))return;
+    const schedule=weeklySchedule.read(weeklyFeedback);if(!schedule)return;
     const id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);
-    const task={id,text:text.slice(0,160),date,time:start,endTime:end,done:false,createdAt:Date.now(),completedAt:null};
+    const task={id,text:text.slice(0,160),date,...schedule,done:false,createdAt:Date.now(),completedAt:null};
     if(setTodos([...state.todos,task])){
-      w.task.value="";w.start.value="";w.end.value="";closeTodoPicker();weeklyFeedback("Task added to "+new Intl.DateTimeFormat(undefined,{weekday:"long",month:"short",day:"numeric"}).format(dateFromKey(date))+".");w.task.focus();
+      w.task.value="";weeklySchedule.clear();weeklyFeedback("Task added to "+new Intl.DateTimeFormat(undefined,{weekday:"long",month:"short",day:"numeric"}).format(dateFromKey(date))+".");w.task.focus();
     }else weeklyFeedback("Saved history is full. Your existing tasks have been kept.");
   });
   const editedHistoryUi={dialog:$("edited-history-dialog"),open:$("edited-history-open"),close:$("edited-history-close"),scroll:$("edited-history-scroll"),latest:$("edited-history-latest"),total:$("edited-history-total")};
@@ -2150,7 +2219,7 @@
         const row=node("li","task-audit-row"),task=c.kind==="edit"?c.after:c.before;
         row.append(node("strong","",task.text));if(c.kind==="edit")row.append(node("span","task-audit-before",taskSnapshotText(c.before)));
         const at=new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeStyle:"short"}).format(new Date(c.at));
-        row.append(node("span","task-audit-meta","Planned: "+task.date+(task.time||task.endTime?" · "+displayTodoRange(task.time,task.endTime):"")+" · "+(c.kind==="delete"?(task.done?"Completed":"Incomplete")+" · Archived ":"Edited ")+at),
+        row.append(node("span","task-audit-meta","Planned: "+task.date+(taskScheduleText(task)?" · "+taskScheduleText(task):"")+" · "+(c.kind==="delete"?(task.done?"Completed":"Incomplete")+" · Archived ":"Edited ")+at),
         node("p","task-audit-reason","Reason: "+c.reason));list.append(row);
       }
     }
@@ -2166,7 +2235,7 @@
     while(studied.has(dayKey(daysAgo(offset+streak,now))))streak++;
     const planned=tasksForProgress(s.todos,s.todoChanges).filter(t=>t.date===today),done=planned.filter(t=>t.done).length;
     const tasks=s.todos.filter(t=>t.date===today).sort((a,b)=>(a.time||"99:99").localeCompare(b.time||"99:99")||(a.createdAt||0)-(b.createdAt||0));
-    const scheduledMinutes=tasks.reduce((sum,t)=>sum+(t.time&&t.endTime&&t.endTime>t.time?dashboardTimeMinutes(t.endTime)-dashboardTimeMinutes(t.time):0),0);
+    const scheduledMinutes=tasks.reduce((sum,t)=>sum+plannerDuration(t)/60000,0);
     const ongoing=tasks.find(t=>!t.done&&t.time&&t.endTime&&t.time<=clock&&t.endTime>clock);
     const next=ongoing||tasks.find(t=>!t.done&&t.time&&t.time>=clock)||null;
     const habits=s.habits.filter(h=>h.start<=today),habitDone=habits.filter(h=>h.checks.includes(today)).length;
@@ -2202,11 +2271,11 @@
     set(d.nextTitle,data.ongoing?"Scheduled now":"Next scheduled task");
     set(d.nextTask,data.next?data.next.text:data.tasks.some(t=>!t.done)?"No upcoming timed task":"No pending tasks");
     set(d.nextTime,data.next?displayTodoRange(data.next.time,data.next.endTime):"");
-    set(d.plannedTime,"Scheduled task time: "+timeText(data.scheduledMinutes*60000));
+    set(d.plannedTime,"Planned task time: "+timeText(data.scheduledMinutes*60000));
     d.tasks.replaceChildren();d.taskEmpty.hidden=data.tasks.length>0;d.taskMore.hidden=data.tasks.length<=6;
     if(data.tasks.length>6)set(d.taskMore,"+"+(data.tasks.length-6)+" more in today's checklist");
     for(const t of data.tasks.slice(0,6)){
-      d.tasks.append(dashboardRow("todo:"+t.id,t.text,t.done,t.time||t.endTime?displayTodoRange(t.time,t.endTime):"",check=>{
+      d.tasks.append(dashboardRow("todo:"+t.id,t.text,t.done,taskScheduleText(t),check=>{
         if(dayKey(new Date())!==data.today){renderDailyDashboard();return}
         const desired=check.checked;toggleTask(t.id,desired);
         const current=state.todos.find(x=>x.id===t.id);if(!current||current.done!==desired){check.checked=!!current?.done;dashboardFeedback("Couldn't save this task. Check the To-dos page.")}else dashboardFeedback("");
@@ -2567,7 +2636,7 @@
     if(Array.isArray(data.todos)){
       shown++;const body=friendsPanel("Today's to-dos",String(data.date||"")),done=data.todos.filter(t=>t.done===true).length;body.append(node("p","",done+" of "+data.todos.length+" complete"));
       if(!data.todos.length)body.append(node("p","","No tasks planned today."));
-      for(const t of data.todos){const row=node("div","friends-task-row"),check=node("span","friends-task-check"+(t.done?" done":""),t.done?"✓":"");check.setAttribute("aria-label",t.done?"Complete":"Incomplete");row.append(check,node("strong","",t.text||"Task"));if(t.from||t.to)row.append(node("small","",displayTodoRange(t.from,t.to)));body.append(row)}
+      for(const t of data.todos){const row=node("div","friends-task-row"),check=node("span","friends-task-check"+(t.done?" done":""),t.done?"✓":"");check.setAttribute("aria-label",t.done?"Complete":"Incomplete");row.append(check,node("strong","",t.text||"Task"));const schedule=taskScheduleText({time:t.from,endTime:t.to,durationMinutes:t.durationMinutes});if(schedule)row.append(node("small","",schedule));body.append(row)}
     }
     const hasHabitDetails=Array.isArray(data.habitDetails),hasHabitChart=!!data.habits;
     if(hasHabitDetails||hasHabitChart){
@@ -2981,7 +3050,7 @@
     for(const key of dates)for(const rule of state.recurringTasks){
       const id="rec-"+rule.id+"-"+key;
       if(!rule.enabled||key<rule.start||!rule.days.includes(dateFromKey(key).getDay())||existing.has(id))continue;
-      existing.add(id);added.push({id,text:rule.text,date:key,time:rule.time,endTime:rule.endTime,done:false,createdAt:Date.now(),completedAt:null});
+      existing.add(id);added.push({id,text:rule.text,date:key,time:rule.time,endTime:rule.endTime,durationMinutes:cleanTaskMinutes(rule.durationMinutes),done:false,createdAt:Date.now(),completedAt:null});
     }
     if(added.length&&fitsTodoStorage([...state.todos,...added])){state.todos=[...state.todos,...added];save()}
     recurrenceCache={state,rules:state.recurringTasks,todos:state.todos,changes:state.todoChanges,stamp};
@@ -2996,7 +3065,7 @@
     $("subject-empty").hidden=!!state.studyTags.length;
     $("deadline-list").replaceChildren(...[...state.deadlines].sort((a,b)=>a.date.localeCompare(b.date)).map(d=>{const n=roadDiff(d.date,today);return roadItem(d.name,(d.kind==="exam"?"Exam":"Deadline")+" · "+d.date+" · "+(n<0?Math.abs(n)+" days ago":n===0?"Today":n+" days left"),roadButton("Remove",()=>{if(confirm("Remove this countdown?"))roadPatch({deadlines:state.deadlines.filter(x=>x.id!==d.id)})}))}));
     $("deadline-empty").hidden=!!state.deadlines.length;
-    $("recurrence-list").replaceChildren(...state.recurringTasks.map(r=>{const detail=r.days.map(i=>["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][i]).join(", ")+(r.time?" · "+displayTodoRange(r.time,r.endTime):"")+" · "+(r.enabled?"On":"Paused");const buttons=node("div","road-inline");buttons.append(roadButton(r.enabled?"Pause":"Resume",()=>roadPatch({recurringTasks:state.recurringTasks.map(x=>x.id===r.id?{...x,enabled:!x.enabled}:x)})),roadButton("Remove rule",()=>{if(confirm("Remove this repeat rule? Already created tasks will stay."))roadPatch({recurringTasks:state.recurringTasks.filter(x=>x.id!==r.id)})}));return roadItem(r.text,detail,buttons)}));
+    $("recurrence-list").replaceChildren(...state.recurringTasks.map(r=>{const detail=r.days.map(i=>["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][i]).join(", ")+(taskScheduleText(r)?" · "+taskScheduleText(r):"")+" · "+(r.enabled?"On":"Paused");const buttons=node("div","road-inline");buttons.append(roadButton(r.enabled?"Pause":"Resume",()=>roadPatch({recurringTasks:state.recurringTasks.map(x=>x.id===r.id?{...x,enabled:!x.enabled}:x)})),roadButton("Remove rule",()=>{if(confirm("Remove this repeat rule? Already created tasks will stay."))roadPatch({recurringTasks:state.recurringTasks.filter(x=>x.id!==r.id)})}));return roadItem(r.text,detail,buttons)}));
     $("recurrence-empty").hidden=!!state.recurringTasks.length;
   }
   function renderStudyTags(){
@@ -3061,8 +3130,10 @@
     $("subject-form").addEventListener("submit",e=>{e.preventDefault();const v=$("subject-name").value.trim();if(!v)return;if(state.studyTags.length>=40||state.studyTags.some(x=>x.toLowerCase()===v.toLowerCase()))return roadFeedback("study-feedback","Category exists or limit reached.");if(roadPatch({studyTags:[...state.studyTags,v]})){e.target.reset();roadFeedback("study-feedback","Category added.")}});
     $("focus-subject").addEventListener("change",e=>{if(!active()&&!state.tracking){state.focusTag=e.target.value;save();render()}});
     $("deadline-form").addEventListener("submit",e=>{e.preventDefault();const name=$("deadline-name").value.trim(),date=$("deadline-date").value;if(!name||!habitValidDate(date)||state.deadlines.length>=50)return;if(roadPatch({deadlines:[...state.deadlines,{id:roadId(),name,date,kind:$("deadline-kind").value}]})){e.target.reset();roadFeedback("study-feedback","Countdown added.")}});
-    todoTimeCombo($("recurrence-from"),"","repeat start time");todoTimeCombo($("recurrence-to"),"","repeat end time");
-    $("recurrence-form").addEventListener("submit",e=>{e.preventDefault();const name=$("recurrence-name").value.trim(),days=[...e.target.querySelectorAll('[name="rec-day"]:checked')].map(x=>Number(x.value)),time=todoInputTime($("recurrence-from")),endTime=todoInputTime($("recurrence-to"));if(!name||!days.length||state.recurringTasks.length>=30)return roadFeedback("study-feedback","Choose repeat days and a task (maximum 30 rules).");if(!validTodoRange(time,endTime,m=>roadFeedback("study-feedback",m)))return;if(roadPatch({recurringTasks:[...state.recurringTasks,{id:roadId(),text:name,days,time,endTime,start:dayKey(new Date()),enabled:true}]})){e.target.reset();roadFeedback("study-feedback","Repeat rule added. Tasks appear in your planner.")}});
+    const recStart=$("recurrence-from"),recEnd=$("recurrence-to"),recStartField=recStart.parentNode,recEndField=recEnd.parentNode;
+    todoTimeCombo(recStart,"","repeat start time");todoTimeCombo(recEnd,"","repeat end time");
+    const repeatSchedule=taskScheduleControl(recStart,recEnd,recStartField,recEndField,{},"Recurring task");
+    $("recurrence-form").addEventListener("submit",e=>{e.preventDefault();const name=$("recurrence-name").value.trim(),days=[...e.target.querySelectorAll('[name="rec-day"]:checked')].map(x=>Number(x.value));if(!name||!days.length||state.recurringTasks.length>=30)return roadFeedback("study-feedback","Choose repeat days and a task (maximum 30 rules).");const schedule=repeatSchedule.read(m=>roadFeedback("study-feedback",m));if(!schedule)return;if(roadPatch({recurringTasks:[...state.recurringTasks,{id:roadId(),text:name,days,...schedule,start:dayKey(new Date()),enabled:true}]})){e.target.reset();repeatSchedule.clear();roadFeedback("study-feedback","Repeat rule added. Tasks appear in your planner.")}});
     for(const [id,change] of [["review-prev-week",()=>reviewWeek=roadDayOffset(reviewWeek,-7)],["review-next-week",()=>reviewWeek=roadDayOffset(reviewWeek,7)],["review-current-week",()=>reviewWeek=dayKey(mondayOf(new Date()))],["review-prev-month",()=>{const d=dateFromKey(reviewMonth);d.setMonth(d.getMonth()-1);reviewMonth=dayKey(d)}],["review-next-month",()=>reviewMonth=monthEnd(reviewMonth)],["review-current-month",()=>reviewMonth=dayKey(new Date(new Date().getFullYear(),new Date().getMonth(),1))]])$(id).addEventListener("click",()=>{change();renderReview()});
     $("wrapped-download").addEventListener("click",wrappedCard);$("reality-detail-range").addEventListener("change",renderReview);
     $("export-data").addEventListener("click",()=>exportRoad({exportedAt:new Date().toISOString(),state},"torto-data-"+dayKey(new Date())+".json"));
